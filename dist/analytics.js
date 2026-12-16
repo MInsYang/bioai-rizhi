@@ -24,6 +24,7 @@
     }
     if (parts.length !== 2) return null;
     const id = parts[1];
+    if (name === "hot" && id === "finance") return "/#hot/finance";
     if (name === "topic" && TOPICS.has(id)) return "/topics/" + id;
     if (name === "company" && SLUG.test(id)) return "/companies/" + id;
     if (name === "record" && UUID.test(id)) return "/records/" + id.toLowerCase();

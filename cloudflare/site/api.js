@@ -109,9 +109,9 @@ export function regionClause(region, alias = 'c') {
 }
 function dates(c, days, start, end, field) {
   if (start && end && start > end) fail(422, '开始日期不能晚于结束日期');
-  if (start) c.clauses.push(`${field} >= ${c.p(start)}::date`);
+  if (start) c.clauses.push(`${field} >= (${c.p(start)}::date::timestamp AT TIME ZONE 'Asia/Shanghai')`);
   else if (days) c.clauses.push(`${field} >= now()-make_interval(days=>${c.p(days)}::integer)`);
-  if (end) c.clauses.push(`${field} < ${c.p(end)}::date+interval '1 day'`);
+  if (end) c.clauses.push(`${field} < ((${c.p(end)}::date+1)::timestamp AT TIME ZONE 'Asia/Shanghai')`);
 }
 export function scopeEligibilitySQL(payload) {
   return `(${payload}->'classification'->>'in_scope' IS DISTINCT FROM 'false' AND ${payload}->'industry_classification'->>'relevant' IS DISTINCT FROM 'false')`;
@@ -140,6 +140,9 @@ function topicConditions(params, c, payload, defaultFocused = false) {
 function isAcademicSQL(alias='r') {
   return `(jsonb_typeof(${alias}.raw_payload->'academic')='object' OR ${alias}.source_type IN ('academic_api','preprint_api') OR ${alias}.registry_key IN ('pubmed-eutils','biorxiv','medrxiv','europe-pmc','crossref'))`;
 }
+// A funding label alone is not evidence of a financing transaction.
+export const FUNDING_TITLE_PATTERN = '(完成|获得|获|宣布|筹集|募资).{0,55}(融资|融資|战略投资|股权投资|投資|资本投资)|融资.{0,24}(完成|落地)|(^|[^a-z])(pre[ -]?[a-c]|series[[:space:]]+[a-h])([0-9+ -]|$|轮).{0,30}(资金|融资|融資|轮|investment|financing|funding|round)|(^|[^a-z])(raises?|raised|secures?|secured)[[:space:]].{0,45}([$€£0-9]|million|billion|funding|financing)|(^|[^a-z])ipo([^a-z]|$)|(investment|funding|financing)[[:space:]]+round|(closes?|closed|completes?|announces?|announced|secures?|secured).{0,65}(financing|funding|strategic investment|series[[:space:]]+[a-h]([^a-z]|$))|initial[[:space:]]+public[[:space:]]+offering|超亿元.{0,20}融资';
+export const FUNDING_NOISE_PATTERN = '投资者关系|投资者会议|投资者交流|投融资论坛|投资论坛|融资峰会|investor[[:space:]]+relations|conference|capital[[:space:]]+expenditure|研发(投资|投入)|研發(投資|投入)|授信|credit[[:space:]]+(facility|line)|(?:research|development)[[:space:]]+(?:grants?|awards?)|research[[:space:]]+and[[:space:]]+development[[:space:]]+investment';
 function journalConditions(params,c,academic,payload='r.raw_payload') {
   const tier=params.get('journal_tier')||'selected';
   if(!['selected','all'].includes(tier))fail(422,'journal_tier must be selected or all');
@@ -164,11 +167,14 @@ function decorateRecord(row) {
   }
   return row;
 }
-function eventConditions(params) {
+function eventConditions(params, graphSearch = false) {
   const c = conditions();
   dates(c, integer(params, 'days', 30, 0, 3660), dateOnly(params.get('start'), 'start'), dateOnly(params.get('end'), 'end'), 'COALESCE(e.occurred_at,e.published_at)');
   const q = params.get('q') || '';
-  if (q) c.clauses.push(`(e.title ILIKE ${c.p('%' + q + '%')} OR e.summary ILIKE ${c.p('%' + q + '%')})`);
+  if (q) {
+    const fields = ['e.title', 'e.summary', ...(graphSearch ? ['s.name_zh', 's.name_en', 'o.name_zh', 'o.name_en'] : [])];
+    c.clauses.push('(' + fields.map(field => `${field} ILIKE ${c.p('%' + q + '%')}`).join(' OR ') + ')');
+  }
   for (const key of ['track', 'event_type']) if (params.get(key)) c.clauses.push(`e.${key}=${c.p(params.get(key))}`);
   if (boolean(params, 'picked', false)) c.clauses.push('e.editor_pick');
   const company = params.get('company'), region = params.get('region');
@@ -293,8 +299,9 @@ export async function apiRead(path, input, sql) {
     return eventNumbers(event);
   }
   if (path === '/api/graph') {
-    const c = eventConditions(params);
-    const edges = await sql.query(`SELECT r.id,r.subject_id,r.object_id,r.predicate,r.event_id,e.title,e.evidence_count,COALESCE(e.occurred_at,e.published_at) AS display_date
+    const c = eventConditions(params, true);
+    if (params.get('predicate')) c.clauses.push(`r.predicate=${c.p(params.get('predicate'))}`);
+    const edges = await sql.query(`SELECT r.id,r.subject_id,r.object_id,r.predicate,r.event_id,e.title,e.event_type,e.details->>'amount' AS amount,e.details->>'stage' AS stage,e.evidence_count,COALESCE(e.occurred_at,e.published_at) AS display_date
       FROM relations r JOIN public_events e ON e.id=r.event_id JOIN companies s ON s.id=r.subject_id JOIN companies o ON o.id=r.object_id
       WHERE r.subject_type='company' AND r.object_type='company' AND ${c.where} ORDER BY display_date DESC NULLS LAST,r.id LIMIT 300`, c.args);
     const ids = [...new Set(edges.flatMap(e => [e.subject_id, e.object_id]))];
@@ -306,7 +313,7 @@ export async function apiRead(path, input, sql) {
     // Future journal issue dates must not keep old records at the top of recent lists.
     // Preserve the source date in the response and bound listing time by collection.
     const effectiveTime = 'LEAST(COALESCE(r.published_at,r.fetched_at),r.fetched_at)';
-    dates(c, integer(params, 'days', 30, 0, 3660), null, null, effectiveTime);
+    dates(c, integer(params, 'days', 30, 0, 3660), dateOnly(params.get('start'), 'start'), dateOnly(params.get('end'), 'end'), effectiveTime);
     const academic = boolean(params, 'academic', null);
     if (academic !== null) c.clauses.push(isAcademicSQL()+' IS '+(academic?'TRUE':'NOT TRUE'));
     const journalTier=journalConditions(params,c,academic);
@@ -324,12 +331,20 @@ export async function apiRead(path, input, sql) {
     // Only the approved Iambic directory (or an explicit metadata query) widens
     // the default scope. Other company/source searches keep their focused gate.
     const focus = topicConditions(params, c, 'r.raw_payload', !directoryContext);
+    const industryEvent = params.get('industry_event') || '';
+    if (industryEvent && industryEvent !== 'funding') fail(422, 'Unknown industry_event');
+    if (industryEvent === 'funding') {
+      c.clauses.push(scopeEligibilitySQL('r.raw_payload'), `${isAcademicSQL()} IS NOT TRUE`,
+        "r.raw_payload->>'content_level' IS DISTINCT FROM 'index_metadata'",
+        `r.title ~* ${c.p(FUNDING_TITLE_PATTERN)}`, `r.title !~* ${c.p(FUNDING_NOISE_PATTERN)}`);
+    }
     if (!directoryContext) c.clauses.push("r.raw_payload->>'content_level' IS DISTINCT FROM 'index_metadata'");
+    const fundingEventFields = industryEvent === 'funding' ? ",COALESCE((SELECT jsonb_agg(DISTINCT pe.id) FROM public_evidence pv JOIN public_events pe ON pe.id=pv.event_id WHERE pv.raw_item_id=r.id AND pe.event_type='funding'),'[]'::jsonb) AS funding_event_ids" : '';
     const limit = integer(params, 'limit', 40, 1, 100), offset = integer(params, 'offset', 0, 0);
     const [total, items] = await Promise.all([
       sql.query('SELECT count(*) n FROM public_resources r WHERE ' + c.where, c.args),
       sql.query(`SELECT r.id,r.title,left(r.content_text,400) AS excerpt,r.canonical_url,r.published_at,r.fetched_at,r.source_name,r.source_type,r.company_slug,r.company_name,r.company_name_en,r.registry_key,r.external_id,
-        ${RECORD_CONTENT_FIELDS},r.raw_payload->'academic' AS academic,r.raw_payload->'classification' AS classification,r.raw_payload->'industry_classification' AS industry_classification FROM public_resources r WHERE ${c.where}
+        ${RECORD_CONTENT_FIELDS},r.raw_payload->'academic' AS academic,r.raw_payload->'classification' AS classification,r.raw_payload->'industry_classification' AS industry_classification${fundingEventFields} FROM public_resources r WHERE ${c.where}
         ORDER BY ${effectiveTime} DESC,r.id LIMIT $${c.args.length + 1} OFFSET $${c.args.length + 2}`, [...c.args, limit, offset]),
     ]);
     return { total: count(total), items:items.map(decorateRecord), limit, offset, ...focus,collection_mode:collectionMode || null,journal_tier:journalTier,journal_policy_version:JOURNAL_POLICY_VERSION };

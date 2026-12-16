@@ -75,7 +75,7 @@
     page = 0,
     sourceRows = [],
     current = "frontpage";
-  const state = {
+  const timelineFilters = {
     days: "30",
     q: "",
     region: "",
@@ -176,7 +176,7 @@
     const pending = '<div class="press-pending" aria-busy="true"><span class="visually-hidden">' + tr("正在连接数据服务…") + '</span></div>';
     const draft = content.querySelector?.("#edition-query")?.value || "";
     const edition = new Date().toLocaleDateString(l.locale, { year: "numeric", month: "long", day: "numeric", weekday: "long", timeZone: "Asia/Shanghai" });
-    const section = (name, href, link) => `<div class="desk-heading"><h2>${name}</h2><a href="${href}">${link} <span aria-hidden="true">→</span></a></div>`;
+    const section = (name, href, link, extra = "") => `<div class="desk-heading"><h2>${name}</h2>${extra}<a href="${href}">${link} <span aria-hidden="true">→</span></a></div>`;
     const noData = (obj, message) => obj ? `<p class="no-copy">${message}</p>` : `<p class="no-copy">${tr("暂时无法读取此栏。")} <button data-refresh-edition>${tr("重试")}</button></p>`;
     const nav = [
       ["#news", tr("新闻与文章")], ["#timeline", tr("产业进展")], ["#hot", tr("Hot 关系图")],
@@ -195,7 +195,7 @@
         <nav class="press-nav" aria-label="${tr("栏目导读")}">${nav.map(([href, name])=>`<a href="${href}">${name}</a>`).join("")}<a class="desk-access" href="#overview">${tr("全站看板")} <span aria-hidden="true">↗</span></a></nav>
       </header>
       <div class="press-cover">
-        <section class="dispatches">${section(tr("行业动态"), "#news", tr("全部动态"))}
+        <section class="dispatches">${section(tr("行业动态"), "#news", tr("全部动态"), `<a class="fund-shortcut" href="#hot/finance">${tr("投融资")} ↗</a>`)}
           <div data-edition="industry">${pending}</div>
         </section>
         <a class="cover-feature" href="/guides/virtual-cell-models">
@@ -256,7 +256,7 @@
   function eventCard(e) {
     return `<article class="card"><div class="record-meta"><span class="pill green">${esc(l.label(types[e.event_type] || e.event_type))}</span><time>${date(e.display_date)}</time>${paperLabels(e.academic)}</div><h3><button class="text-link" data-event="${e.id}" style="padding:0;border:0;text-align:left;font:inherit;color:inherit;background:none">${esc(e.title)}</button></h3><p class="lede">${esc(e.summary?.slice(0, 160))}</p>${e.details?.amount || e.details?.stage ? `<p class="source-note">${esc(e.details.amount)} ${esc(e.details.stage)}</p>` : ""}<div class="tags" style="margin:14px 0">${e.companies.map((c) => `<a class="tag" href="#company/${c.slug}">${esc(l.companyName(c))}</a>`).join("")}</div><div class="record-foot"><small>${tr("证据：{count}", {count: e.evidence_count})}${e.editor_pick ? tr(" · 编辑精选") : ""}</small><button data-event="${e.id}">${tr("查看证据 ↗")}</button></div></article>`;
   }
-  function filters() {
+  function filters(state = timelineFilters, finance = false) {
     return `<div class="filter-panel"><div class="filters"><div class="segmented">${[
       ["7", tr("7 天")],
       ["30", tr("30 天")],
@@ -266,11 +266,11 @@
     ]
       .map(
         ([v, t]) =>
-          `<button data-days="${v}" class="${state.days === v ? "active" : ""}" aria-pressed="${state.days === v}">${tr(t)}</button>`,
+          `<button data-days="${v}" class="${!state.start && !state.end && state.days === v ? "active" : ""}" aria-pressed="${!state.start && !state.end && state.days === v}">${tr(t)}</button>`,
       )
       .join(
         "",
-      )}</div><label>${tr("从")} <input type="date" id="date-start" value="${state.start}" aria-label="${tr("开始日期")}"></label><label>${tr("至")} <input type="date" id="date-end" value="${state.end}" aria-label="${tr("结束日期")}"></label></div><div class="filters"><input type="search" id="event-query" value="${esc(state.q)}" placeholder="${tr("搜索进展关键词")}" aria-label="${tr("搜索进展")}"><select id="event-region" aria-label="${tr("公司地区")}"><option value="">${tr("全部地区")}</option>${[
+      )}</div><label>${tr("从")} <input type="date" id="date-start" value="${state.start}" aria-label="${tr("开始日期")}"></label><label>${tr("至")} <input type="date" id="date-end" value="${state.end}" aria-label="${tr("结束日期")}"></label></div><div class="filters"><input type="search" id="event-query" value="${esc(state.q)}" maxlength="160" placeholder="${finance ? tr("搜索投资方、公司或轮次") : tr("搜索进展关键词")}" aria-label="${finance ? tr("搜索投资方、公司或轮次") : tr("搜索进展")}">${finance ? "" : `<select id="event-region" aria-label="${tr("公司地区")}"><option value="">${tr("全部地区")}</option>${[
       ["cn", tr("中国大陆")],
       ["hk", tr("中国香港")],
       ["global", tr("海外")],
@@ -289,7 +289,7 @@
         ([v, t]) =>
           `<option value="${v}" ${state.event_type === v ? "selected" : ""}>${tr(t)}</option>`,
       )
-      .join("")}</select>${
+      .join("")}</select>`}${
       current === "timeline"
         ? `${tracks
             .slice(0, 3)
@@ -303,7 +303,7 @@
         : ""
     }<button id="apply-filters">${tr("应用筛选")}</button></div></div>`;
   }
-  function eventParams() {
+  function eventParams(state = timelineFilters) {
     const p = new URLSearchParams({
       days: state.start || state.end ? "0" : state.days,
       q: state.q,
@@ -314,11 +314,12 @@
     if (state.end) p.set("end", state.end);
     return p;
   }
-  function wireFilters() {
+  function wireFilters(state = timelineFilters) {
     document.querySelectorAll("[data-days]").forEach(
       (b) =>
         (b.onclick = () => {
           state.days = b.dataset.days;
+          state.q = $("#event-query").value.trim();
           state.start = "";
           state.end = "";
           page = 0;
@@ -336,11 +337,17 @@
         return;
       }
       $("#date-end").setCustomValidity("");
-      state.q = $("#event-query").value;
-      state.region = $("#event-region").value;
-      state.event_type = $("#event-type").value;
+      state.q = $("#event-query").value.trim();
+      state.region = $("#event-region")?.value || "";
+      state.event_type = $("#event-type")?.value || "";
       state.start = $("#date-start").value;
       state.end = $("#date-end").value;
+      if (state === hotFilters && !state.region && state.event_type === "funding") {
+        state.event_type = "";
+        Object.assign(financeFilters, {q:state.q, start:state.start, end:state.end, days:state.days, focus:""});
+        location.hash = "#hot/finance";
+        return;
+      }
       state.academic = $("#with-academic")?.checked || false;
       if (current === "timeline")
         state.lanes = [...document.querySelectorAll("[name=lane]:checked")].map(
@@ -453,6 +460,7 @@
     p.set("limit", "200");
     const d = await api("/api/events?" + p);
     if (n !== epoch) return;
+    const state = timelineFilters;
     const selected = [...state.lanes, ...(state.academic ? ["学术进展"] : [])];
     $("#results").className = "";
     $("#results").innerHTML =
@@ -468,25 +476,120 @@
         })
         .join("")}</div>`;
   }
+  const hotFilters = { ...timelineFilters, days: "0" };
+  const financeFilters = { ...timelineFilters, days: "0", focus: "" };
+  function hotTabs(finance) {
+    return `<nav class="atlas-tabs" aria-label="${tr("关系视图")}"><a href="#hot" ${finance ? "" : 'aria-current="page"'}>${tr("已核验关系")}</a>
+      <a href="#hot/finance" ${finance ? 'aria-current="page"' : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h5l7 8h6m-4-4 4 4-4 4M3 12h5M3 20h5l4-5"/></svg>${tr("投融资")}</a></nav>`;
+  }
+  function flowDrawing(item, evidence, verified) {
+    const {recipient, investors, stage, amount} = item;
+    if (!recipient || !investors?.length) return "";
+    const label = verified ? tr("已核验投资") : tr("公告提及的投资方");
+    // Labels remain HTML so the diagram reflows and its evidence works by keyboard.
+    return `<button class="fund-flow ${verified ? "confirmed" : ""}" ${evidence}>
+      <span class="fund-group"><small>${label}</small>${investors.map(name=>`<span class="fund-name">${esc(name)}</span>`).join("")}</span>
+      <span class="fund-arrow" aria-hidden="true"><i></i></span>
+      <span class="fund-target"><small>${tr("被投公司")}</small><b>${esc(recipient)}</b>
+      ${stage ? `<span>${esc(stage)}</span>` : ""}${amount ? `<strong>${esc(amount)}</strong>` : ""}</span>
+    </button>`;
+  }
+  function financePanel(entry) {
+    const { source: r, data, sources, events } = entry;
+    const drawing = data && flowDrawing(data, `data-record="${esc(r.id)}"`, false);
+    return `<div class="fund-head"><span class="fund-kind">${tr("公告提取 · 待核验")}</span><time>${date(r.published_at || r.fetched_at)}</time></div>
+      <h2 data-source-original><button data-record="${esc(r.id)}">${esc(r.title)}</button></h2>
+      ${drawing || `<p class="fund-missing">${tr("没有可确认投资方向的摘句，保留公告供查阅。")}</p>`}
+      ${drawing ? `<p class="fund-rule">${tr("虚线仅标出原文明确提及的部分投资方。金额为本轮总额，单家出资额可能未披露。")}</p>
+      <blockquote data-source-original>${esc(data.proof)}</blockquote>` : `<p class="fund-rule" data-source-original>${esc(r.excerpt?.slice(0,200))}</p>`}
+      ${sources.map(s=>`<div class="fund-ref"><span>${esc(s.source_name)}</span><button data-record="${esc(s.id)}">${tr("查看摘录")}</button>${anchor(s.canonical_url,tr("原文"))}</div>`).join("")}
+      ${[...events].map(id=>`<button class="fund-verified" data-event="${esc(id)}">${tr("查看已核验的融资事件")} →</button>`).join("")}`;
+  }
+  async function financing(n) {
+    const s = financeFilters;
+    content.innerHTML = `<div class="funding-desk">${heading("Hot 关系图", "RELATIONSHIP ATLAS", tr("查找投资方、被投公司和轮次，点击连线回看公告。"))}${hotTabs(true)}
+      ${filters(s,true)}<div id="fund-stream" aria-busy="true"><p class="loading">${tr("正在读取融资公告…")}</p></div>
+      <section id="fund-approved" aria-busy="true"></section></div>`;
+    wireFilters(s);
+    const p = eventParams(s);
+    p.delete("region"); p.delete("event_type");
+    const failed = () => `<p class="fund-failed">${tr("暂时无法读取此栏。")} <button data-refresh-edition>${tr("重试")}</button></p>`;
+    const approved = Promise.allSettled([
+      api("/api/graph?" + p + "&predicate=invests_in"),
+      api("/api/events?" + p + "&event_type=funding&limit=200"),
+    ]);
+    const records = api("/api/records?" + p + "&academic=false&industry_event=funding&limit=100&offset=" + (page * 100));
+    // Render each independent section when ready. An empty graph must never
+    // hide source announcements or a funding event without a named investor.
+    const stream = (async () => {
+      let rows;
+      try { rows = await records; }
+      catch { if (n === epoch) { $("#fund-stream").innerHTML=failed(); $("#fund-stream").removeAttribute("aria-busy"); } return; }
+      if (n !== epoch) return;
+      const outlet = $("#fund-stream"), grouped = window.BioAIFinance.group(rows.items);
+      outlet.removeAttribute("aria-busy");
+      if (!grouped.length) {
+        outlet.innerHTML = `<p class="fund-missing">${tr("没有匹配的融资公告，试试其他日期或关键词。")}</p>` + pager(rows.total,100);
+        return;
+      }
+      outlet.innerHTML = `<div class="fund-layout"><div class="fund-rail">
+        <div class="fund-head"><h2>${tr("融资公告")}</h2><span>${tr("共 {count} 篇", {count:rows.total})}</span></div>
+        <div class="fund-options">${grouped.map(({source:r,data:d,sources}, i)=>`<button data-fin-index="${i}" aria-controls="fund-focus">
+          <span class="fund-stamp"><time>${date(r.published_at || r.fetched_at)}</time>${sources.length > 1 ? `<small>${tr("同轮 {count} 篇",{count:sources.length})}</small>` : ""}</span>
+          <b>${esc(d?.recipient || r.title)}</b><span class="fund-terms">${esc([d?.stage,d?.amount].filter(Boolean).join(" · ") || r.source_name)}</span>
+        </button>`).join("")}</div>${pager(rows.total,100)}</div>
+        <article id="fund-focus" aria-live="polite"></article></div>`;
+      const choices = [...outlet.querySelectorAll("[data-fin-index]")];
+      function select(i) {
+        const entry = grouped[i];
+        s.focus = entry.source.id;
+        for (const button of choices) button.setAttribute("aria-pressed", String(Number(button.dataset.finIndex) === i));
+        $("#fund-focus").innerHTML = financePanel(entry);
+      }
+      choices.forEach((button,i)=>button.onclick = () => select(i));
+      const index = Math.max(0, grouped.findIndex(e=>e.source.id === s.focus));
+      select(index);
+      if (index) {
+        const button = choices[index];
+        button.parentElement.scrollTop = button.offsetTop;
+        button.parentElement.scrollLeft = button.offsetLeft;
+      }
+    })();
+    const [graph, events] = await approved;
+    if (n !== epoch) return;
+    const outlet = $("#fund-approved");
+    const investments = graph.value ? window.BioAIFinance.investments(graph.value,l.companyName) : [];
+    const linked = new Set(investments.map(item=>item.edge.event_id));
+    const other = (events.value?.items || []).filter(e=>!linked.has(e.id));
+    outlet.removeAttribute("aria-busy");
+    outlet.innerHTML = `<div class="fund-head"><h2>${tr("已核验的投融资")}</h2></div>
+      ${!graph.value || !events.value ? failed() : ""}
+      ${investments.map(item=>`<article class="fund-confirmed">${flowDrawing({...item, stage:item.edge.stage, amount:item.edge.amount},`data-event="${esc(item.edge.event_id)}"`,true)}
+        <button class="fund-event" data-event="${esc(item.edge.event_id)}"><b>${esc(item.edge.title)}</b><span>${date(item.edge.display_date)} · ${tr("证据：{count}",{count:item.edge.evidence_count})}</span></button></article>`).join("")}
+      ${other.map(e=>`<button class="fund-event" data-event="${esc(e.id)}"><b>${esc(e.title)}</b><span>${date(e.display_date)} · ${tr("证据：{count}",{count:e.evidence_count})}</span></button>`).join("")}
+      ${!investments.length && graph.value ? `<p class="fund-rule">${tr("当前范围内暂无已核验的投资连线。融资事件可单独查阅。")}</p>` : ""}
+      ${graph.value?.edges.length === 300 || events.value?.total > 200 ? `<p class="fund-rule">${tr("最多显示最近 300 条投资关系和 200 条融资事件，可缩小时间范围。")}</p>` : ""}`;
+    await stream;
+  }
   async function hot(n) {
     content.innerHTML =
       heading(
         tr("Hot 关系图"),
         "RELATIONSHIP ATLAS",
-        tr("从一条有证据的合作出发，观察公司之间的联系。当前关系节点为公司。"),
+        tr("查看合作、授权与投资关系，点击连线查阅证据。"),
       ) +
-      filters() +
-      '<div id="results" class="loading">正在读取关系…</div>';
-    wireFilters();
-    const d = await api("/api/graph?" + eventParams());
+      hotTabs(false) + filters(hotFilters) +
+      `<div id="results" class="loading">${tr("正在读取关系…")}</div>`;
+    wireFilters(hotFilters);
+    const d = await api("/api/graph?" + eventParams(hotFilters));
     if (n !== epoch) return;
     $("#results").className = "";
     if (!d.edges.length) {
       $("#results").innerHTML = empty(
         tr("还没有附有事件证据的关系"),
         tr("合作、投资与授权关系将在事件核验后出现。"),
-        "#timeline",
-        tr("查看产业进展"),
+        "#hot/finance",
+        tr("查看投融资公告"),
       );
       return;
     }
@@ -505,7 +608,7 @@
         .map((e) => {
           const a = nodes.get(e.subject_id),
             b = nodes.get(e.object_id);
-          return `<line class="edge-hit" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" data-event="${e.event_id}"/><line class="edge" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" data-event="${e.event_id}" marker-end="url(#arrow)"/>`;
+          return `<line class="edge-hit" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" data-event="${e.event_id}"/><line class="edge${e.predicate === "invests_in" ? " equity" : ""}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" data-event="${e.event_id}" marker-end="url(#arrow)"/>`;
         })
         .join(
           "",
@@ -732,7 +835,7 @@
               ? route
               : "frontpage";
     document.body.classList.toggle("frontpage-view", current === "frontpage");
-    const title = tr(names[current]);
+    const title = current === "hot" && slug === "finance" ? tr("投融资") : tr(names[current]);
     document.title = title + tr(" · BioAI 日知 · 问象");
     $("#crumb").textContent = title;
     document.querySelectorAll("[data-nav]").forEach((a) => {
@@ -769,6 +872,7 @@
       else if (route === 'source') await sourceRecords(n,decodeURIComponent(slug || ''));
       else if (current === 'news') await news(n,route==='topic'?slug:null);
       else if (current === 'daily') await daily(n,slug);
+      else if (current === 'hot' && slug === 'finance') await financing(n);
       else await { frontpage, overview, timeline, hot, academic, sources, saved, connect }[current](n);
     } catch (e) {
       if (n === epoch)

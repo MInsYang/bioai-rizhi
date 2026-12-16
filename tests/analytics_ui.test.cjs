@@ -35,6 +35,7 @@ function element({href, resource, copy, admin = false, disabled = false} = {}) {
 test('Public route normalization removes queries and rejects admin/arbitrary paths', () => {
   const cases = [
     ['/', '/'], ['/#frontpage', '/'], ['/#news?search=secret', '/#news'],
+    ['/#hot/finance?query=private', '/#hot/finance'], ['/#hot/other', null],
     ['/#company/seekgene', '/companies/seekgene'], ['/companies/seekgene?token=secret', '/companies/seekgene'],
     ['/#topic/virtual-cell', '/topics/virtual-cell'], ['/#models', '/#academic'],
     ['/#daily/2026-10-08', '/digest/2026-10-08'], ['/guides/virtual-cell-models', '/guides/virtual-cell-models'],

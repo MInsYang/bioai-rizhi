@@ -24,6 +24,7 @@ export function validAnalyticsPath(value) {
     const parts = value.slice(2).split('/');
     if (parts.length === 1) return VIEWS.has(parts[0]);
     if (parts.length !== 2) return false;
+    if (parts[0] === 'hot') return parts[1] === 'finance';
     if (parts[0] === 'topic') return TOPICS.has(parts[1]);
     if (parts[0] === 'company') return SLUG.test(parts[1]);
     if (['record','event'].includes(parts[0])) return UUID.test(parts[1]);

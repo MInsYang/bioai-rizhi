@@ -27,7 +27,7 @@ async function rpcPayload(response) {
 }
 
 test('analytics accepts only bounded public destinations and known identifiers',()=>{
-  for (const path of ['/','/#frontpage','/#overview','/#news','/#saved','/#daily/2026-10-08','/briefings','/guides',
+  for (const path of ['/','/#frontpage','/#overview','/#news','/#saved','/#hot/finance','/#daily/2026-10-08','/briefings','/guides',
     '/guides/virtual-cell-models','/topics/organoid','/companies/fixture-company','/#company/fixture-company',
     '/records/'+crypto.randomUUID(),'/digest/2026-10-08']) assert.equal(validAnalyticsPath(path),true,path);
   for (const path of ['/api/admin/sources','/#admin','/#overview?query=private','/?token=private','https://example.test',

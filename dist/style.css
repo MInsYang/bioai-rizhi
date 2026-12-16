@@ -1557,3 +1557,117 @@ html[lang="en"] .newspaper-section-title h2 small { display:none; }
   html[lang="en"] .sidebar .brand{font-size:16px}
   .press-bar time{font-size:10px}
 }
+/* Relationship atlas · issuer disclosures stay distinct from reviewed edges. */
+.desk-heading .fund-shortcut {margin-left:auto;color:var(--gold-ink)}
+.network .edge.equity{stroke:var(--gold-ink);stroke-width:3}
+.atlas-tabs{display:flex;gap:30px;align-items:center;border-bottom:1px solid var(--line);margin:0 0 19px}
+.atlas-tabs a{display:inline-flex;gap:8px;align-items:center;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;padding:0 2px 10px;min-height:43px;font-size:16px;font-weight:600}
+.atlas-tabs svg{width:20px;height:20px}
+.atlas-tabs a[aria-current],.atlas-tabs a:hover{color:var(--green);border-color:currentColor}
+.funding-desk{max-width:1250px;margin:0 auto}
+.funding-desk .page-heading{margin:0 0 16px}
+.funding-desk .original-language-note{display:none}
+.funding-desk .filter-panel{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:none;border:0;margin:0 0 22px;padding:0}
+.funding-desk .filter-panel .filters{gap:8px;padding:0;margin:0;border:0}
+.funding-desk .filters+.filters{flex:1 1 275px;display:grid;grid-template-columns:minmax(0,1fr) auto}
+.funding-desk .filters input[type=search]{min-width:0;width:100%;font-size:14px}
+.funding-desk .filters input[type=date]{min-width:0;width:138px;font-size:13px;padding:7px}
+.funding-desk .segmented button{min-height:36px;padding:5px 12px;font-size:13px;white-space:nowrap}
+.funding-desk .filters label{font-size:13px}
+.funding-desk #apply-filters{min-height:44px;background:var(--action-bg);color:var(--on-action);border-color:transparent;font-size:13px}
+.funding-desk #apply-filters:hover{background:var(--action-hover)}
+.fund-layout{display:grid;grid-template-columns:minmax(240px,30%) minmax(0,1fr);gap:clamp(18px,2.6vw,44px);align-items:start}
+.fund-head,.fund-stamp,.fund-ref,.fund-event{display:flex;align-items:center;gap:10px;justify-content:space-between;color:var(--muted);font-size:12px}
+.funding-desk h2{font:650 21px/1.43 Georgia,"Songti SC","Songti TC",serif;letter-spacing:.005em;color:var(--ink);margin:0}
+.fund-head{border-top:2px solid var(--ink);padding:14px 0}
+.fund-head time,.fund-stamp time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fund-options{position:relative;max-height:670px;overflow:auto;scrollbar-width:thin}
+.fund-options button,.fund-event,#fund-focus h2 button,.fund-ref button,.fund-verified{border:none;border-radius:0;background:none;padding:0;text-align:left;color:inherit;overflow-wrap:anywhere}
+.fund-options button{width:100%;display:block;border-top:1px solid var(--line);padding:14px 12px 14px 16px;line-height:1.45;color:var(--ink)}
+.fund-options button[aria-pressed=true]{background:var(--mint);box-shadow:inset 3px 0 var(--green)}
+.fund-options button:hover,.fund-event:hover{background:var(--surface)}
+.fund-options button:focus-visible{outline-offset:-3px}
+.fund-options b,.fund-terms{display:block;margin-top:4px}
+.fund-options b{font-size:17px;font-weight:630}
+.fund-terms{font-size:13px;color:var(--green);font-variant-numeric:tabular-nums}
+.fund-kind,.fund-stamp small{color:var(--gold-ink);font-weight:600}
+.fund-kind:before{content:"";display:inline-block;width:23px;margin:0 7px 3px 0;border-top:2px dashed}
+#fund-focus,#fund-approved,.fund-rail{min-width:0}
+#fund-focus h2 button{font:inherit;font-size:clamp(21px,1.7vw,29px);line-height:1.5}
+#fund-focus h2 button:hover,.fund-ref a:hover,.fund-ref button:hover,.fund-verified:hover{text-decoration:underline;text-underline-offset:4px}
+.fund-flow{cursor:pointer;position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) clamp(46px,6vw,88px) minmax(0,1fr);align-items:center;margin:20px 0 11px;border-radius:6px;border:1px solid var(--line);width:100%;padding:clamp(16px,2vw,30px);background-color:var(--paper);background-image:radial-gradient(var(--graph-dot) .8px,transparent .9px);background-size:15px 15px;text-align:left;overflow-wrap:anywhere}
+.fund-flow:hover{border-color:var(--green);background-color:var(--soft-bg)}
+.fund-flow small{display:block;font-weight:500;font-size:12px;line-height:1.55;margin-bottom:8px}
+.fund-group,.fund-target{position:relative;display:flex;flex-direction:column;border:1px solid var(--gold-line);background:var(--gold-bg);color:var(--gold-ink);border-radius:6px;padding:16px;min-width:0}
+.fund-name{line-height:1.5;color:var(--ink);font-size:15px;font-weight:560}
+.fund-name+.fund-name{margin-top:5px;padding-top:5px;border-top:1px solid var(--gold-line)}
+.fund-target{background:var(--mint);border-color:var(--green-line);color:var(--green)}
+.fund-target b{font-size:clamp(18px,1.65vw,26px);line-height:1.3;color:var(--ink)}
+.fund-target span{display:block;margin-top:11px;font-size:14px}
+.fund-target strong{font:600 clamp(16px,1.3vw,22px)/1.4 Georgia,"Songti SC",serif;margin-top:4px}
+.fund-arrow{position:relative;color:var(--gold-ink);border-top:2px dashed currentColor}
+.fund-arrow:after{content:"";position:absolute;width:8px;height:8px;right:2px;top:-6px;transform:rotate(45deg);border-top:2px solid;border-right:2px solid}
+.fund-arrow i{position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:currentColor}
+.confirmed .fund-arrow{color:var(--green);border-top-style:solid}
+.fund-rule,.fund-missing,.fund-failed{color:var(--muted);font-size:13px;line-height:1.8;margin:10px 0 15px}
+.fund-missing{padding:25px 18px;background:var(--surface)}
+#fund-focus blockquote{margin:20px 0 12px;border-left:2px solid var(--gold);padding:4px 0 4px 18px;font:16px/1.9 Georgia,"Songti SC","Songti TC",serif;overflow-wrap:anywhere;color:var(--ink)}
+.fund-ref{gap:15px;border-top:1px solid var(--line);min-height:48px;flex-wrap:wrap;justify-content:flex-start}
+.fund-ref span{margin-right:auto;overflow-wrap:anywhere}
+.fund-ref a,.fund-ref button,.fund-verified{font-size:13px;display:inline-flex;align-items:center;color:var(--green);min-height:44px}
+#fund-approved{margin-top:36px}
+.fund-event{width:100%;padding:16px 0;border-top:1px solid var(--line);color:var(--muted);text-align:left}
+.fund-event b{font-size:16px;color:var(--ink)}
+.fund-event span{flex-shrink:0}
+@media(max-width:960px){
+  .funding-desk .filter-panel .filters:first-child{width:100%}
+  .fund-layout{grid-template-columns:minmax(0,1fr);gap:18px}
+  .fund-options{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px}
+  .fund-options button{flex:0 0 min(60vw,236px);scroll-snap-align:start;border-right:1px solid var(--line);padding:10px 12px}
+  .fund-options b{font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .fund-terms{font-size:12px}
+  .fund-head{padding:9px 0}
+  .fund-rail .fund-head{border-top:0;padding-top:0}
+  .funding-desk .filter-panel{margin-bottom:16px}
+}
+@media(max-width:680px){
+  .funding-desk .filters:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .funding-desk .filters input[type=date]{width:100%;height:40px}
+  .funding-desk .filters label{white-space:nowrap;min-width:0;font-size:12px}
+  .funding-desk .segmented{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .funding-desk .segmented button{font-size:12px;padding:3px 1px}
+  .funding-desk .filter-panel .filters{gap:7px}
+  .funding-desk .filter-panel{gap:8px}
+  .funding-desk .lede{font-size:14px;line-height:1.6}
+  .funding-desk .page-heading{margin-bottom:10px}
+  .atlas-tabs{margin-bottom:12px;gap:22px}
+  .atlas-tabs a{font-size:15px}
+  .fund-rail h2,.funding-desk h2{font-size:19px}
+  .fund-flow{grid-template-columns:minmax(0,1.12fr) 29px minmax(0,1fr);padding:14px 9px;margin-top:13px}
+  .fund-group,.fund-target{padding:11px 8px}
+  .fund-flow small{font-size:11px}
+  .fund-name{font-size:13px}
+  .fund-target b,.fund-target strong{font-size:16px}
+  .fund-ref{gap:4px 12px}
+  .fund-ref span{flex-basis:100%;padding-top:10px}
+  .fund-event{display:grid;gap:5px}
+  .funding-desk .pager{padding:14px 0;gap:8px}
+  .desk-heading:has(.fund-shortcut){gap:8px;flex-wrap:wrap}
+  .funding-desk input[type=search]{font-size:16px}
+}
+
+
+@media(max-width:680px){
+  main:has(.funding-desk){padding-top:13px}
+  .funding-desk .page-heading>div{margin-top:0}
+  .funding-desk .page-heading h1{margin:0 0 6px;font-size:24px}
+  .funding-desk .page-heading .eyebrow{display:none}
+  .funding-desk .page-heading .lede{font-size:13px}
+  .funding-desk .fund-options{align-items:start}
+  .funding-desk .fund-options button{min-height:96px;padding:9px 10px}
+  .funding-desk .fund-options b{font-size:15px}
+  .funding-desk .fund-options .fund-terms{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .funding-desk .fund-options{scroll-padding-left:1px}
+  .funding-desk .fund-head time{font-size:11px}
+  .funding-desk .filters input[type=search]{font-size:16px}
+}

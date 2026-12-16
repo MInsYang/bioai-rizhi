@@ -5,6 +5,9 @@ from fastapi import APIRouter, HTTPException, Query
 from .db import connection
 
 router = APIRouter(prefix='/api')
+FUNDING_TITLE_PATTERN = '(完成|获得|获|宣布|筹集|募资).{0,55}(融资|融資|战略投资|股权投资|投資|资本投资)|融资.{0,24}(完成|落地)|(^|[^a-z])(pre[ -]?[a-c]|series[[:space:]]+[a-h])([0-9+ -]|$|轮).{0,30}(资金|融资|融資|轮|investment|financing|funding|round)|(^|[^a-z])(raises?|raised|secures?|secured)[[:space:]].{0,45}([$€£0-9]|million|billion|funding|financing)|(^|[^a-z])ipo([^a-z]|$)|(investment|funding|financing)[[:space:]]+round|(closes?|closed|completes?|announces?|announced|secures?|secured).{0,65}(financing|funding|strategic investment|series[[:space:]]+[a-h]([^a-z]|$))|initial[[:space:]]+public[[:space:]]+offering|超亿元.{0,20}融资'
+FUNDING_NOISE_PATTERN = '投资者关系|投资者会议|投资者交流|投融资论坛|投资论坛|融资峰会|investor[[:space:]]+relations|conference|capital[[:space:]]+expenditure|研发(投资|投入)|研發(投資|投入)|授信|credit[[:space:]]+(facility|line)|(?:research|development)[[:space:]]+(?:grants?|awards?)|research[[:space:]]+and[[:space:]]+development[[:space:]]+investment'
+ACADEMIC_SQL = "(jsonb_typeof(r.raw_payload->'academic')='object' OR r.source_type IN ('academic_api','preprint_api') OR r.registry_key IN ('pubmed-eutils','biorxiv','medrxiv','europe-pmc','crossref'))"
 RECORD_CONTENT_FIELDS = """r.raw_payload->>'content_level' AS content_level,
  r.raw_payload->>'fulltext_status' AS fulltext_status,
  CASE WHEN r.raw_payload->>'content_level'='index_metadata' THEN jsonb_build_object(
@@ -41,18 +44,19 @@ def dates(days, start, end, field):
         raise HTTPException(422, '开始日期不能晚于结束日期')
     where, args = [], []
     if start:
-        where.append(field + ' >= %s'); args.append(start)
+        where.append(field + " >= (%s::date::timestamp AT TIME ZONE 'Asia/Shanghai')"); args.append(start)
     elif days:
         where.append(field + " >= now()-make_interval(days=>%s)"); args.append(days)
     if end:
-        where.append(field + ' < %s'); args.append(end + dt.timedelta(days=1))
+        where.append(field + " < ((%s::date+1)::timestamp AT TIME ZONE 'Asia/Shanghai')"); args.append(end)
     return where, args
 
 
-def event_query(q='', track='', region='', event_type='', days=30, start=None, end=None, company='', picked=False):
+def event_query(q='', track='', region='', event_type='', days=30, start=None, end=None, company='', picked=False, graph_search=False):
     clauses, args = dates(days, start, end, 'COALESCE(e.occurred_at,e.published_at)')
     if q:
-        clauses.append('(e.title ILIKE %s OR e.summary ILIKE %s)'); args += ['%'+q+'%'] * 2
+        fields = ['e.title', 'e.summary'] + (['s.name_zh', 's.name_en', 'o.name_zh', 'o.name_en'] if graph_search else [])
+        clauses.append('('+' OR '.join(field+' ILIKE %s' for field in fields)+')'); args += ['%'+q+'%'] * len(fields)
     for key, val in [('track', track), ('event_type', event_type)]:
         if val: clauses.append('e.'+key+'=%s'); args.append(val)
     if picked: clauses.append('e.editor_pick')
@@ -108,10 +112,11 @@ def event_detail(event_id: uuid.UUID):
     return event
 
 @router.get('/graph')
-def graph(q: str='', track: str='', region: str='', event_type: str='', days: int=Query(30,ge=0,le=3660), start: dt.date|None=None,end: dt.date|None=None):
-    where,args=event_query(q,track,region,event_type,days,start,end)
+def graph(q: str='', track: str='', region: str='', event_type: str='', days: int=Query(30,ge=0,le=3660), start: dt.date|None=None,end: dt.date|None=None, predicate: str=''):
+    where,args=event_query(q,track,region,event_type,days,start,end,graph_search=True)
+    if predicate: where += ' AND r.predicate=%s'; args.append(predicate)
     with connection() as c:
-        edges=c.execute('''SELECT r.id,r.subject_id,r.object_id,r.predicate,r.event_id,e.title,e.evidence_count,
+        edges=c.execute('''SELECT r.id,r.subject_id,r.object_id,r.predicate,r.event_id,e.title,e.event_type,e.details->>'amount' AS amount,e.details->>'stage' AS stage,e.evidence_count,
          COALESCE(e.occurred_at,e.published_at) AS display_date
          FROM relations r JOIN public_events e ON e.id=r.event_id
          JOIN companies s ON s.id=r.subject_id JOIN companies o ON o.id=r.object_id
@@ -123,10 +128,19 @@ def graph(q: str='', track: str='', region: str='', event_type: str='', days: in
 
 @router.get('/records')
 def records(q: str='', academic: bool|None=None, company: str='', source: str='', collection_mode: str='', days: int=Query(30,ge=0,le=3660),
-            limit: int=Query(40,ge=1,le=100),offset: int=Query(0,ge=0)):
-    clauses,args=dates(days,None,None,'COALESCE(r.published_at,r.fetched_at)')
+            limit: int=Query(40,ge=1,le=100),offset: int=Query(0,ge=0), industry_event: str='', start: dt.date|None=None, end: dt.date|None=None):
+    effective_time='LEAST(COALESCE(r.published_at,r.fetched_at),r.fetched_at)'
+    clauses,args=dates(days,start,end,effective_time)
     if academic is not None:
-        clauses.append("(r.registry_key IN ('pubmed-eutils','biorxiv','medrxiv','europe-pmc','crossref')) IS "+('TRUE' if academic else 'NOT TRUE'))
+        clauses.append(ACADEMIC_SQL+' IS '+('TRUE' if academic else 'NOT TRUE'))
+    if industry_event not in ('', 'funding'): raise HTTPException(422, 'Unknown industry_event')
+    if industry_event == 'funding':
+        clauses += [ACADEMIC_SQL+' IS NOT TRUE', "r.raw_payload->>'content_level' IS DISTINCT FROM 'index_metadata'",
+                    "r.raw_payload->'classification'->>'in_scope' IS DISTINCT FROM 'false'",
+                    "r.raw_payload->'industry_classification'->>'relevant' IS DISTINCT FROM 'false'",
+                    "(jsonb_array_length(CASE WHEN jsonb_typeof(r.raw_payload->'classification'->'topic_ids')='array' THEN r.raw_payload->'classification'->'topic_ids' ELSE '[]'::jsonb END)>0 OR r.raw_payload->'industry_classification'->>'relevant'='true')",
+                    'r.title ~* %s', 'r.title !~* %s']
+        args += [FUNDING_TITLE_PATTERN, FUNDING_NOISE_PATTERN]
     if q: clauses.append('(r.title ILIKE %s OR r.content_text ILIKE %s)'); args+=['%'+q+'%']*2
     if company: clauses.append('r.company_slug=%s');args.append(company)
     if source: clauses.append('r.registry_key=%s');args.append('pubmed-eutils' if source=='pubmed' else source)
@@ -135,19 +149,20 @@ def records(q: str='', academic: bool|None=None, company: str='', source: str=''
     if collection_mode == 'index_metadata': clauses.append("r.raw_payload->>'content_level'='index_metadata'")
     elif collection_mode == 'existing' or not (company or source): clauses.append("r.raw_payload->>'content_level' IS DISTINCT FROM 'index_metadata'")
     where=' AND '.join(clauses) or 'true'
+    funding_event_fields = ",COALESCE((SELECT jsonb_agg(DISTINCT pe.id) FROM public_evidence pv JOIN public_events pe ON pe.id=pv.event_id WHERE pv.raw_item_id=r.id AND pe.event_type='funding'),'[]'::jsonb) AS funding_event_ids" if industry_event == 'funding' else ''
     with connection() as c:
         total=c.execute('SELECT count(*) n FROM public_resources r WHERE '+where,args).fetchone()['n']
         rows=c.execute('''SELECT r.id,r.title,left(r.content_text,400) AS excerpt,r.canonical_url,r.published_at,r.fetched_at,
          r.source_name,r.source_type,r.company_slug,r.company_name,r.company_name_en,r.registry_key,r.external_id,
-         r.raw_payload->'academic' AS academic,'''+RECORD_CONTENT_FIELDS+''' FROM public_resources r WHERE '''+where+
-         ' ORDER BY COALESCE(r.published_at,r.fetched_at) DESC,r.id LIMIT %s OFFSET %s',args+[limit,offset]).fetchall()
+         r.raw_payload->'academic' AS academic,r.raw_payload->'classification' AS classification,r.raw_payload->'industry_classification' AS industry_classification,'''+RECORD_CONTENT_FIELDS+funding_event_fields+''' FROM public_resources r WHERE '''+where+
+         ' ORDER BY '+effective_time+' DESC,r.id LIMIT %s OFFSET %s',args+[limit,offset]).fetchall()
     return dict(total=total,items=[decorate_record(row) for row in rows],limit=limit,offset=offset,collection_mode=collection_mode or None)
 
 @router.get('/records/{record_id}')
 def record_detail(record_id: uuid.UUID):
     with connection() as c:
         row=c.execute('''SELECT r.id,r.title,r.content_text,r.canonical_url,r.published_at,r.fetched_at,r.source_name,r.source_type,
-         r.company_slug,r.company_name,r.registry_key,r.external_id,r.content_hash,r.raw_payload->'academic' AS academic,'''+RECORD_CONTENT_FIELDS+'''
+         r.company_slug,r.company_name,r.registry_key,r.external_id,r.content_hash,r.raw_payload->'academic' AS academic,r.raw_payload->'classification' AS classification,r.raw_payload->'industry_classification' AS industry_classification,'''+RECORD_CONTENT_FIELDS+'''
          FROM public_records r WHERE r.id=%s''',(record_id,)).fetchone()
         if not row: raise HTTPException(404,'原文不存在或来源尚未验证')
         return decorate_record(row)
