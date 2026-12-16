@@ -1,0 +1,158 @@
+/* Company directory: typography and source links carry identity; no synthetic logos. */
+#registry-root {
+  --directory-bg: #fff;
+  --directory-soft: #f4f8f8;
+  --directory-ink: #143d40;
+  --directory-muted: #5f7478;
+  --directory-line: #dde8e8;
+  --directory-jade: #197765;
+  --directory-tint: #eaf5f1;
+  color: var(--directory-ink);
+  min-width: 0;
+}
+html[data-theme="night"] #registry-root {
+  --directory-bg: #112d29;
+  --directory-soft: #12332f;
+  --directory-ink: #e0f2ed;
+  --directory-muted: #a0bdb6;
+  --directory-line: #2d4e47;
+  --directory-jade: #98ddc6;
+  --directory-tint: #23493f;
+}
+#registry-root [hidden] { display: none !important; }
+#registry-root .directory-filters label,
+#registry-root .directory-filters input,
+#registry-root .directory-filters select { margin: 0; }
+#registry-root :is(button, input, select, a):focus-visible { outline: 3px solid var(--directory-jade); outline-offset: 4px; }
+#registry-root button { cursor: pointer; }
+#registry-root a { text-underline-offset: 4px; }
+#registry-root a:hover { color: var(--directory-jade); }
+#registry-root .directory-intro { margin: 0 0 30px; }
+#registry-root .directory-lead { display: flex; align-items: center; justify-content: space-between; gap: 26px; margin: 0 0 26px; padding: 10px 0; }
+#registry-root .directory-lead h2 { font-size: clamp(22px, 2.1vw, 30px); font-weight: 600; line-height: 1.4; letter-spacing: -.6px; margin: 0 0 10px; }
+#registry-root .directory-lead p { max-width: 620px; color: var(--directory-muted); font-size: 14px; line-height: 1.85; margin: 0; }
+#registry-root .directory-network-link { flex-shrink: 0; font-size: 13px; color: var(--directory-jade); display: inline-flex; gap: 18px; align-items: center; min-height: 44px; }
+#registry-root .directory-filters { display: grid; grid-template-columns: minmax(220px, 1.6fr) repeat(3, minmax(130px, 1fr)); gap: 18px; background: var(--directory-soft); border: 1px solid var(--directory-line); border-radius: 12px; padding: 23px 24px 14px; }
+#registry-root .directory-filters > label { display: flex; flex-direction: column; gap: 9px; min-width: 0; color: var(--directory-muted); font-size: 12px; }
+#registry-root .directory-filters input[type="search"], #registry-root .directory-filters select { width: 100%; min-height: 48px; height: 48px; background: var(--directory-bg); color: var(--directory-ink); border: 1px solid var(--directory-line); border-radius: 6px; padding: 0 12px; font-size: 13px; font-family: inherit; }
+#registry-root .directory-search > div { position: relative; }
+#registry-root .directory-search svg { position: absolute; left: 14px; top: 14px; color: var(--directory-muted); pointer-events: none; }
+#registry-root .directory-search input[type="search"] { padding-left: 43px; }
+#registry-root .directory-search input::placeholder { color: var(--directory-muted); opacity: .9; }
+#registry-root .directory-filter-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; min-height: 34px; gap: 16px; font-size: 12px; color: var(--directory-muted); }
+#registry-root .directory-history { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+#registry-root .directory-history input { width: 16px; height: 16px; margin: 0; accent-color: var(--directory-jade); }
+#registry-root .directory-clear { background: transparent; border: 0; padding: 8px 0 8px 12px; min-height: 44px; color: var(--directory-jade); font: inherit; }
+#registry-root .directory-method { color: var(--directory-muted); font-size: 11px; line-height: 1.8; margin: 12px 2px 0; }
+#registry-root .directory-results { scroll-margin-top: 80px; }
+#registry-root .directory-results[aria-busy="true"] { opacity: .55; pointer-events: none; }
+#registry-root .directory-result-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 0 0 20px; }
+#registry-root .directory-result-heading strong { font-size: 15px; font-weight: 600; display: flex; gap: 12px; align-items: center; }
+#registry-root .directory-result-heading strong span { color: var(--directory-jade); font-variant-numeric: tabular-nums; font-size: 20px; }
+#registry-root .directory-result-heading p { color: var(--directory-muted); font-size: 12px; margin: 6px 0 0; }
+#registry-root .directory-result-heading > small { color: var(--directory-muted); font-size: 11px; }
+#registry-root .directory-applied { display: flex; gap: 8px; flex-wrap: wrap; padding-bottom: 17px; }
+#registry-root .directory-applied span { padding: 5px 10px; color: var(--directory-jade); background: var(--directory-tint); border-radius: 4px; font-size: 12px; }
+#registry-root .directory-companies { border: 1px solid var(--directory-line); border-radius: 10px; overflow: hidden; background: var(--directory-bg); }
+#registry-root .directory-company { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(160px, .85fr) minmax(165px, .7fr); gap: 28px; padding: 27px 26px; border-bottom: 1px solid var(--directory-line); min-width: 0; }
+#registry-root .directory-company:last-child { border-bottom: 0; }
+#registry-root .directory-company > * { min-width: 0; }
+#registry-root .directory-company-category { color: var(--directory-muted); font-size: 11px; line-height: 1.6; margin: 0 0 9px; display: flex; align-items: center; gap: 12px; }
+#registry-root .directory-company h2 { font-size: 20px; line-height: 1.35; font-weight: 600; letter-spacing: -.3px; margin: 0 0 6px; overflow-wrap: anywhere; }
+#registry-root .directory-company h2 a { color: var(--directory-ink); text-decoration: none; }
+#registry-root .directory-company h2 a:hover { color: var(--directory-jade); text-decoration: underline; }
+#registry-root .directory-company-other { margin: 0 0 12px; color: var(--directory-muted); font-size: 12px; overflow-wrap: anywhere; }
+#registry-root .directory-company-meta { display: flex; flex-wrap: wrap; gap: 5px 12px; color: var(--directory-muted); font-size: 11px; line-height: 1.8; }
+#registry-root .directory-company-meta span:first-child { color: var(--directory-ink); }
+#registry-root .directory-company-topics { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+#registry-root .directory-topic { border: 1px solid var(--directory-line); border-radius: 4px; padding: 4px 8px; color: var(--directory-jade); font-size: 10px; text-decoration: none; }
+#registry-root .directory-status { color: var(--directory-muted); padding: 1px 6px; border: 1px solid var(--directory-line); border-radius: 4px; }
+#registry-root .directory-company-progress { align-self: center; border-left: 1px solid var(--directory-line); padding-left: 24px; }
+#registry-root .directory-event { font-size: 12px; line-height: 1.8; margin: 0 0 12px; color: var(--directory-ink); overflow-wrap: anywhere; }
+#registry-root .directory-company-progress small { color: var(--directory-muted); font-size: 10px; line-height: 1.6; }
+#registry-root .directory-company-actions { display: flex; align-items: flex-start; flex-direction: column; justify-content: center; padding: 0; border: 0; gap: 5px; }
+#registry-root .directory-website { display: inline-flex; align-items: center; justify-content: space-between; gap: 26px; min-height: 42px; border: 1px solid var(--directory-jade); color: var(--directory-jade); padding: 8px 14px; border-radius: 5px; font-size: 12px; line-height: 1.4; text-decoration: none; font-weight: 600; }
+#registry-root .directory-website:hover { background: var(--directory-tint); }
+#registry-root .directory-company-actions > small, #registry-root .directory-detail-actions > small { color: var(--directory-muted); font-size: 10px; overflow-wrap: anywhere; }
+#registry-root .directory-company-actions > div { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 14px; margin-top: 12px; }
+#registry-root .directory-profile { font-size: 11px; color: var(--directory-muted); min-height: 44px; display: flex; align-items: center; }
+#registry-root .directory-follow { background: transparent; border: 0; color: var(--directory-jade); font-size: 11px; padding: 8px 0 8px 10px; min-height: 44px; font-family: inherit; }
+#registry-root .directory-follow[aria-pressed="true"] { font-weight: 600; }
+#registry-root .directory-follow[aria-pressed="true"]::before { content: "✓ "; }
+#registry-root .directory-pagination { display: flex; align-items: center; justify-content: center; gap: 22px; padding-top: 25px; color: var(--directory-muted); font-size: 12px; }
+#registry-root .directory-pagination button, #registry-root .directory-empty button { background: var(--directory-bg); border: 1px solid var(--directory-line); color: var(--directory-ink); border-radius: 5px; padding: 10px 16px; min-height: 44px; font-size: 12px; font-family: inherit; }
+#registry-root .directory-pagination button:disabled { opacity: .4; cursor: default; }
+#registry-root .directory-empty { padding: 54px 24px; text-align: center; }
+#registry-root .directory-empty > span { font-size: 36px; color: var(--directory-muted); }
+#registry-root .directory-empty h3 { margin: 8px 0 12px; color: var(--directory-ink); font-size: 20px; }
+#registry-root .directory-empty p { color: var(--directory-muted); font-size: 13px; line-height: 1.8; max-width: 480px; margin: 0 auto 22px; }
+#registry-root .directory-empty a { display: inline-block; margin-left: 20px; }
+#registry-root .directory-missing { color: var(--directory-muted); font-size: 12px; line-height: 1.8; }
+#registry-root .directory-back { display: inline-flex; gap: 9px; align-items: center; min-height: 44px; color: var(--directory-muted); font-size: 12px; margin-bottom: 15px; }
+#registry-root .directory-detail-hero { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 30px; border: 1px solid var(--directory-line); border-radius: 10px 10px 0 0; background: var(--directory-bg); }
+#registry-root .directory-detail-hero h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1.2; margin: 4px 0 15px; letter-spacing: -1px; overflow-wrap: anywhere; }
+#registry-root .directory-detail-hero p { color: var(--directory-muted); font-size: 12px; line-height: 1.8; }
+#registry-root .directory-detail-hero .tags { margin-top: 14px; }
+#registry-root .directory-detail-actions { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; gap: 7px; }
+#registry-root .directory-detail-metrics { display: flex; align-items: center; gap: 30px; background: var(--directory-soft); border: 1px solid var(--directory-line); border-top: 0; border-radius: 0 0 10px 10px; padding: 20px 30px; margin-bottom: 30px; }
+#registry-root .directory-detail-metrics > div { display: flex; gap: 10px; align-items: baseline; }
+#registry-root .directory-detail-metrics strong { font-size: 24px; font-weight: 500; font-variant-numeric: tabular-nums; }
+#registry-root .directory-detail-metrics span { font-size: 11px; color: var(--directory-muted); }
+#registry-root .directory-detail-metrics > a { margin-left: auto; color: var(--directory-jade); font-size: 12px; }
+#registry-root .directory-detail-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr); gap: 28px; }
+#registry-root .directory-detail-grid > *, #registry-root .directory-detail-grid .panel { min-width: 0; }
+#registry-root .directory-detail-grid .panel { background: var(--directory-bg); border: 1px solid var(--directory-line); border-radius: 8px; box-shadow: none; padding: 25px; margin-bottom: 22px; color: var(--directory-ink); }
+#registry-root .directory-detail-grid .panel > h2 { font-size: 17px; margin: 0 0 20px; padding: 0 0 14px; border-bottom: 1px solid var(--directory-line); }
+#registry-root .directory-detail-grid .panel p { font-size: 12px; line-height: 1.9; overflow-wrap: anywhere; }
+#registry-root .directory-detail-grid .tag { background: var(--directory-soft); border-color: var(--directory-line); color: var(--directory-muted); border-radius: 4px; font-size: 10px; }
+#registry-root .directory-subheading { color: var(--directory-muted); font-size: 12px; font-weight: 500; margin: 25px 0 12px; }
+#registry-root .directory-aliases { display: flex; flex-wrap: wrap; gap: 8px; }
+#registry-root .directory-records .record { padding: 20px 0; border-bottom: 1px solid var(--directory-line); }
+#registry-root .directory-records .record:last-child { border-bottom: 0; padding-bottom: 0; }
+#registry-root .directory-records .record-meta { display: flex; flex-wrap: wrap; gap: 5px 12px; align-items: baseline; color: var(--directory-muted); font-size: 10px; }
+#registry-root .directory-records h3 { font-size: 15px; line-height: 1.6; margin: 10px 0; }
+#registry-root :is(.directory-records, .directory-timeline) button { border: 0; padding: 0; background: transparent; color: var(--directory-ink); font: inherit; text-align: left; line-height: 1.6; }
+#registry-root :is(.directory-records, .directory-timeline) button:hover { color: var(--directory-jade); text-decoration: underline; text-underline-offset: 4px; }
+#registry-root .directory-timeline article { border-left: 2px solid var(--directory-line); padding: 0 0 24px 20px; margin-left: 3px; }
+#registry-root .directory-timeline article:last-child { padding-bottom: 0; }
+#registry-root .directory-timeline time { color: var(--directory-muted); font-size: 10px; }
+#registry-root .directory-timeline h3 { font-size: 15px; margin: 8px 0; }
+#registry-root .directory-detail-grid .source { border-bottom: 1px solid var(--directory-line); padding: 17px 0; overflow-wrap: anywhere; font-size: 12px; line-height: 1.8; }
+#registry-root .directory-detail-grid .source:first-of-type { padding-top: 0; }
+#registry-root .directory-detail-grid .source > a { color: var(--directory-jade); }
+#registry-root .directory-detail-grid .source small, #registry-root .directory-detail-grid .status, #registry-root .directory-detail-grid .panel > small { font-size: 10px; color: var(--directory-muted); line-height: 1.9; }
+@media (min-width: 1600px) { #registry-root .directory-company { grid-template-columns: minmax(0, 1.5fr) minmax(200px, 1fr) minmax(190px, .7fr); } }
+@media (max-width: 1150px) {
+  #registry-root .directory-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #registry-root .directory-search { grid-column: 1 / -1; }
+  #registry-root .directory-company { grid-template-columns: minmax(0, 1fr) 185px; gap: 15px 25px; }
+  #registry-root .directory-company-progress { grid-column: 1; border-left: 0; padding-left: 0; }
+  #registry-root .directory-company-actions { grid-column: 2; grid-row: 1 / 3; }
+  #registry-root .directory-detail-metrics { gap: 20px; flex-wrap: wrap; }
+  #registry-root .directory-detail-metrics > a { margin-left: 0; }
+}
+@media (max-width: 760px) {
+  #registry-root .directory-lead { flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 18px; }
+  #registry-root .directory-lead p { font-size: 13px; }
+  #registry-root .directory-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 17px 16px 8px; gap: 15px 12px; }
+  #registry-root .directory-filters > label[for="company-topic"] { grid-column: 1 / -1; }
+  #registry-root .directory-filters select, #registry-root .directory-filters input[type="search"] { font-size: 16px; }
+  #registry-root .directory-result-heading { align-items: flex-start; gap: 10px; }
+  #registry-root .directory-result-heading > small { max-width: 110px; text-align: right; font-size: 10px; line-height: 1.6; }
+  #registry-root .directory-company { grid-template-columns: minmax(0, 1fr); padding: 23px 19px; gap: 16px; }
+  #registry-root .directory-company-actions { grid-column: 1; grid-row: auto; display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; padding-top: 14px; border-top: 1px solid var(--directory-line); }
+  #registry-root .directory-company-actions > small { grid-column: 1; }
+  #registry-root .directory-company-actions > div { grid-column: 2; grid-row: 1 / 3; margin-top: 0; justify-content: flex-end; gap: 12px; }
+  #registry-root .directory-website { gap: 13px; font-size: 11px; }
+  #registry-root .directory-company-progress { grid-column: 1; }
+  #registry-root .directory-event { margin-bottom: 5px; }
+  #registry-root .directory-detail-hero { padding: 23px 20px; flex-direction: column; align-items: flex-start; gap: 18px; }
+  #registry-root .directory-detail-actions { flex-direction: row; align-items: center; flex-wrap: wrap; width: 100%; gap: 10px 17px; }
+  #registry-root .directory-detail-actions > small { order: 3; width: 100%; }
+  #registry-root .directory-detail-metrics { padding: 20px; gap: 18px 23px; }
+  #registry-root .directory-detail-metrics > div { flex-direction: column; gap: 4px; }
+  #registry-root .directory-detail-metrics > a { width: 100%; padding-top: 8px; }
+  #registry-root .directory-detail-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  #registry-root .directory-detail-grid .panel { padding: 21px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { #registry-root * { scroll-behavior: auto; transition: none !important; } }

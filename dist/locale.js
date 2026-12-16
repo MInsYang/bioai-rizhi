@@ -4,6 +4,63 @@
   const supportedLanguages = ["zh-CN", "zh-Hant", "en"];
   const STORAGE_KEY = "bioai-language";
   const messages = {
+  "原始出处": ["原始出處", "Original source"],
+  "暂时无法读取此栏。": [
+    "暫時無法讀取此欄。",
+    "This section is temporarily unavailable."
+  ],
+  "搜索公司动态、论文或模型": [
+    "搜尋公司動態、論文或模型",
+    "Search news, papers or models"
+  ],
+  "全部动态": [
+    "全部動態",
+    "All stories"
+  ],
+  "AI 生成示意图": [
+    "AI 生成示意圖",
+    "AI illustration"
+  ],
+  "如何比较虚拟细胞模型？": [
+    "如何比較虛擬細胞模型？",
+    "How do virtual cell models compare?"
+  ],
+  "从预测任务、数据和评估方法，读懂论文里的模型表现。": [
+    "從預測任務、資料和評估方法，讀懂論文裡的模型表現。",
+    "Read the results in context, from prediction tasks and training data to benchmarks."
+  ],
+  "读专题": [
+    "讀專題",
+    "Read the guide"
+  ],
+  "重点期刊": [
+    "重點期刊",
+    "Selected journals"
+  ],
+  "已核验的产业事件": [
+    "已核驗的產業事件",
+    "Verified industry events"
+  ],
+  "时间线": [
+    "時間軸",
+    "Timeline"
+  ],
+  "按中英文名和品牌别名，查公司官网与披露记录。": [
+    "按中英文名和品牌別名，查公司官網與揭露紀錄。",
+    "Find company websites and announcements by name or alias."
+  ],
+  "每天北京时间 08:00，汇总前 24 小时收录的原文。": [
+    "每天北京時間 08:00，彙整前 24 小時收錄的原文。",
+    "A roundup of the past 24 hours at 08:00 Beijing time."
+  ],
+  "用 RSS 订阅更新，或让 AI 助手检索本站资料。": [
+    "用 RSS 訂閱更新，或讓 AI 助手檢索本站資料。",
+    "Follow the RSS feed or search the collection with your AI assistant."
+  ],
+  "万相生元": [
+    "萬相生元",
+    "Wanxiang Shengyuan"
+  ],
   "收录记录": ["收錄記錄", "Indexed records"],
   "官方目录信息，正文未采集": ["官方目錄資訊，正文未採集", "Official index metadata; full text not collected"],
   "仅收录官方列表中的标题、发布日期与原始链接；未采集摘要或正文。": ["僅收錄官方列表中的標題、發布日期與原始連結；未採集摘要或正文。", "Only the title, publication date, and original link from the official index are stored. No abstract or full text has been collected."],

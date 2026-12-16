@@ -22,8 +22,8 @@ function themeControl(markup, id) {
 test('the initial shell resolves appearance before CSS and exposes the shared controller contract', () => {
   const script = html.match(/<script\b[^>]*src="\/theme\.js[^]*?<\/script>/)[0];
   assert(script.includes('data-theme-key="bioai.theme"'));
-  assert(script.includes('data-day-color="#f3f0e5"'));
-  assert(script.includes('data-night-color="#171d1b"'));
+  assert(script.includes('data-day-color="#fbfcf9"'));
+  assert(script.includes('data-night-color="#0b1f1f"'));
   assert(!/\b(?:async|defer)\b/.test(script));
   assert(html.indexOf(script) < html.indexOf('rel="stylesheet"'));
   themeControl(html, 'site-theme');

@@ -154,7 +154,8 @@ test('every explicitly annotated shell phrase and template translation is presen
 test('resource headings and records preserve original titles even when they equal an interface dictionary key', () => {
   const source = fs.readFileSync('dist/app.js', 'utf8'), l = createLocale(environment().env);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
-  const fn = name => vm.runInNewContext('(' + source.match(new RegExp('function ' + name + '\\([^]*?\\n  \\}'))[0] + ')', {tr: l.t, l, esc, date: l.date, topicName: id => id, anchor: (url, title) => esc(title)});
+  const isDirectory = vm.runInNewContext(source.match(/const isDirectory = ([^\n]+);/)[1]);
+  const fn = name => vm.runInNewContext('(' + source.match(new RegExp('function ' + name + '\\([^]*?\\n  \\}'))[0] + ')', {tr: l.t, l, esc, date: l.date, isDirectory, topicName: id => id, anchor: (url, title) => esc(title)});
   const heading = fn('heading');
   assert(heading('新闻与文章', 'SOURCE RECORD', '信息来源', true).includes('>新闻与文章</h1>'));
   assert(heading('新闻与文章', 'SOURCE RECORD', '信息来源', true).includes('>信息来源</p>'));
