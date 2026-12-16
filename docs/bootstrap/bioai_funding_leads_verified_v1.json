@@ -1,0 +1,2524 @@
+{
+  "metadata": {
+    "version": "funding-leads-verified-2026-12-v1",
+    "reviewed_at": "2026-12-16T12:30:28.730178+00:00",
+    "review_method": "agent_assisted_source_fact_review",
+    "scope": "The 12 remaining official-index financing leads in verified-public-leads.json; publication disclosures, deduplicated, no per-investor cheque inference.",
+    "inventory_count": 12,
+    "source_count": 12,
+    "supporting_source_count": 9,
+    "entity_count": 56,
+    "event_count": 12,
+    "relation_count": 54,
+    "date_contract": "Official CMS/repost publication dates are preserved on sources; event dates use explicit original historical publication dates when corroborated. occurred_at remains null. Date-only ISO midnight is a storage placeholder, not an observed hour.",
+    "identity_contract": "Existing company slugs and verified source identity reused. Named arms, funds, companies and individuals remain distinct; personal roles do not create employer investment edges. No directory wall additions.",
+    "amount_contract": "Original currencies and approximate ranges retained; cumulative seed/A disclosures labelled and excluded from additive round totals. No currency conversions or inferred individual amounts.",
+    "quotation_contract": "At most 25 English prose words or 180 Chinese characters per source in excerpt_spans; investor names are structured facts. Participant clause offsets and hashes refer to normalized public captures.",
+    "capture_index_path": "work/coverage-2026-12-16/finance/capture-index.json",
+    "robots_contract": "Each arbitrary source fetch was preceded by a robots request with ChatGPT-User; 404 robots are recorded as unavailable rather than a claimed policy. No blocked paths fetched.",
+    "unverified_inventory_count": 0,
+    "amount_ambiguous_disclosure_keys": [
+      "fulmz-2020-11-a",
+      "vivodyne-2023-11-total-seed"
+    ]
+  },
+  "inventory": [
+    {
+      "raw_item_id": "6dc3238b-b5ba-4779-bf6a-22c3fca2d56b",
+      "company_slug": "tenk-genomics",
+      "title": "【首发】万乘基因获北极光创投数千万融资，降低单细胞测序应用门槛",
+      "url": "https://www.10kgenomics.com/article-item-5.html",
+      "published_at": null,
+      "reviewed_publication_date": "2021-02-05T08:00:00+08:00",
+      "official_page_publication_date": "2021-06-21T00:00:00+08:00",
+      "disposition": "reviewed_group",
+      "round_key": "tenk-genomics-2021-02-pre-a",
+      "reason": "官网2021-06-21为转载发布时间；动脉网首发2021-02-05 08:00，非融资交割日。北极光创投为明确披露的独家投资方；不与后续A轮混同。"
+    },
+    {
+      "raw_item_id": "ebf86e9c-6a57-4492-ba48-8c24c1b661d5",
+      "company_slug": "tenk-genomics",
+      "title": "万乘基因研发高通量单细胞测序技术 获500万天使轮融资",
+      "url": "https://www.10kgenomics.com/article-item-7.html",
+      "published_at": null,
+      "reviewed_publication_date": "2019-03-22T08:00:00+08:00",
+      "official_page_publication_date": "2019-03-22T00:00:00+08:00",
+      "disposition": "reviewed_group",
+      "round_key": "tenk-genomics-2019-03-angel",
+      "reason": "官网与动脉网首发日期均为2019-03-22；这是披露日，不由后续回顾文章的2019年初或工商记录推断精确交割日。仅合力投资具名。"
+    },
+    {
+      "raw_item_id": "91416b15-1495-4c65-9422-a1d98c9327c5",
+      "company_slug": "bit-bio",
+      "title": "bit.bio secures $25 million as demand for its human cell models reaches record levels",
+      "url": "https://www.bit.bio/news/bit.bio-secures-25-million-as-demand-for-its-human-cell-models-reaches-record-levels",
+      "published_at": "2026-11-04T00:00:00.000Z",
+      "reviewed_publication_date": "2026-11-04T00:00:00+00:00",
+      "official_page_publication_date": "2026-11-04T00:00:00+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "bit-bio-2026-11-d",
+      "reason": "官网明确Series D及$25M；同年Series C为历史背景。M&G Investments为老股东，Jonathan Milner为具名个人投资者；Abcam仅为其履历，不建立Abcam投资关系。"
+    },
+    {
+      "raw_item_id": "25bee2a5-1ac7-4cb4-b50d-6f4b2449f9ae",
+      "company_slug": "bighat-biosciences",
+      "title": "BigHat Biosciences Announces $75 Million Series C Financing to Advance AI-Designed Therapeutics and Leading Agentic Data Platform for Rapid Protein Design",
+      "url": "https://www.bighatbio.com/news/bighat-biosciences-announces-75-million-series-c-financing",
+      "published_at": "2026-09-24T00:00:00.000Z",
+      "reviewed_publication_date": "2026-09-24T00:00:00+00:00",
+      "official_page_publication_date": "2026-09-24T00:00:00+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "bighat-biosciences-2026-09-c",
+      "reason": "本轮为$75M Series C；$223M为公司累计融资，2025年$44M Series B extension为背景，不重复相加。16家具名投资方中DFJ Growth与Premji Invest联合领投，正文existing investors所列11家保留follow_on。Amgen Ventures、Merck Global Health Innovation Fund不合并到药企母体；Eli Lilly and Company复用既有eli-lilly。"
+    },
+    {
+      "raw_item_id": "8e7ed840-cba2-484d-9415-1a634748642c",
+      "company_slug": "basecamp-research",
+      "title": "Basecamp Research raises $140M to advance AI-designed therapeutics",
+      "url": "https://www.basecamp-research.com/news-research/basecamp-research-raises-140m-to-advance-ai-designed-therapeutics",
+      "published_at": "2026-09-23T00:00:00.000Z",
+      "reviewed_publication_date": "2026-09-23T00:00:00+01:00",
+      "official_page_publication_date": "2026-09-23T00:00:00+01:00",
+      "disposition": "reviewed_group",
+      "round_key": "basecamp-research-2026-09-c",
+      "reason": "官网9月23日披露$140M Series C，S32领投。Menlo Ventures' Anthology Fund为直接具名基金，不连到其管理方或Anthropic；Sovereign AI复用既有英国基金。官网本轮投资名单为NVIDIA，按其具名口径复用nvidia，不擅自改为NVentures。André Hoffmann为个人出资者，Roche只是职务背景；其他未具名行业高管不连边。"
+    },
+    {
+      "raw_item_id": "32ae8b11-9bbb-4b56-8f3d-285638057010",
+      "company_slug": "daxiang-bio",
+      "title": "大橡科技完成逾亿元B轮融资，“类器官芯片+AI+自动化” 驱动新药研发和精准治疗产业变革",
+      "url": "https://www.daxiangbio.cn/news/267.html",
+      "published_at": "2026-02-13T00:00:00.000Z",
+      "reviewed_publication_date": "2026-02-13T00:00:00+08:00",
+      "official_page_publication_date": "2026-02-13T00:00:00+08:00",
+      "disposition": "reviewed_group",
+      "round_key": "daxiang-bio-2026-02-b",
+      "reason": "2026-02-13为公告日期；逾亿元为本轮金额。原文为两只基金联合投资，没有领投表述，两方均记participant；不把政府部门或基金管理人代替直接具名基金。"
+    },
+    {
+      "raw_item_id": "710d7881-2fcb-4146-b70b-dc45834ba5dc",
+      "company_slug": "cellular-intelligence",
+      "title": "Somite.ai announces strategic investment from AMD Ventures to accelerate foundation models for cell therapy",
+      "url": "https://www.cellularintelligence.com/news/somite-ai-announces-strategic-investment-from-amd-ventures",
+      "published_at": "2025-08-20T00:00:00.000Z",
+      "reviewed_publication_date": "2025-08-20T00:00:00-04:00",
+      "official_page_publication_date": "2025-08-20T00:00:00-04:00",
+      "disposition": "reviewed_group",
+      "round_key": "cellular-intelligence-2025-08-strategic",
+      "reason": "2025-08-20公告为AMD Ventures战略投资，金额未披露；$47M是同年5月已完成Series A的背景，不作为本次金额或新关系。2026-01-07官网明确Somite更名Cellular Intelligence，复用cellular-intelligence；AMD Ventures独立于AMD经营公司。"
+    },
+    {
+      "raw_item_id": "46e8a5aa-5f75-4df7-bb9b-9f1bb4da02b5",
+      "company_slug": "fulmz",
+      "title": "费米子化药AI研发平台FermiNet标准化交付PCC，团队完成A轮融资，累计融资额上亿",
+      "url": "https://www.fulmz.com/cn/news/fermion-recently-completes-over-100-million-yuan-in-series-a-financing/",
+      "published_at": "2024-02-05T00:00:00.000Z",
+      "reviewed_publication_date": "2020-11-12T08:00:00+08:00",
+      "official_page_publication_date": "2024-02-05T00:00:00+08:00",
+      "disposition": "reviewed_group",
+      "round_key": "fulmz-2020-11-a",
+      "reason": "正文原始披露2020-11-12，官网CMS 2024-02-05为后续发布，不作融资发生日。标题为累计融资额上亿，正文为累计上亿元A轮，累计范围不够清楚，保留原口径、不认定单轮新增金额；三家是本轮投资者。挑战者资本只出现在此前Pre-A角色回顾，不作为A轮新增关系；未具名等不连边。"
+    },
+    {
+      "raw_item_id": "53508479-325d-46f9-a88d-f372fe06b47e",
+      "company_slug": "fulmz",
+      "title": "费米子科技逆势完成B轮超亿元融资，全球CNS新药管线推进最快AI Biotech",
+      "url": "https://www.fulmz.com/cn/news/fermion-completes-over-100-million-in-series-b-funding/",
+      "published_at": "2024-02-05T00:00:00.000Z",
+      "reviewed_publication_date": "2022-07-18T08:00:00+08:00",
+      "official_page_publication_date": "2024-02-05T00:00:00+08:00",
+      "disposition": "reviewed_group",
+      "round_key": "fulmz-2022-07-b",
+      "reason": "正文及动脉网原始披露为2022-07-18，2024-02-05为官网CMS日期。超亿元明确为B轮；讯飞创投、正轩资本未披露领投角色，熊猫资本、挑战者创投为老股东继续跟投。按官网和原首发的具名机构，不从其他数据库推定具体出资基金或单家金额。"
+    },
+    {
+      "raw_item_id": "85dbf8d6-99cd-4de4-bb45-9d5d76725b86",
+      "company_slug": "fulmz",
+      "title": "AI新药公司“费米子”获数千万元Pre-A轮融资，挑战者和熊猫基金投资",
+      "url": "https://www.fulmz.com/cn/news/fermion-secures-multi-million-pre-a-round-funding/",
+      "published_at": "2024-02-05T00:00:00.000Z",
+      "reviewed_publication_date": "2019-06-14T18:00:00+08:00",
+      "official_page_publication_date": "2024-02-05T00:00:00+08:00",
+      "disposition": "reviewed_group",
+      "round_key": "fulmz-2019-06-pre-a",
+      "reason": "原始披露2019-06-14 18:00；官网CMS 2024-02-05不是融资日期。原报道名为挑战者和熊猫资本，官网改为熊猫基金；以同轮和后续官方A轮回顾确认对应熊猫资本，不另造基金实体。挑战者领投角色由2020-11-12官网及动脉网对该Pre-A的明确回顾补证；此前和本轮不混同。"
+    },
+    {
+      "raw_item_id": "e7f65c6f-2a96-4b4c-9e3b-7e2be1bc2eea",
+      "company_slug": "vivodyne",
+      "title": "Vivodyne Announces $38 Million Seed Financing Led By Khosla Ventures",
+      "url": "https://www.vivodyne.com/blog/vivodyne-announces-38-million-seed-financing-led-by-khosla-ventures",
+      "published_at": "2023-11-22T00:00:00.000Z",
+      "reviewed_publication_date": "2023-11-22T00:00:00-05:00",
+      "official_page_publication_date": "2023-11-22T00:00:00-05:00",
+      "disposition": "reviewed_group",
+      "round_key": "vivodyne-2023-11-total-seed",
+      "reason": "原文为$38M in total seed financing，保留累计种子融资口径；与2021已披露$4M种子融资存在包含风险，不能相加成$42M，也不推算本次新增$34M。Khosla Ventures领投，另外四家参与；未按各轮分拆其投资额。"
+    },
+    {
+      "raw_item_id": "cc86fa60-3ff7-4ebd-ae41-31400f8a27ce",
+      "company_slug": "vivodyne",
+      "title": "Vivodyne raises $4 million in Seed Funding, led by Kairos Ventures",
+      "url": "https://www.vivodyne.com/blog/vivodyne-raises-4-million-in-seed-funding-led-by-kairos-ventures",
+      "published_at": "2021-03-29T00:00:00.000Z",
+      "reviewed_publication_date": "2021-03-29T00:00:00-04:00",
+      "official_page_publication_date": "2021-03-29T00:00:00-04:00",
+      "disposition": "reviewed_group",
+      "round_key": "vivodyne-2021-03-seed",
+      "reason": "官网2021-03-29披露$4M种子轮，Kairos Ventures领投。保留独立的历史披露；2023的$38M表述为累计种子融资，禁止跨两个披露简单求和。"
+    }
+  ],
+  "entities": [
+    {
+      "slug": "northern-light-venture-capital",
+      "name_en": "北极光创投",
+      "name_zh": "北极光创投",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "北极光创投"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "tenk-genomics",
+      "name_en": "TENK Genomics",
+      "name_zh": "万乘基因",
+      "entity_kind": "operating_company",
+      "evidence_names": [
+        "TENK Genomics"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    },
+    {
+      "slug": "heli-investment",
+      "name_en": "合力投资",
+      "name_zh": "合力投资",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "合力投资"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "m-and-g-investments",
+      "name_en": "M&G Investments",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "M&G Investments"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "jonathan-milner",
+      "name_en": "Jonathan Milner",
+      "name_zh": "",
+      "entity_kind": "individual_investor",
+      "evidence_names": [
+        "Dr Jonathan Milner",
+        "Jonathan Milner"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "bit-bio",
+      "name_en": "bit.bio",
+      "name_zh": "",
+      "entity_kind": "operating_company",
+      "evidence_names": [
+        "bit.bio"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    },
+    {
+      "slug": "dfj-growth",
+      "name_en": "DFJ Growth",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "DFJ Growth"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "premji-invest",
+      "name_en": "Premji Invest",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Premji Invest"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "catalio-capital-management",
+      "name_en": "Catalio Capital Management",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Catalio Capital Management"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    },
+    {
+      "slug": "lg-technology-ventures",
+      "name_en": "LG Technology Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "LG Technology Ventures"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "sigmas-group",
+      "name_en": "Sigmas Group",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Sigmas Group"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "8vc",
+      "name_en": "8VC",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "8VC"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "alexandria-venture-investments",
+      "name_en": "Alexandria Venture Investments",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Alexandria Venture Investments"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "amgen-ventures",
+      "name_en": "Amgen Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Amgen Ventures"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "andreessen-horowitz",
+      "name_en": "Andreessen Horowitz",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Andreessen Horowitz"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    },
+    {
+      "slug": "discovery-ventures",
+      "name_en": "Discovery Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Discovery Ventures"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "grids-capital",
+      "name_en": "GRIDS Capital",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "GRIDS Capital"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "intermountain-ventures",
+      "name_en": "Intermountain Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Intermountain Ventures"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "eli-lilly",
+      "name_en": "Eli Lilly",
+      "name_zh": "礼来",
+      "entity_kind": "operating_company",
+      "evidence_names": [
+        "Eli Lilly and Company"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    },
+    {
+      "slug": "merck-global-health-innovation-fund",
+      "name_en": "Merck Global Health Innovation Fund",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Merck Global Health Innovation Fund"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "quadrille-capital",
+      "name_en": "Quadrille Capital",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Quadrille Capital"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "s32",
+      "name_en": "S32",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Section 32",
+        "S32"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false,
+      "identity_note": "S32 is the current name of Section 32; use one entity for both disclosures.",
+      "identity_evidence_source_keys": [
+        "s32-identity-biopharmatrend"
+      ]
+    },
+    {
+      "slug": "bighat-biosciences",
+      "name_en": "BigHat Biosciences",
+      "name_zh": "",
+      "entity_kind": "operating_company",
+      "evidence_names": [
+        "BigHat Biosciences"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    },
+    {
+      "slug": "anthology-fund",
+      "name_en": "Menlo Ventures' Anthology Fund",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Menlo Ventures' Anthology Fund"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false,
+      "identity_note": "Directly disclosed fund; do not substitute Menlo Ventures or Anthropic."
+    },
+    {
+      "slug": "european-tech-collective",
+      "name_en": "European Tech Collective",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "European Tech Collective"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "firebrand-river-capital",
+      "name_en": "Firebrand River Capital",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Firebrand River Capital"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "inception-fund",
+      "name_en": "Inception Fund",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Inception Fund"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "king-philanthropies",
+      "name_en": "King Philanthropies",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "King Philanthropies"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "nato-innovation-fund",
+      "name_en": "NATO Innovation Fund",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "NATO Innovation Fund"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "nvidia",
+      "name_en": "NVIDIA",
+      "name_zh": "",
+      "entity_kind": "operating_company",
+      "evidence_names": [
+        "NVIDIA"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    },
+    {
+      "slug": "postscriptum",
+      "name_en": "PostScriptum",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "PostScriptum"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "redalpine",
+      "name_en": "Redalpine",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Redalpine"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "rockefeller-foundation",
+      "name_en": "The Rockefeller Foundation",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "The Rockefeller Foundation"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "singular",
+      "name_en": "Singular",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Singular"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "uk-sovereign-ai-fund",
+      "name_en": "UK Sovereign AI Fund",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Sovereign AI"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true,
+      "identity_note": "Official UK government fund self-identifies as Sovereign AI and confirms the investment; reuse existing UK Sovereign AI Fund entity.",
+      "identity_evidence_source_keys": [
+        "basecamp-sovereign-ai-identity"
+      ]
+    },
+    {
+      "slug": "true-ventures",
+      "name_en": "True Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "True Ventures"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "andre-hoffmann",
+      "name_en": "André Hoffmann",
+      "name_zh": "",
+      "entity_kind": "individual_investor",
+      "evidence_names": [
+        "André Hoffmann"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "basecamp-research",
+      "name_en": "Basecamp Research",
+      "name_zh": "",
+      "entity_kind": "operating_company",
+      "evidence_names": [
+        "Basecamp Research"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    },
+    {
+      "slug": "beijing-pharmaceutical-health-industry-investment-fund",
+      "name_en": "北京市医药健康产业投资基金",
+      "name_zh": "北京市医药健康产业投资基金",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "北京市医药健康产业投资基金",
+        "北京医药产业基金"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "beijing-etdz-industry-upgrade-fund-ii",
+      "name_en": "北京经济技术开发区产业升级股权投资基金二期",
+      "name_zh": "北京经济技术开发区产业升级股权投资基金二期",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "北京经济技术开发区产业升级股权投资基金二期",
+        "经开区产业升级基金"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "daxiang-bio",
+      "name_en": "大橡科技",
+      "name_zh": "大橡科技",
+      "entity_kind": "operating_company",
+      "evidence_names": [
+        "大橡科技"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    },
+    {
+      "slug": "amd-ventures",
+      "name_en": "AMD Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "AMD Ventures"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "cellular-intelligence",
+      "name_en": "Cellular Intelligence",
+      "name_zh": "",
+      "entity_kind": "operating_company",
+      "evidence_names": [
+        "Cellular Intelligence",
+        "Somite.ai",
+        "Somite"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true,
+      "identity_note": "Official January 7, 2026 rebrand announcement confirms Somite and Cellular Intelligence are the same company.",
+      "identity_evidence_source_keys": [
+        "ci-20260107-company-identity"
+      ]
+    },
+    {
+      "slug": "panda-capital",
+      "name_en": "熊猫资本",
+      "name_zh": "熊猫资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "熊猫资本",
+        "熊猫基金"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "guangzhou-financial-holdings",
+      "name_en": "广州金控",
+      "name_zh": "广州金控",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "广州金控"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false,
+      "identity_note": "Use the organization name exactly as disclosed; no named subsidiary or individual fund is inferred."
+    },
+    {
+      "slug": "tongsheng-capital",
+      "name_en": "同晟资本",
+      "name_zh": "同晟资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "同晟资本"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "fulmz",
+      "name_en": "Fermion",
+      "name_zh": "费米子",
+      "entity_kind": "operating_company",
+      "evidence_names": [
+        "Fermion"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    },
+    {
+      "slug": "iflytek-ventures",
+      "name_en": "讯飞创投",
+      "name_zh": "讯飞创投",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "讯飞创投"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "zhengxuan-investment",
+      "name_en": "正轩资本",
+      "name_zh": "正轩资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "正轩资本"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "challengers-capital",
+      "name_en": "挑战者创投",
+      "name_zh": "挑战者资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "挑战者创投",
+        "挑战者资本",
+        "挑战者"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "khosla-ventures",
+      "name_en": "Khosla Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Khosla Ventures"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "kairos-ventures",
+      "name_en": "Kairos Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Kairos Ventures"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "cs-ventures",
+      "name_en": "CS Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "CS Ventures"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "mbx-capital",
+      "name_en": "MBX Capital",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "MBX Capital"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "bison-ventures",
+      "name_en": "Bison Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Bison Ventures"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "vivodyne",
+      "name_en": "Vivodyne",
+      "name_zh": "",
+      "entity_kind": "operating_company",
+      "evidence_names": [
+        "Vivodyne"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    }
+  ],
+  "sources": [
+    {
+      "key": "tenk-20210205-official-reprint",
+      "company_slug": "tenk-genomics",
+      "registry_key": "section-tenk-genomics-e39cff0c9b",
+      "publisher": "TENK Genomics · Newsroom",
+      "source_type": "newsroom",
+      "url": "https://www.10kgenomics.com/article-item-5.html",
+      "title": "【首发】万乘基因获北极光创投数千万融资，降低单细胞测序应用门槛",
+      "published_at": "2021-06-21T00:00:00+08:00",
+      "published_on": "2021-06-21",
+      "date_precision": "date",
+      "original_raw_item_id": "6dc3238b-b5ba-4779-bf6a-22c3fca2d56b",
+      "body_sha256": "434df692cc4487b8859976ef7547fe8db297c700eda3fc2466679dba7a83b3a1",
+      "normalized_sha256": "f99ce7423cc5a14280a8500f12ca508156132d3c3945dc3f4c463889ba8b52c8",
+      "observed_at": "2026-12-16T12:20:47.537915+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:20:48 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/tenk-genomics-6dc3238b.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/tenk-genomics-6dc3238b.txt",
+      "robots_url": "https://www.10kgenomics.com/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.10kgenomics.com-robots.txt",
+      "robots_body_sha256": "acc2d578eee9b1f1d47d452c6f15d54294d530201e6c9ad5e12cfc19d07c4d4d",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.10kgenomics.com/article-item-5.html",
+      "excerpt_spans": [
+        "宣布完成数千万元Pre-A轮融资，由北极光创投独家投资。"
+      ],
+      "excerpt": "宣布完成数千万元Pre-A轮融资，由北极光创投独家投资。",
+      "investor_facts": [
+        "北极光创投"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 500,
+          "normalized_end": 556,
+          "context_sha256": "122dcad86247f195a4cb6448a26f8dc04e4b15f534a88cab4f8bade06ad823c9",
+          "investor_names": [
+            "北极光创投"
+          ],
+          "relationship_basis": "explicit_current_disclosure_investment_statement"
+        }
+      ],
+      "index_publication_date": null,
+      "publication_date_note": "Official page prints 2021-06-21; the same named round was first reported by VCBeat on 2021-02-05 08:00 China time. Keep the repost date and use the original disclosure date for the event.",
+      "original_published_at": "2021-02-05T08:00:00+08:00",
+      "original_published_on": "2021-02-05",
+      "supporting_source_keys": [
+        "tenk-20210205-vbdata"
+      ]
+    },
+    {
+      "key": "tenk-20190322-official",
+      "company_slug": "tenk-genomics",
+      "registry_key": "section-tenk-genomics-e39cff0c9b",
+      "publisher": "TENK Genomics · Newsroom",
+      "source_type": "newsroom",
+      "url": "https://www.10kgenomics.com/article-item-7.html",
+      "title": "万乘基因研发高通量单细胞测序技术 获500万天使轮融资",
+      "published_at": "2019-03-22T00:00:00+08:00",
+      "published_on": "2019-03-22",
+      "date_precision": "date",
+      "original_raw_item_id": "ebf86e9c-6a57-4492-ba48-8c24c1b661d5",
+      "body_sha256": "e7cf4292bf2487af2d28eb3d6b4205ea2980d1b827820e0c24338a741d44d8e1",
+      "normalized_sha256": "8ff6b954ef0769bcc7aba76414c44d07cf172db80f2e68a9b27a8943904c051f",
+      "observed_at": "2026-12-16T12:20:48.403004+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:20:48 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/tenk-genomics-ebf86e9c.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/tenk-genomics-ebf86e9c.txt",
+      "robots_url": "https://www.10kgenomics.com/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.10kgenomics.com-robots.txt",
+      "robots_body_sha256": "acc2d578eee9b1f1d47d452c6f15d54294d530201e6c9ad5e12cfc19d07c4d4d",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.10kgenomics.com/article-item-7.html",
+      "excerpt_spans": [
+        "万乘基因已完成500万元天使轮融资，投资方为合力投资。"
+      ],
+      "excerpt": "万乘基因已完成500万元天使轮融资，投资方为合力投资。",
+      "investor_facts": [
+        "合力投资"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 496,
+          "normalized_end": 534,
+          "context_sha256": "bf13da0fa524720bbc077b5b5df25e3866ddc112b2259fbac09fe0285ed96451",
+          "investor_names": [
+            "合力投资"
+          ],
+          "relationship_basis": "explicit_current_disclosure_investment_statement"
+        }
+      ],
+      "index_publication_date": null,
+      "publication_date_note": "Publication date printed by the official article; closing date is not inferred.",
+      "original_published_at": "2019-03-22T08:00:00+08:00",
+      "original_published_on": "2019-03-22",
+      "supporting_source_keys": [
+        "tenk-20190322-vbdata"
+      ]
+    },
+    {
+      "key": "bit-bio-20261104",
+      "company_slug": "bit-bio",
+      "registry_key": "section-bit-bio-cc36c85655",
+      "publisher": "bit.bio · Newsroom",
+      "source_type": "newsroom",
+      "url": "https://www.bit.bio/news/bit.bio-secures-25-million-as-demand-for-its-human-cell-models-reaches-record-levels",
+      "title": "bit.bio secures $25 million as demand for its human cell models reaches record levels",
+      "published_at": "2026-11-04T00:00:00+00:00",
+      "published_on": "2026-11-04",
+      "date_precision": "date",
+      "original_raw_item_id": "91416b15-1495-4c65-9422-a1d98c9327c5",
+      "body_sha256": "791e2a55b5d492c1c5dfafdbf7526846479083a61ae2dc51a022366abe1c0486",
+      "normalized_sha256": "5c7e5e04d2844ec1577102c6ba626364234ee007b6f494fa7e7d630a67457794",
+      "observed_at": "2026-12-16T12:20:47.641162+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:20:48 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/bit-bio-91416b15.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/bit-bio-91416b15.txt",
+      "robots_url": "https://www.bit.bio/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.bit.bio-robots.txt",
+      "robots_body_sha256": "f5b0b47f59a910de8668000d17bc7173a2960b2004f281788cd314ac6b5a84d2",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.bit.bio/news/bit.bio-secures-25-million-as-demand-for-its-human-cell-models-reaches-record-levels",
+      "excerpt_spans": [
+        "has secured $25 million in Series D funding",
+        "backing from existing investor M&G Investments and Dr Jonathan Milner"
+      ],
+      "excerpt": "has secured $25 million in Series D funding\n[…]\nbacking from existing investor M&G Investments and Dr Jonathan Milner",
+      "investor_facts": [
+        "M&G Investments",
+        "Dr Jonathan Milner"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 5681,
+          "normalized_end": 5871,
+          "context_sha256": "9c1fd08d0a585617d61bbdbd3b05b5cf10c1ff18aa0c02264e8215f0f5d2ac62",
+          "investor_names": [
+            "M&G Investments",
+            "Dr Jonathan Milner"
+          ],
+          "relationship_basis": "explicit_current_disclosure_investment_statement"
+        }
+      ],
+      "index_publication_date": "2026-11-04T00:00:00.000Z",
+      "publication_date_note": "Publication date printed by the official article; closing date is not inferred."
+    },
+    {
+      "key": "bighat-20260924",
+      "company_slug": "bighat-biosciences",
+      "registry_key": "section-bighat-biosciences-c7eb588541",
+      "publisher": "BigHat Biosciences · Newsroom",
+      "source_type": "newsroom",
+      "url": "https://www.bighatbio.com/news/bighat-biosciences-announces-75-million-series-c-financing",
+      "title": "BigHat Biosciences Announces $75 Million Series C Financing to Advance AI-Designed Therapeutics and Leading Agentic Data Platform for Rapid Protein Design",
+      "published_at": "2026-09-24T00:00:00+00:00",
+      "published_on": "2026-09-24",
+      "date_precision": "date",
+      "original_raw_item_id": "25bee2a5-1ac7-4cb4-b50d-6f4b2449f9ae",
+      "body_sha256": "9c7abfee3758bff9d82efb9d53886b26c319194c2d1910bbbf0162a3f2f37d6d",
+      "normalized_sha256": "42ca067b385df553ce289ad4e1aafd17dd0365d9e59119026e00e2dad0fea6c8",
+      "observed_at": "2026-12-16T12:20:47.531714+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:20:48 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/bighat-biosciences-25bee2a5.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/bighat-biosciences-25bee2a5.txt",
+      "robots_url": "https://www.bighatbio.com/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.bighatbio.com-robots.txt",
+      "robots_body_sha256": "d0285ab9f2acef8094d2c3aef78ca444be6ee4ca2e5d595da5eb0615762c9fef",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.bighatbio.com/news/bighat-biosciences-announces-75-million-series-c-financing",
+      "excerpt_spans": [
+        "a $75 million Series C financing",
+        "The round was co-led by DFJ Growth & Premji Invest"
+      ],
+      "excerpt": "a $75 million Series C financing\n[…]\nThe round was co-led by DFJ Growth & Premji Invest",
+      "investor_facts": [
+        "DFJ Growth",
+        "Premji Invest",
+        "Catalio Capital Management",
+        "LG Technology Ventures",
+        "Sigmas Group",
+        "8VC",
+        "Alexandria Venture Investments",
+        "Amgen Ventures",
+        "Andreessen Horowitz",
+        "Discovery Ventures",
+        "GRIDS Capital",
+        "Intermountain Ventures",
+        "Eli Lilly and Company",
+        "Merck Global Health Innovation Fund",
+        "Quadrille Capital",
+        "Section 32"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 961,
+          "normalized_end": 1369,
+          "context_sha256": "d0ded9ffd694f2f7958a77648ed24e72c38017f5cc10640bc464fa695e64640e",
+          "investor_names": [
+            "DFJ Growth",
+            "Premji Invest",
+            "Catalio Capital Management",
+            "LG Technology Ventures",
+            "Sigmas Group",
+            "8VC",
+            "Alexandria Venture Investments",
+            "Amgen Ventures",
+            "Andreessen Horowitz",
+            "Discovery Ventures",
+            "GRIDS Capital",
+            "Intermountain Ventures",
+            "Eli Lilly and Company",
+            "Merck Global Health Innovation Fund",
+            "Quadrille Capital",
+            "Section 32"
+          ],
+          "relationship_basis": "explicit_current_disclosure_investment_statement"
+        }
+      ],
+      "index_publication_date": "2026-09-24T00:00:00.000Z",
+      "publication_date_note": "Publication date printed by the official article; closing date is not inferred."
+    },
+    {
+      "key": "basecamp-20260923",
+      "company_slug": "basecamp-research",
+      "registry_key": "section-basecamp-research-a2e60ffa28",
+      "publisher": "Basecamp Research · Newsroom",
+      "source_type": "newsroom",
+      "url": "https://www.basecamp-research.com/news-research/basecamp-research-raises-140m-to-advance-ai-designed-therapeutics",
+      "title": "Basecamp Research raises $140M to advance AI-designed therapeutics",
+      "published_at": "2026-09-23T00:00:00+01:00",
+      "published_on": "2026-09-23",
+      "date_precision": "date",
+      "original_raw_item_id": "8e7ed840-cba2-484d-9415-1a634748642c",
+      "body_sha256": "e4c22bfaa671d6fb6a89a6eb24aab87da8c4e4ed35a13a23e14239e90030bcd8",
+      "normalized_sha256": "a49d56987ed22cc8aa7682d0b722a515c12ca469c9352545f0b94f6a500b196a",
+      "observed_at": "2026-12-16T12:20:47.636250+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:20:47 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/basecamp-research-8e7ed840.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/basecamp-research-8e7ed840.txt",
+      "robots_url": "https://www.basecamp-research.com/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.basecamp-research.com-robots.txt",
+      "robots_body_sha256": "e237cb12c3ce6c33f2a81aba672fe570167241d83deb8b4bc37ace300bc3ffba",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.basecamp-research.com/news-research/basecamp-research-raises-140m-to-advance-ai-designed-therapeutics",
+      "excerpt_spans": [
+        "a $140M Series C financing",
+        "The oversubscribed round was led by S32"
+      ],
+      "excerpt": "a $140M Series C financing\n[…]\nThe oversubscribed round was led by S32",
+      "investor_facts": [
+        "S32",
+        "Menlo Ventures' Anthology Fund",
+        "Catalio Capital Management",
+        "European Tech Collective",
+        "Firebrand River Capital",
+        "Inception Fund",
+        "King Philanthropies",
+        "NATO Innovation Fund",
+        "NVIDIA",
+        "PostScriptum",
+        "Redalpine",
+        "The Rockefeller Foundation",
+        "Singular",
+        "Sovereign AI",
+        "True Ventures",
+        "André Hoffmann"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 1874,
+          "normalized_end": 2211,
+          "context_sha256": "1a4d827f9aec4a28c0c704ed9c8b1ae23992929ab926ab9dcacdc6ff593440c0",
+          "investor_names": [
+            "S32",
+            "Menlo Ventures' Anthology Fund",
+            "Catalio Capital Management",
+            "European Tech Collective",
+            "Firebrand River Capital",
+            "Inception Fund",
+            "King Philanthropies",
+            "NATO Innovation Fund",
+            "NVIDIA",
+            "PostScriptum",
+            "Redalpine",
+            "The Rockefeller Foundation",
+            "Singular",
+            "Sovereign AI",
+            "True Ventures"
+          ],
+          "relationship_basis": "explicit_current_disclosure_investment_statement"
+        },
+        {
+          "normalized_start": 2212,
+          "normalized_end": 2359,
+          "context_sha256": "ad9555efcbcf4a9c56ffd9bd8f40aa7fe36afc230b74bf4619baa180832ce6d6",
+          "investor_names": [
+            "André Hoffmann"
+          ],
+          "relationship_basis": "explicit_current_disclosure_investment_statement"
+        }
+      ],
+      "index_publication_date": "2026-09-23T00:00:00.000Z",
+      "publication_date_note": "Publication date printed by the official article; closing date is not inferred."
+    },
+    {
+      "key": "daxiang-20260213",
+      "company_slug": "daxiang-bio",
+      "registry_key": "section-daxiang-bio-47cd31f4e6",
+      "publisher": "大橡科技 · Newsroom",
+      "source_type": "newsroom",
+      "url": "https://www.daxiangbio.cn/news/267.html",
+      "title": "大橡科技完成逾亿元B轮融资，“类器官芯片+AI+自动化” 驱动新药研发和精准治疗产业变革",
+      "published_at": "2026-02-13T00:00:00+08:00",
+      "published_on": "2026-02-13",
+      "date_precision": "date",
+      "original_raw_item_id": "32ae8b11-9bbb-4b56-8f3d-285638057010",
+      "body_sha256": "a1e86e0a9980e6c416f35af6263fcd0a3f08bce8c32bb6074d03de858d8faf2b",
+      "normalized_sha256": "ca776559fd5d75cf8be18fb206f2f4502daad0000044db38e54c9067be3cfc24",
+      "observed_at": "2026-12-16T12:20:47.312959+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:20:47 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/daxiang-bio-32ae8b11.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/daxiang-bio-32ae8b11.txt",
+      "robots_url": "https://www.daxiangbio.cn/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.daxiangbio.cn-robots.txt",
+      "robots_body_sha256": "b6e8fdba0f61c4e8e6b27f25c23e6e325c9a6dcdd6aac02a743195c2d08a64dd",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.daxiangbio.cn/news/267.html",
+      "excerpt_spans": [
+        "2026年2月13日，北京大橡科技有限公司（“大橡科技”）宣布完成逾亿元B轮融资。",
+        "本轮融资由北京市医药健康产业投资基金（“北京医药产业基金”）和北京经济技术开发区产业升级股权投资基金二期（“经开区产业升级基金”）联合投资。"
+      ],
+      "excerpt": "2026年2月13日，北京大橡科技有限公司（“大橡科技”）宣布完成逾亿元B轮融资。\n[…]\n本轮融资由北京市医药健康产业投资基金（“北京医药产业基金”）和北京经济技术开发区产业升级股权投资基金二期（“经开区产业升级基金”）联合投资。",
+      "investor_facts": [
+        "北京市医药健康产业投资基金",
+        "北京经济技术开发区产业升级股权投资基金二期"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 356,
+          "normalized_end": 426,
+          "context_sha256": "27514004cc04efc7986673f1d1bbbb573d349c09d07cd980d2d9998d9b9b8f28",
+          "investor_names": [
+            "北京市医药健康产业投资基金",
+            "北京经济技术开发区产业升级股权投资基金二期"
+          ],
+          "relationship_basis": "explicit_current_disclosure_investment_statement"
+        }
+      ],
+      "index_publication_date": "2026-02-13T00:00:00.000Z",
+      "publication_date_note": "Publication date printed by the official article; closing date is not inferred."
+    },
+    {
+      "key": "cellular-intelligence-20250820",
+      "company_slug": "cellular-intelligence",
+      "registry_key": "section-cellular-intelligence-a9bf7f1812",
+      "publisher": "Cellular Intelligence · Newsroom",
+      "source_type": "newsroom",
+      "url": "https://www.cellularintelligence.com/news/somite-ai-announces-strategic-investment-from-amd-ventures",
+      "title": "Somite.ai announces strategic investment from AMD Ventures to accelerate foundation models for cell therapy",
+      "published_at": "2025-08-20T00:00:00-04:00",
+      "published_on": "2025-08-20",
+      "date_precision": "date",
+      "original_raw_item_id": "710d7881-2fcb-4146-b70b-dc45834ba5dc",
+      "body_sha256": "de4754b4657298837c6e08e9bbe9f619f4c83d692ef47236c400f3294f2895de",
+      "normalized_sha256": "6c3bf5b067922266eb1f2122657674b27d3ab8a5efd9342ff97d3ad67a2d8ffb",
+      "observed_at": "2026-12-16T12:20:47.830782+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:20:48 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/cellular-intelligence-710d7881.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/cellular-intelligence-710d7881.txt",
+      "robots_url": "https://www.cellularintelligence.com/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.cellularintelligence.com-robots.txt",
+      "robots_body_sha256": "15c018dd895daac6e58b018496aedd74fd23f804804ea2d84b4948467d77707c",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.cellularintelligence.com/news/somite-ai-announces-strategic-investment-from-amd-ventures",
+      "excerpt_spans": [
+        "today announced a strategic investment from AMD Ventures"
+      ],
+      "excerpt": "today announced a strategic investment from AMD Ventures",
+      "investor_facts": [
+        "AMD Ventures"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 515,
+          "normalized_end": 716,
+          "context_sha256": "fe09a58f35ab41c9c922f0a89ec510d6ba9fa2ef392d25812c547f15b295b4eb",
+          "investor_names": [
+            "AMD Ventures"
+          ],
+          "relationship_basis": "explicit_current_disclosure_investment_statement"
+        }
+      ],
+      "index_publication_date": "2025-08-20T00:00:00.000Z",
+      "publication_date_note": "Publication date printed by the official article; closing date is not inferred.",
+      "supporting_source_keys": [
+        "ci-20260107-company-identity"
+      ]
+    },
+    {
+      "key": "fulmz-20201112-official-reprint",
+      "company_slug": "fulmz",
+      "registry_key": "section-fulmz-0979921d60",
+      "publisher": "Fermion · Newsroom",
+      "source_type": "newsroom",
+      "url": "https://www.fulmz.com/cn/news/fermion-recently-completes-over-100-million-yuan-in-series-a-financing/",
+      "title": "费米子化药AI研发平台FermiNet标准化交付PCC，团队完成A轮融资，累计融资额上亿",
+      "published_at": "2024-02-05T00:00:00+08:00",
+      "published_on": "2024-02-05",
+      "date_precision": "date",
+      "original_raw_item_id": "46e8a5aa-5f75-4df7-bb9b-9f1bb4da02b5",
+      "body_sha256": "e40fcbad7160827bb47f232efa4585b010794c32de57a8b4d08df2a540de5ec7",
+      "normalized_sha256": "f24a43c3a9f50098d16e33dd48c96a9c98753661e4aa64a174aeabf61c1e88a7",
+      "observed_at": "2026-12-16T12:20:47.396188+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:20:52 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/fulmz-46e8a5aa.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/fulmz-46e8a5aa.txt",
+      "robots_url": "https://www.fulmz.com/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.fulmz.com-robots.txt",
+      "robots_body_sha256": "5ac753f8f75239f32055518360869bfc877f4326f7fe6fca07cf376bc97bbf0f",
+      "robots_http_status": 404,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.fulmz.com/cn/news/fermion-recently-completes-over-100-million-yuan-in-series-a-financing/",
+      "excerpt_spans": [
+        "2020年11月12日",
+        "AI新药公司费米子科技近日完成累计上亿元A轮融资，",
+        "本轮投资方包括熊猫资本、广州金控、同晟资本等，团队之前获挑战者资本领投，熊猫资本跟投Pre-A轮融资。"
+      ],
+      "excerpt": "2020年11月12日\n[…]\nAI新药公司费米子科技近日完成累计上亿元A轮融资，\n[…]\n本轮投资方包括熊猫资本、广州金控、同晟资本等，团队之前获挑战者资本领投，熊猫资本跟投Pre-A轮融资。",
+      "investor_facts": [
+        "熊猫资本",
+        "广州金控",
+        "同晟资本",
+        "挑战者资本"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 351,
+          "normalized_end": 374,
+          "context_sha256": "0fbaac3921e5bf07941c18f7fed485460b806185b27139cb6b55dd231a39c379",
+          "investor_names": [
+            "熊猫资本",
+            "广州金控",
+            "同晟资本"
+          ],
+          "relationship_basis": "explicit_current_disclosure_investment_statement"
+        },
+        {
+          "normalized_start": 374,
+          "normalized_end": 402,
+          "context_sha256": "461f58cf67b1e79bda2637ef905ec4bb1be43c6141e372a70e8c85f9c717fd8b",
+          "investor_names": [
+            "挑战者资本",
+            "熊猫资本"
+          ],
+          "relationship_basis": "explicit_historical_pre_a_role_statement"
+        }
+      ],
+      "index_publication_date": "2024-02-05T00:00:00.000Z",
+      "publication_date_note": "The CMS prints 2024-02-05 for multiple historical stories; article body prints 2020-11-12, confirmed by the original VCBeat report at 08:00 China time.",
+      "original_published_at": "2020-11-12T08:00:00+08:00",
+      "original_published_on": "2020-11-12",
+      "supporting_source_keys": [
+        "fulmz-20201112-vbdata"
+      ]
+    },
+    {
+      "key": "fulmz-20220718-official-reprint",
+      "company_slug": "fulmz",
+      "registry_key": "section-fulmz-0979921d60",
+      "publisher": "Fermion · Newsroom",
+      "source_type": "newsroom",
+      "url": "https://www.fulmz.com/cn/news/fermion-completes-over-100-million-in-series-b-funding/",
+      "title": "费米子科技逆势完成B轮超亿元融资，全球CNS新药管线推进最快AI Biotech",
+      "published_at": "2024-02-05T00:00:00+08:00",
+      "published_on": "2024-02-05",
+      "date_precision": "date",
+      "original_raw_item_id": "53508479-325d-46f9-a88d-f372fe06b47e",
+      "body_sha256": "4de055a9067895b141ed63d2cb9810902d76516605470b127a83a8d773784c96",
+      "normalized_sha256": "73c0e99d6f720ee0b502109c8518973ecf95d5a89158fb5cfba3ff9c100f721d",
+      "observed_at": "2026-12-16T12:24:19.216653+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:23:53 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/fulmz-b-curl.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/fulmz-b-curl.txt",
+      "robots_url": "https://www.fulmz.com/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.fulmz.com-robots.txt",
+      "robots_body_sha256": "5ac753f8f75239f32055518360869bfc877f4326f7fe6fca07cf376bc97bbf0f",
+      "robots_http_status": 404,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.fulmz.com/cn/news/fermion-completes-over-100-million-in-series-b-funding/",
+      "excerpt_spans": [
+        "2022年7月18日",
+        "近日完成超亿元B轮融资，本轮投资方包括讯飞创投、正轩资本，老股东熊猫资本及挑战者创投继续跟投。"
+      ],
+      "excerpt": "2022年7月18日\n[…]\n近日完成超亿元B轮融资，本轮投资方包括讯飞创投、正轩资本，老股东熊猫资本及挑战者创投继续跟投。",
+      "investor_facts": [
+        "讯飞创投",
+        "正轩资本",
+        "熊猫资本",
+        "挑战者创投"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 349,
+          "normalized_end": 396,
+          "context_sha256": "c283031b6aca4eabba0296807fdd57e8bb47616fb3aadd8167a6a0a9c6c363b6",
+          "investor_names": [
+            "讯飞创投",
+            "正轩资本",
+            "熊猫资本",
+            "挑战者创投"
+          ],
+          "relationship_basis": "explicit_current_disclosure_investment_statement"
+        }
+      ],
+      "index_publication_date": "2024-02-05T00:00:00.000Z",
+      "publication_date_note": "The CMS prints 2024-02-05; article body prints 2022-07-18, confirmed by original VCBeat and contemporaneous CYZone/Sina coverage. The complete official page required HTTP/1.0 after repeated truncated HTTP/1.1 chunked transfer.",
+      "original_published_at": "2022-07-18T08:00:00+08:00",
+      "original_published_on": "2022-07-18",
+      "supporting_source_keys": [
+        "fulmz-20220718-vbdata",
+        "fulmz-20220718-sina"
+      ]
+    },
+    {
+      "key": "fulmz-20190614-official-reprint",
+      "company_slug": "fulmz",
+      "registry_key": "section-fulmz-0979921d60",
+      "publisher": "Fermion · Newsroom",
+      "source_type": "newsroom",
+      "url": "https://www.fulmz.com/cn/news/fermion-secures-multi-million-pre-a-round-funding/",
+      "title": "AI新药公司“费米子”获数千万元Pre-A轮融资，挑战者和熊猫基金投资",
+      "published_at": "2024-02-05T00:00:00+08:00",
+      "published_on": "2024-02-05",
+      "date_precision": "date",
+      "original_raw_item_id": "85dbf8d6-99cd-4de4-bb45-9d5d76725b86",
+      "body_sha256": "e5b86bd3db266591ffb5cd89ca5a44f37def1d1ab8ea819b00ad5bfdfdbc5b22",
+      "normalized_sha256": "4fc53b9c7b1876a4829897f32cbdbfb54e5ae036757bfda96252984815ea7c52",
+      "observed_at": "2026-12-16T12:21:01.397997+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:21:04 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/fulmz-85dbf8d6.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/fulmz-85dbf8d6.txt",
+      "robots_url": "https://www.fulmz.com/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.fulmz.com-robots.txt",
+      "robots_body_sha256": "5ac753f8f75239f32055518360869bfc877f4326f7fe6fca07cf376bc97bbf0f",
+      "robots_http_status": 404,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.fulmz.com/cn/news/fermion-secures-multi-million-pre-a-round-funding/",
+      "excerpt_spans": [
+        "2019年6月14日",
+        "近日，AI新药公司费米子科技完成挑战者和熊猫基金投资的数千万元Pre-A轮融资。"
+      ],
+      "excerpt": "2019年6月14日\n[…]\n近日，AI新药公司费米子科技完成挑战者和熊猫基金投资的数千万元Pre-A轮融资。",
+      "investor_facts": [
+        "挑战者",
+        "熊猫基金"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 306,
+          "normalized_end": 346,
+          "context_sha256": "a77c9b8f50a517f22e0a4dd75bc3e91369d4788683c97301e132ac101675ea0b",
+          "investor_names": [
+            "挑战者",
+            "熊猫基金"
+          ],
+          "relationship_basis": "explicit_current_disclosure_investment_statement"
+        }
+      ],
+      "index_publication_date": "2024-02-05T00:00:00.000Z",
+      "publication_date_note": "The CMS prints 2024-02-05; article body prints 2019-06-14, confirmed by the original VCBeat report at 18:00 China time. An investment database uses a different transaction date; no closing date is inferred.",
+      "original_published_at": "2019-06-14T18:00:00+08:00",
+      "original_published_on": "2019-06-14",
+      "supporting_source_keys": [
+        "fulmz-20190614-vbdata",
+        "fulmz-20201112-vbdata"
+      ]
+    },
+    {
+      "key": "vivodyne-20231122",
+      "company_slug": "vivodyne",
+      "registry_key": "section-vivodyne-7bf7869600",
+      "publisher": "Vivodyne · Blog",
+      "source_type": "blog",
+      "url": "https://www.vivodyne.com/blog/vivodyne-announces-38-million-seed-financing-led-by-khosla-ventures",
+      "title": "Vivodyne Announces $38 Million Seed Financing Led By Khosla Ventures",
+      "published_at": "2023-11-22T00:00:00-05:00",
+      "published_on": "2023-11-22",
+      "date_precision": "date",
+      "original_raw_item_id": "e7f65c6f-2a96-4b4c-9e3b-7e2be1bc2eea",
+      "body_sha256": "487dcbc8215c6fdbd9f73558ef50d72355a0efd2c8f2f7d338dc6b56a755e37a",
+      "normalized_sha256": "c92436848ff9c379307b92bb5d0ada0f557c42ea77b05883b3095adb9848d4d6",
+      "observed_at": "2026-12-16T12:20:47.579751+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:20:48 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/vivodyne-e7f65c6f.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/vivodyne-e7f65c6f.txt",
+      "robots_url": "https://www.vivodyne.com/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.vivodyne.com-robots.txt",
+      "robots_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.vivodyne.com/blog/vivodyne-announces-38-million-seed-financing-led-by-khosla-ventures",
+      "excerpt_spans": [
+        "the close of $38 million in total seed financing, led by Khosla Ventures"
+      ],
+      "excerpt": "the close of $38 million in total seed financing, led by Khosla Ventures",
+      "investor_facts": [
+        "Khosla Ventures",
+        "Kairos Ventures",
+        "CS Ventures",
+        "MBX Capital",
+        "Bison Ventures"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 603,
+          "normalized_end": 763,
+          "context_sha256": "f1364746a507cc01e9b656baa1d3bdb7d570a1d3344451a2a7fb18dfc01bd374",
+          "investor_names": [
+            "Khosla Ventures",
+            "Kairos Ventures",
+            "CS Ventures",
+            "MBX Capital",
+            "Bison Ventures"
+          ],
+          "relationship_basis": "explicit_current_disclosure_investment_statement"
+        }
+      ],
+      "index_publication_date": "2023-11-22T00:00:00.000Z",
+      "publication_date_note": "Publication date printed by the official article; closing date is not inferred."
+    },
+    {
+      "key": "vivodyne-20210329",
+      "company_slug": "vivodyne",
+      "registry_key": "section-vivodyne-7bf7869600",
+      "publisher": "Vivodyne · Blog",
+      "source_type": "blog",
+      "url": "https://www.vivodyne.com/blog/vivodyne-raises-4-million-in-seed-funding-led-by-kairos-ventures",
+      "title": "Vivodyne raises $4 million in Seed Funding, led by Kairos Ventures",
+      "published_at": "2021-03-29T00:00:00-04:00",
+      "published_on": "2021-03-29",
+      "date_precision": "date",
+      "original_raw_item_id": "cc86fa60-3ff7-4ebd-ae41-31400f8a27ce",
+      "body_sha256": "c4af69a769692216f68e754ee59250ee9385be174fcc59ce2c92963add83b07d",
+      "normalized_sha256": "510ac8ab0cd1f24b80b32becb2a3369f5abd9f0c078727507993e012dc99fd5f",
+      "observed_at": "2026-12-16T12:20:48.988590+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:20:49 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/vivodyne-cc86fa60.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/vivodyne-cc86fa60.txt",
+      "robots_url": "https://www.vivodyne.com/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.vivodyne.com-robots.txt",
+      "robots_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.vivodyne.com/blog/vivodyne-raises-4-million-in-seed-funding-led-by-kairos-ventures",
+      "excerpt_spans": [
+        "has raised $4 million in seed funding.",
+        "This funding round is led by Kairos Ventures"
+      ],
+      "excerpt": "has raised $4 million in seed funding.\n[…]\nThis funding round is led by Kairos Ventures",
+      "investor_facts": [
+        "Kairos Ventures"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 809,
+          "normalized_end": 951,
+          "context_sha256": "e76d83e4aecbc3dcc55e36d33dda5f6a29f5ed23afcb2e47b8ea7b802cf0dccf",
+          "investor_names": [
+            "Kairos Ventures"
+          ],
+          "relationship_basis": "explicit_current_disclosure_investment_statement"
+        }
+      ],
+      "index_publication_date": "2021-03-29T00:00:00.000Z",
+      "publication_date_note": "Publication date printed by the official article; closing date is not inferred."
+    }
+  ],
+  "supporting_sources": [
+    {
+      "key": "tenk-20210205-vbdata",
+      "url": "https://www.vbdata.cn/49735",
+      "title": "【首发】万乘基因获北极光创投数千万融资，降低单细胞测序应用门槛",
+      "publisher": "动脉网",
+      "published_at": "2021-02-05T08:00:00+08:00",
+      "published_on": "2021-02-05",
+      "purpose": "original_publication_date_and_same_round",
+      "body_sha256": "cafa43b21b6f292e9612673a40911e3272291b93296fa384b1f37da247c2e289",
+      "normalized_sha256": "87692882ab7c430638a776d87963baa3a1241f3976774f07bf58667a3e33a842",
+      "observed_at": "2026-12-16T12:22:00.332252+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:22:00 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/tenk-20210205-vbdata.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/tenk-20210205-vbdata.txt",
+      "robots_url": "https://www.vbdata.cn/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.vbdata.cn-robots.txt",
+      "robots_body_sha256": "58ea79b6712ff92cdf657f41c83edf15e794765e4a868c43bc9eb1bf84c2ba87",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.vbdata.cn/49735",
+      "excerpt_spans": [
+        "王世薇 2021-02-05 08:00",
+        "宣布完成数千万元Pre-A轮融资，由北极光创投独家投资。"
+      ],
+      "excerpt": "王世薇 2021-02-05 08:00\n[…]\n宣布完成数千万元Pre-A轮融资，由北极光创投独家投资。",
+      "fact_contexts": [],
+      "investor_facts": []
+    },
+    {
+      "key": "tenk-20190322-vbdata",
+      "url": "https://www.vbdata.cn/41055",
+      "title": "【首发】自主研发高通量单细胞测序技术，万乘基因获合力投资500万元天使轮融资",
+      "publisher": "动脉网",
+      "published_at": "2019-03-22T08:00:00+08:00",
+      "published_on": "2019-03-22",
+      "purpose": "original_publication_date_and_same_round",
+      "body_sha256": "b6613cb60f78ec12a9e37f6dc5eae83391694c588a305214fc8d97b08250246a",
+      "normalized_sha256": "cb8355c637126363c394de1e360b0dee85edeb481d967397aba9bb3fd5d2ccb3",
+      "observed_at": "2026-12-16T12:22:00.858234+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:22:01 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/tenk-20190322-vbdata.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/tenk-20190322-vbdata.txt",
+      "robots_url": "https://www.vbdata.cn/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.vbdata.cn-robots.txt",
+      "robots_body_sha256": "58ea79b6712ff92cdf657f41c83edf15e794765e4a868c43bc9eb1bf84c2ba87",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.vbdata.cn/41055",
+      "excerpt_spans": [
+        "曹弦 2019-03-22 08:00",
+        "万乘基因已完成500万元天使轮融资，投资方为合力投资。"
+      ],
+      "excerpt": "曹弦 2019-03-22 08:00\n[…]\n万乘基因已完成500万元天使轮融资，投资方为合力投资。",
+      "fact_contexts": [],
+      "investor_facts": []
+    },
+    {
+      "key": "fulmz-20201112-vbdata",
+      "url": "https://www.vbdata.cn/48748",
+      "title": "费米子化药AI研发平台FermiNet标准化交付PCC，团队完成A轮融资，累计融资额上亿",
+      "publisher": "动脉网",
+      "published_at": "2020-11-12T08:00:00+08:00",
+      "published_on": "2020-11-12",
+      "purpose": "original_date_current_a_investors_and_prior_pre_a_roles",
+      "body_sha256": "1cc3ce3cb3ef14454a10630a9b1c5366c87ecd15ae243914f5cde8faec6f2ea2",
+      "normalized_sha256": "73847aa9b602984f415f23ac3252cfba8e0bdd8267a94ff66ebcc6cd0ba55fe8",
+      "observed_at": "2026-12-16T12:22:01.369568+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:22:01 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/fulmz-20201112-vbdata.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/fulmz-20201112-vbdata.txt",
+      "robots_url": "https://www.vbdata.cn/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.vbdata.cn-robots.txt",
+      "robots_body_sha256": "58ea79b6712ff92cdf657f41c83edf15e794765e4a868c43bc9eb1bf84c2ba87",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.vbdata.cn/48748",
+      "excerpt_spans": [
+        "陈宣合 2020-11-12 08:00",
+        "AI新药公司费米子科技近日完成累计上亿元A轮融资，",
+        "本轮投资方包括熊猫资本、广州金控、同晟资本等，团队之前获挑战者资本领投，熊猫资本跟投Pre-A轮融资。"
+      ],
+      "excerpt": "陈宣合 2020-11-12 08:00\n[…]\nAI新药公司费米子科技近日完成累计上亿元A轮融资，\n[…]\n本轮投资方包括熊猫资本、广州金控、同晟资本等，团队之前获挑战者资本领投，熊猫资本跟投Pre-A轮融资。",
+      "fact_contexts": [
+        {
+          "normalized_start": 456,
+          "normalized_end": 484,
+          "context_sha256": "461f58cf67b1e79bda2637ef905ec4bb1be43c6141e372a70e8c85f9c717fd8b",
+          "investor_names": [
+            "挑战者资本",
+            "熊猫资本"
+          ],
+          "relationship_basis": "explicit_historical_pre_a_role_statement"
+        }
+      ],
+      "investor_facts": [
+        "挑战者资本",
+        "熊猫资本"
+      ]
+    },
+    {
+      "key": "fulmz-20190614-vbdata",
+      "url": "https://www.vbdata.cn/42339",
+      "title": "AI新药公司“费米子”获数千万元Pre-A轮融资，挑战者和熊猫资本投资",
+      "publisher": "动脉网",
+      "published_at": "2019-06-14T18:00:00+08:00",
+      "published_on": "2019-06-14",
+      "purpose": "original_date_and_panda_name_corroboration",
+      "body_sha256": "26a6cdca142e4be486191766acc99d9ea74c145f9a757c8ba4987cf5a36f9981",
+      "normalized_sha256": "d6806d07901b158cdfa4dd8c2f60214c6b89ead1c76cf72045fadef7c0c9a7f9",
+      "observed_at": "2026-12-16T12:23:29.489380+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:23:29 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/fulmz-20190614-vbdata.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/fulmz-20190614-vbdata.txt",
+      "robots_url": "https://www.vbdata.cn/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.vbdata.cn-robots.txt",
+      "robots_body_sha256": "58ea79b6712ff92cdf657f41c83edf15e794765e4a868c43bc9eb1bf84c2ba87",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.vbdata.cn/42339",
+      "excerpt_spans": [
+        "曹弦 2019-06-14 18:00",
+        "AI新药公司费米子科技完成挑战者和熊猫资本投资的数千万元Pre-A轮融资。"
+      ],
+      "excerpt": "曹弦 2019-06-14 18:00\n[…]\nAI新药公司费米子科技完成挑战者和熊猫资本投资的数千万元Pre-A轮融资。",
+      "fact_contexts": [],
+      "investor_facts": []
+    },
+    {
+      "key": "fulmz-20220718-vbdata",
+      "url": "https://www.vbdata.cn/1518861387",
+      "title": "费米子科技逆势完成B轮超亿元融资，全球CNS新药管线推进最快AI Biotech",
+      "publisher": "动脉网",
+      "published_at": "2022-07-18T08:00:00+08:00",
+      "published_on": "2022-07-18",
+      "purpose": "original_publication_date_and_current_b_investors",
+      "body_sha256": "93b14034c5d86a080102e161d30700680bc94158ad1e7b03097ba78a26d2a6c5",
+      "normalized_sha256": "b7bf4edf8e2f896f09d7525ecbd49f62588b29e83b16f6bbff2249321db540aa",
+      "observed_at": "2026-12-16T12:23:29.961987+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:23:30 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/fulmz-20220718-vbdata.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/fulmz-20220718-vbdata.txt",
+      "robots_url": "https://www.vbdata.cn/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.vbdata.cn-robots.txt",
+      "robots_body_sha256": "58ea79b6712ff92cdf657f41c83edf15e794765e4a868c43bc9eb1bf84c2ba87",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.vbdata.cn/1518861387",
+      "excerpt_spans": [
+        "陈宣合 2022-07-18 08:00",
+        "本轮投资方包括讯飞创投、正轩资本，老股东熊猫资本及挑战者创投继续跟投。"
+      ],
+      "excerpt": "陈宣合 2022-07-18 08:00\n[…]\n本轮投资方包括讯飞创投、正轩资本，老股东熊猫资本及挑战者创投继续跟投。",
+      "fact_contexts": [],
+      "investor_facts": []
+    },
+    {
+      "key": "fulmz-20220718-sina",
+      "url": "https://finance.sina.cn/tech/2022-07-18/detail-imizmscv2212327.d.html?vt=4",
+      "title": "融资丨「费米子科技」完成超亿元B轮融资，加速AI新药研发",
+      "publisher": "创业邦 / 新浪",
+      "published_at": "2022-07-18T10:08:00+08:00",
+      "published_on": "2022-07-18",
+      "purpose": "contemporaneous_secondary_confirmation",
+      "body_sha256": "7bc82a9c0c7c677282f6830c85768432c66998cf78d71c9235da8763ce1cebfa",
+      "normalized_sha256": "b223cd5bf5d42631eb7e8d5825178a789a5c2756cda9079e09a7bf3fb01dfc35",
+      "observed_at": "2026-12-16T12:22:00.442880+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:22:00",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/fulmz-20220718-sina.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/fulmz-20220718-sina.txt",
+      "robots_url": "https://finance.sina.cn/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/finance.sina.cn-robots.txt",
+      "robots_body_sha256": "95b32b7dd6eb603cb29204d5baf1efd3d22b44288d4b95484c37407ccfb6a7f5",
+      "robots_http_status": 404,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://finance.sina.cn/tech/2022-07-18/detail-imizmscv2212327.d.html?vt=4",
+      "excerpt_spans": [
+        "本轮投资方包括讯飞创投、正轩资本，老股东熊猫资本及挑战者创投继续跟投。"
+      ],
+      "excerpt": "本轮投资方包括讯飞创投、正轩资本，老股东熊猫资本及挑战者创投继续跟投。",
+      "fact_contexts": [],
+      "investor_facts": []
+    },
+    {
+      "key": "ci-20260107-company-identity",
+      "url": "https://www.cellularintelligence.com/news/somite-becomes-cellular-intelligence",
+      "title": "Somite Becomes Cellular Intelligence, as It Builds the First Universal Virtual Cell-Signaling Model",
+      "publisher": "Cellular Intelligence",
+      "published_at": "2026-01-07T00:00:00-05:00",
+      "published_on": "2026-01-07",
+      "purpose": "official_company_rebrand_confirmation",
+      "body_sha256": "fd3eb064f0ec38798ac2118378f2d709c49554e62b46f422f81955523e5c245d",
+      "normalized_sha256": "5c75d2b41b0728bd6fb952dedfa85d4d750d02b69842fc73717b89988f4f93ca",
+      "observed_at": "2026-12-16T12:25:05.363209+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:25:05 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/ci-20260107-company-identity.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/ci-20260107-company-identity.txt",
+      "robots_url": "https://www.cellularintelligence.com/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.cellularintelligence.com-robots.txt",
+      "robots_body_sha256": "15c018dd895daac6e58b018496aedd74fd23f804804ea2d84b4948467d77707c",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.cellularintelligence.com/news/somite-becomes-cellular-intelligence",
+      "excerpt_spans": [
+        "Somite Becomes Cellular Intelligence",
+        "today announced its new identity, Cellular Intelligence ."
+      ],
+      "excerpt": "Somite Becomes Cellular Intelligence\n[…]\ntoday announced its new identity, Cellular Intelligence .",
+      "fact_contexts": [],
+      "investor_facts": []
+    },
+    {
+      "key": "s32-identity-biopharmatrend",
+      "url": "https://www.biopharmatrend.com/news/ai-drug-discovery-startups-raise-526-million-in-two-days-1601/",
+      "title": "Three AI Drug Discovery Startups Raise $526 Million in Two Days",
+      "publisher": "BiopharmaTrend",
+      "published_at": "2026-09-24T00:00:00+00:00",
+      "published_on": "2026-09-24",
+      "purpose": "fund_rebrand_and_same_investor_cross_round_corroboration",
+      "body_sha256": "e158f723d7045fa35f87d5a679f2ca2a824b31b1e2e07d97d59f1592f1394f20",
+      "normalized_sha256": "0bec0887acaeb41070a9162f5172116e93b1c1d50331aaed2d744a5fe969dbc3",
+      "observed_at": "2026-12-16T12:23:30.587151+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:23:31 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/s32-identity-biopharmatrend.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/s32-identity-biopharmatrend.txt",
+      "robots_url": "https://www.biopharmatrend.com/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.biopharmatrend.com-robots.txt",
+      "robots_body_sha256": "7faf50ddc9d363f18c206c27ae5382876b20f9a7abced2e9cdfe0a667a03af60",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.biopharmatrend.com/news/ai-drug-discovery-startups-raise-526-million-in-two-days-1601/",
+      "excerpt_spans": [
+        "S32, formerly Section 32 , led Basecamp's round and is an existing BigHat backer."
+      ],
+      "excerpt": "S32, formerly Section 32 , led Basecamp's round and is an existing BigHat backer.",
+      "fact_contexts": [],
+      "investor_facts": []
+    },
+    {
+      "key": "basecamp-sovereign-ai-identity",
+      "url": "https://www.sovereignai.gov.uk/post/sovereign-ai-invests-in-basecamp-research-to-help-design-the-next-generation-of-medicines",
+      "title": "Sovereign AI invests in Basecamp Research to help design the next generation of medicines",
+      "publisher": "Sovereign AI / UK Government",
+      "published_at": null,
+      "published_on": null,
+      "purpose": "same_existing_uk_sovereign_ai_fund_and_equity_investment_confirmation",
+      "body_sha256": "3e83b15c6d0b0bc9ae90541d761cf561bfb7e9add675902b57311262bce82d4e",
+      "normalized_sha256": "a8fb0dfc46453c732de64a6f354243e2927d3fdc475e75eee5186f526d4bbdb6",
+      "observed_at": "2026-12-16T12:23:30.202266+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:23:30 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/snapshots/basecamp-sovereign-ai-identity.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/basecamp-sovereign-ai-identity.txt",
+      "robots_url": "https://www.sovereignai.gov.uk/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/snapshots/www.sovereignai.gov.uk-robots.txt",
+      "robots_body_sha256": "693b28958effb017a1386a35ff0b4d16d7b9acbb516478cf0b7f5d7b135a4944",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.sovereignai.gov.uk/post/sovereign-ai-invests-in-basecamp-research-to-help-design-the-next-generation-of-medicines",
+      "excerpt_spans": [
+        "We've invested in Basecamp Research as part of its $140m round."
+      ],
+      "excerpt": "We've invested in Basecamp Research as part of its $140m round.",
+      "fact_contexts": [],
+      "investor_facts": [],
+      "publication_month_raw": "October 2026 (page header); September 2026 (article body)",
+      "publication_date_precision": "month_ambiguous_header_vs_body"
+    }
+  ],
+  "rounds": [
+    {
+      "key": "tenk-genomics-2021-02-pre-a",
+      "recipient_slug": "tenk-genomics",
+      "title": "万乘基因完成数千万元Pre-A轮融资",
+      "stage": "Pre-A轮",
+      "amount": "数千万元人民币",
+      "amount_basis": "round",
+      "published_at": "2021-02-05T08:00:00+08:00",
+      "publication_date_precision": "minute",
+      "date_basis": "publication_date_not_completion_date",
+      "occurred_at": null,
+      "source_keys": [
+        "tenk-20210205-official-reprint"
+      ],
+      "investors": [
+        {
+          "entity_slug": "northern-light-venture-capital",
+          "evidence_name": "北极光创投",
+          "source_keys": [
+            "tenk-20210205-official-reprint"
+          ],
+          "role": "sole_investor"
+        }
+      ],
+      "review_note": "官网2021-06-21为转载发布时间；动脉网首发2021-02-05 08:00，非融资交割日。北极光创投为明确披露的独家投资方；不与后续A轮混同。",
+      "confirmation_urls": [
+        "https://www.vbdata.cn/49735"
+      ],
+      "recipient_identity_note": "TENK Genomics / 万乘基因 is the existing directory brand. The historic financing clauses name the brand; the present Shanghai legal footer is not substituted for an explicitly named historic legal recipient.",
+      "publication_timestamp_note": "Original publication timestamp where printed; otherwise date-only ISO placeholder with no claimed hour. Exact completion/closing time is undisclosed."
+    },
+    {
+      "key": "tenk-genomics-2019-03-angel",
+      "recipient_slug": "tenk-genomics",
+      "title": "万乘基因完成500万元天使轮融资",
+      "stage": "天使轮",
+      "amount": "500万元人民币",
+      "amount_basis": "round",
+      "published_at": "2019-03-22T08:00:00+08:00",
+      "publication_date_precision": "minute",
+      "date_basis": "publication_date_not_completion_date",
+      "occurred_at": null,
+      "source_keys": [
+        "tenk-20190322-official"
+      ],
+      "investors": [
+        {
+          "entity_slug": "heli-investment",
+          "evidence_name": "合力投资",
+          "source_keys": [
+            "tenk-20190322-official"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": "官网与动脉网首发日期均为2019-03-22；这是披露日，不由后续回顾文章的2019年初或工商记录推断精确交割日。仅合力投资具名。",
+      "confirmation_urls": [
+        "https://www.vbdata.cn/41055"
+      ],
+      "recipient_identity_note": "TENK Genomics / 万乘基因 is the existing directory brand. The historic financing clauses name the brand; the present Shanghai legal footer is not substituted for an explicitly named historic legal recipient.",
+      "publication_timestamp_note": "Original publication timestamp where printed; otherwise date-only ISO placeholder with no claimed hour. Exact completion/closing time is undisclosed."
+    },
+    {
+      "key": "bit-bio-2026-11-d",
+      "recipient_slug": "bit-bio",
+      "title": "bit.bio secures $25M Series D",
+      "stage": "Series D",
+      "amount": "$25 million",
+      "amount_basis": "round",
+      "published_at": "2026-11-04T00:00:00+00:00",
+      "publication_date_precision": "date",
+      "date_basis": "publication_date_not_completion_date",
+      "occurred_at": null,
+      "source_keys": [
+        "bit-bio-20261104"
+      ],
+      "investors": [
+        {
+          "entity_slug": "m-and-g-investments",
+          "evidence_name": "M&G Investments",
+          "source_keys": [
+            "bit-bio-20261104"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "jonathan-milner",
+          "evidence_name": "Dr Jonathan Milner",
+          "source_keys": [
+            "bit-bio-20261104"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": "官网明确Series D及$25M；同年Series C为历史背景。M&G Investments为老股东，Jonathan Milner为具名个人投资者；Abcam仅为其履历，不建立Abcam投资关系。",
+      "unresolved_investors": [],
+      "publication_timestamp_note": "Original publication timestamp where printed; otherwise date-only ISO placeholder with no claimed hour. Exact completion/closing time is undisclosed."
+    },
+    {
+      "key": "bighat-biosciences-2026-09-c",
+      "recipient_slug": "bighat-biosciences",
+      "title": "BigHat Biosciences completes $75M Series C",
+      "stage": "Series C",
+      "amount": "$75 million",
+      "amount_basis": "round",
+      "published_at": "2026-09-24T00:00:00+00:00",
+      "publication_date_precision": "date",
+      "date_basis": "publication_date_not_completion_date",
+      "occurred_at": null,
+      "source_keys": [
+        "bighat-20260924"
+      ],
+      "investors": [
+        {
+          "entity_slug": "dfj-growth",
+          "evidence_name": "DFJ Growth",
+          "source_keys": [
+            "bighat-20260924"
+          ],
+          "role": "co_lead"
+        },
+        {
+          "entity_slug": "premji-invest",
+          "evidence_name": "Premji Invest",
+          "source_keys": [
+            "bighat-20260924"
+          ],
+          "role": "co_lead"
+        },
+        {
+          "entity_slug": "catalio-capital-management",
+          "evidence_name": "Catalio Capital Management",
+          "source_keys": [
+            "bighat-20260924"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "lg-technology-ventures",
+          "evidence_name": "LG Technology Ventures",
+          "source_keys": [
+            "bighat-20260924"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "sigmas-group",
+          "evidence_name": "Sigmas Group",
+          "source_keys": [
+            "bighat-20260924"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "8vc",
+          "evidence_name": "8VC",
+          "source_keys": [
+            "bighat-20260924"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "alexandria-venture-investments",
+          "evidence_name": "Alexandria Venture Investments",
+          "source_keys": [
+            "bighat-20260924"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "amgen-ventures",
+          "evidence_name": "Amgen Ventures",
+          "source_keys": [
+            "bighat-20260924"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "andreessen-horowitz",
+          "evidence_name": "Andreessen Horowitz",
+          "source_keys": [
+            "bighat-20260924"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "discovery-ventures",
+          "evidence_name": "Discovery Ventures",
+          "source_keys": [
+            "bighat-20260924"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "grids-capital",
+          "evidence_name": "GRIDS Capital",
+          "source_keys": [
+            "bighat-20260924"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "intermountain-ventures",
+          "evidence_name": "Intermountain Ventures",
+          "source_keys": [
+            "bighat-20260924"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "eli-lilly",
+          "evidence_name": "Eli Lilly and Company",
+          "source_keys": [
+            "bighat-20260924"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "merck-global-health-innovation-fund",
+          "evidence_name": "Merck Global Health Innovation Fund",
+          "source_keys": [
+            "bighat-20260924"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "quadrille-capital",
+          "evidence_name": "Quadrille Capital",
+          "source_keys": [
+            "bighat-20260924"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "s32",
+          "evidence_name": "Section 32",
+          "source_keys": [
+            "bighat-20260924"
+          ],
+          "role": "follow_on"
+        }
+      ],
+      "review_note": "本轮为$75M Series C；$223M为公司累计融资，2025年$44M Series B extension为背景，不重复相加。16家具名投资方中DFJ Growth与Premji Invest联合领投，正文existing investors所列11家保留follow_on。Amgen Ventures、Merck Global Health Innovation Fund不合并到药企母体；Eli Lilly and Company复用既有eli-lilly。",
+      "publication_timestamp_note": "Original publication timestamp where printed; otherwise date-only ISO placeholder with no claimed hour. Exact completion/closing time is undisclosed."
+    },
+    {
+      "key": "basecamp-research-2026-09-c",
+      "recipient_slug": "basecamp-research",
+      "title": "Basecamp Research raises $140M Series C",
+      "stage": "Series C",
+      "amount": "$140 million",
+      "amount_basis": "round",
+      "published_at": "2026-09-23T00:00:00+01:00",
+      "publication_date_precision": "date",
+      "date_basis": "publication_date_not_completion_date",
+      "occurred_at": null,
+      "source_keys": [
+        "basecamp-20260923"
+      ],
+      "investors": [
+        {
+          "entity_slug": "s32",
+          "evidence_name": "S32",
+          "source_keys": [
+            "basecamp-20260923"
+          ],
+          "role": "lead"
+        },
+        {
+          "entity_slug": "anthology-fund",
+          "evidence_name": "Menlo Ventures' Anthology Fund",
+          "source_keys": [
+            "basecamp-20260923"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "catalio-capital-management",
+          "evidence_name": "Catalio Capital Management",
+          "source_keys": [
+            "basecamp-20260923"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "european-tech-collective",
+          "evidence_name": "European Tech Collective",
+          "source_keys": [
+            "basecamp-20260923"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "firebrand-river-capital",
+          "evidence_name": "Firebrand River Capital",
+          "source_keys": [
+            "basecamp-20260923"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "inception-fund",
+          "evidence_name": "Inception Fund",
+          "source_keys": [
+            "basecamp-20260923"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "king-philanthropies",
+          "evidence_name": "King Philanthropies",
+          "source_keys": [
+            "basecamp-20260923"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "nato-innovation-fund",
+          "evidence_name": "NATO Innovation Fund",
+          "source_keys": [
+            "basecamp-20260923"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "nvidia",
+          "evidence_name": "NVIDIA",
+          "source_keys": [
+            "basecamp-20260923"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "postscriptum",
+          "evidence_name": "PostScriptum",
+          "source_keys": [
+            "basecamp-20260923"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "redalpine",
+          "evidence_name": "Redalpine",
+          "source_keys": [
+            "basecamp-20260923"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "rockefeller-foundation",
+          "evidence_name": "The Rockefeller Foundation",
+          "source_keys": [
+            "basecamp-20260923"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "singular",
+          "evidence_name": "Singular",
+          "source_keys": [
+            "basecamp-20260923"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "uk-sovereign-ai-fund",
+          "evidence_name": "Sovereign AI",
+          "source_keys": [
+            "basecamp-20260923"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "true-ventures",
+          "evidence_name": "True Ventures",
+          "source_keys": [
+            "basecamp-20260923"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "andre-hoffmann",
+          "evidence_name": "André Hoffmann",
+          "source_keys": [
+            "basecamp-20260923"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": "官网9月23日披露$140M Series C，S32领投。Menlo Ventures' Anthology Fund为直接具名基金，不连到其管理方或Anthropic；Sovereign AI复用既有英国基金。官网本轮投资名单为NVIDIA，按其具名口径复用nvidia，不擅自改为NVentures。André Hoffmann为个人出资者，Roche只是职务背景；其他未具名行业高管不连边。",
+      "unresolved_investors": [
+        "Other unnamed senior leaders from pharma, biotech and global industry"
+      ],
+      "identity_review_note": "Secondary stories vary on NVIDIA versus NVentures and earlier Anthropic attribution; the current official participant clause is authoritative for this dataset.",
+      "publication_timestamp_note": "Original publication timestamp where printed; otherwise date-only ISO placeholder with no claimed hour. Exact completion/closing time is undisclosed."
+    },
+    {
+      "key": "daxiang-bio-2026-02-b",
+      "recipient_slug": "daxiang-bio",
+      "title": "大橡科技完成逾亿元B轮融资",
+      "stage": "B轮",
+      "amount": "逾亿元人民币",
+      "amount_basis": "round",
+      "published_at": "2026-02-13T00:00:00+08:00",
+      "publication_date_precision": "date",
+      "date_basis": "publication_date_not_completion_date",
+      "occurred_at": null,
+      "source_keys": [
+        "daxiang-20260213"
+      ],
+      "investors": [
+        {
+          "entity_slug": "beijing-pharmaceutical-health-industry-investment-fund",
+          "evidence_name": "北京市医药健康产业投资基金",
+          "source_keys": [
+            "daxiang-20260213"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "beijing-etdz-industry-upgrade-fund-ii",
+          "evidence_name": "北京经济技术开发区产业升级股权投资基金二期",
+          "source_keys": [
+            "daxiang-20260213"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": "2026-02-13为公告日期；逾亿元为本轮金额。原文为两只基金联合投资，没有领投表述，两方均记participant；不把政府部门或基金管理人代替直接具名基金。",
+      "publication_timestamp_note": "Original publication timestamp where printed; otherwise date-only ISO placeholder with no claimed hour. Exact completion/closing time is undisclosed."
+    },
+    {
+      "key": "cellular-intelligence-2025-08-strategic",
+      "recipient_slug": "cellular-intelligence",
+      "title": "Somite.ai announces strategic investment from AMD Ventures",
+      "stage": "战略投资（未披露轮次）",
+      "amount": "未披露",
+      "amount_basis": "undisclosed",
+      "published_at": "2025-08-20T00:00:00-04:00",
+      "publication_date_precision": "date",
+      "date_basis": "publication_date_not_completion_date",
+      "occurred_at": null,
+      "source_keys": [
+        "cellular-intelligence-20250820"
+      ],
+      "investors": [
+        {
+          "entity_slug": "amd-ventures",
+          "evidence_name": "AMD Ventures",
+          "source_keys": [
+            "cellular-intelligence-20250820"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": "2025-08-20公告为AMD Ventures战略投资，金额未披露；$47M是同年5月已完成Series A的背景，不作为本次金额或新关系。2026-01-07官网明确Somite更名Cellular Intelligence，复用cellular-intelligence；AMD Ventures独立于AMD经营公司。",
+      "recipient_name_at_disclosure": "Somite.ai",
+      "unresolved_investors": [],
+      "publication_timestamp_note": "Original publication timestamp where printed; otherwise date-only ISO placeholder with no claimed hour. Exact completion/closing time is undisclosed."
+    },
+    {
+      "key": "fulmz-2020-11-a",
+      "recipient_slug": "fulmz",
+      "title": "费米子披露A轮融资及累计融资额上亿元",
+      "stage": "A轮",
+      "amount": "累计融资额上亿元（单轮金额未明确）",
+      "amount_basis": "cumulative_disclosure_scope_ambiguous",
+      "published_at": "2020-11-12T08:00:00+08:00",
+      "publication_date_precision": "minute",
+      "date_basis": "publication_date_not_completion_date",
+      "occurred_at": null,
+      "source_keys": [
+        "fulmz-20201112-official-reprint"
+      ],
+      "investors": [
+        {
+          "entity_slug": "panda-capital",
+          "evidence_name": "熊猫资本",
+          "source_keys": [
+            "fulmz-20201112-official-reprint"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "guangzhou-financial-holdings",
+          "evidence_name": "广州金控",
+          "source_keys": [
+            "fulmz-20201112-official-reprint"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "tongsheng-capital",
+          "evidence_name": "同晟资本",
+          "source_keys": [
+            "fulmz-20201112-official-reprint"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": "正文原始披露2020-11-12，官网CMS 2024-02-05为后续发布，不作融资发生日。标题为累计融资额上亿，正文为累计上亿元A轮，累计范围不够清楚，保留原口径、不认定单轮新增金额；三家是本轮投资者。挑战者资本只出现在此前Pre-A角色回顾，不作为A轮新增关系；未具名等不连边。",
+      "cumulative_amount_disclosed": "上亿元人民币",
+      "unresolved_investors": [
+        "Other investors covered by 等 are unnamed"
+      ],
+      "amount_aggregation_forbidden": true,
+      "publication_timestamp_note": "Original publication timestamp where printed; otherwise date-only ISO placeholder with no claimed hour. Exact completion/closing time is undisclosed."
+    },
+    {
+      "key": "fulmz-2022-07-b",
+      "recipient_slug": "fulmz",
+      "title": "费米子完成超亿元B轮融资",
+      "stage": "B轮",
+      "amount": "超亿元人民币",
+      "amount_basis": "round",
+      "published_at": "2022-07-18T08:00:00+08:00",
+      "publication_date_precision": "minute",
+      "date_basis": "publication_date_not_completion_date",
+      "occurred_at": null,
+      "source_keys": [
+        "fulmz-20220718-official-reprint"
+      ],
+      "investors": [
+        {
+          "entity_slug": "iflytek-ventures",
+          "evidence_name": "讯飞创投",
+          "source_keys": [
+            "fulmz-20220718-official-reprint"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "zhengxuan-investment",
+          "evidence_name": "正轩资本",
+          "source_keys": [
+            "fulmz-20220718-official-reprint"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "panda-capital",
+          "evidence_name": "熊猫资本",
+          "source_keys": [
+            "fulmz-20220718-official-reprint"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "challengers-capital",
+          "evidence_name": "挑战者创投",
+          "source_keys": [
+            "fulmz-20220718-official-reprint"
+          ],
+          "role": "follow_on"
+        }
+      ],
+      "review_note": "正文及动脉网原始披露为2022-07-18，2024-02-05为官网CMS日期。超亿元明确为B轮；讯飞创投、正轩资本未披露领投角色，熊猫资本、挑战者创投为老股东继续跟投。按官网和原首发的具名机构，不从其他数据库推定具体出资基金或单家金额。",
+      "publication_timestamp_note": "Original publication timestamp where printed; otherwise date-only ISO placeholder with no claimed hour. Exact completion/closing time is undisclosed."
+    },
+    {
+      "key": "fulmz-2019-06-pre-a",
+      "recipient_slug": "fulmz",
+      "title": "费米子完成数千万元Pre-A轮融资",
+      "stage": "Pre-A轮",
+      "amount": "数千万元人民币",
+      "amount_basis": "round",
+      "published_at": "2019-06-14T18:00:00+08:00",
+      "publication_date_precision": "minute",
+      "date_basis": "publication_date_not_completion_date",
+      "occurred_at": null,
+      "source_keys": [
+        "fulmz-20190614-official-reprint"
+      ],
+      "investors": [
+        {
+          "entity_slug": "challengers-capital",
+          "evidence_name": "挑战者",
+          "source_keys": [
+            "fulmz-20190614-official-reprint"
+          ],
+          "role": "lead",
+          "role_supporting_source_keys": [
+            "fulmz-20201112-vbdata"
+          ]
+        },
+        {
+          "entity_slug": "panda-capital",
+          "evidence_name": "熊猫基金",
+          "source_keys": [
+            "fulmz-20190614-official-reprint"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": "原始披露2019-06-14 18:00；官网CMS 2024-02-05不是融资日期。原报道名为挑战者和熊猫资本，官网改为熊猫基金；以同轮和后续官方A轮回顾确认对应熊猫资本，不另造基金实体。挑战者领投角色由2020-11-12官网及动脉网对该Pre-A的明确回顾补证；此前和本轮不混同。",
+      "publication_timestamp_note": "Original publication timestamp where printed; otherwise date-only ISO placeholder with no claimed hour. Exact completion/closing time is undisclosed."
+    },
+    {
+      "key": "vivodyne-2023-11-total-seed",
+      "recipient_slug": "vivodyne",
+      "title": "Vivodyne announces $38M in total seed financing",
+      "stage": "Seed（累计披露）",
+      "amount": "$38 million（累计种子融资）",
+      "amount_basis": "cumulative_seed",
+      "published_at": "2023-11-22T00:00:00-05:00",
+      "publication_date_precision": "date",
+      "date_basis": "publication_date_not_completion_date",
+      "occurred_at": null,
+      "source_keys": [
+        "vivodyne-20231122"
+      ],
+      "investors": [
+        {
+          "entity_slug": "khosla-ventures",
+          "evidence_name": "Khosla Ventures",
+          "source_keys": [
+            "vivodyne-20231122"
+          ],
+          "role": "lead"
+        },
+        {
+          "entity_slug": "kairos-ventures",
+          "evidence_name": "Kairos Ventures",
+          "source_keys": [
+            "vivodyne-20231122"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "cs-ventures",
+          "evidence_name": "CS Ventures",
+          "source_keys": [
+            "vivodyne-20231122"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "mbx-capital",
+          "evidence_name": "MBX Capital",
+          "source_keys": [
+            "vivodyne-20231122"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "bison-ventures",
+          "evidence_name": "Bison Ventures",
+          "source_keys": [
+            "vivodyne-20231122"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": "原文为$38M in total seed financing，保留累计种子融资口径；与2021已披露$4M种子融资存在包含风险，不能相加成$42M，也不推算本次新增$34M。Khosla Ventures领投，另外四家参与；未按各轮分拆其投资额。",
+      "cumulative_amount_disclosed": "$38 million",
+      "overlapping_prior_disclosure_keys": [
+        "vivodyne-2021-03-seed"
+      ],
+      "amount_aggregation_forbidden": true,
+      "publication_timestamp_note": "Original publication timestamp where printed; otherwise date-only ISO placeholder with no claimed hour. Exact completion/closing time is undisclosed."
+    },
+    {
+      "key": "vivodyne-2021-03-seed",
+      "recipient_slug": "vivodyne",
+      "title": "Vivodyne raises $4M seed funding",
+      "stage": "Seed",
+      "amount": "$4 million",
+      "amount_basis": "round",
+      "published_at": "2021-03-29T00:00:00-04:00",
+      "publication_date_precision": "date",
+      "date_basis": "publication_date_not_completion_date",
+      "occurred_at": null,
+      "source_keys": [
+        "vivodyne-20210329"
+      ],
+      "investors": [
+        {
+          "entity_slug": "kairos-ventures",
+          "evidence_name": "Kairos Ventures",
+          "source_keys": [
+            "vivodyne-20210329"
+          ],
+          "role": "lead"
+        }
+      ],
+      "review_note": "官网2021-03-29披露$4M种子轮，Kairos Ventures领投。保留独立的历史披露；2023的$38M表述为累计种子融资，禁止跨两个披露简单求和。",
+      "amount_aggregation_forbidden": true,
+      "publication_timestamp_note": "Original publication timestamp where printed; otherwise date-only ISO placeholder with no claimed hour. Exact completion/closing time is undisclosed."
+    }
+  ],
+  "unresolved": [
+    {
+      "round_key": "fulmz-2020-11-a",
+      "field": "amount",
+      "reason": "The title says total funding above RMB100M; body says cumulative A financing above RMB100M. The exact scope and single-round incremental amount are not resolved, so neither is inferred."
+    },
+    {
+      "round_key": "vivodyne-2023-11-total-seed",
+      "field": "incremental_round_amount",
+      "reason": "$38M is explicitly total seed financing; whether it includes the 2021 $4M is not decomposed. No $34M difference or $42M addition is asserted."
+    },
+    {
+      "round_key": "cellular-intelligence-2025-08-strategic",
+      "field": "amount",
+      "reason": "AMD Ventures strategic investment size is not disclosed; $47M refers to preceding May Series A."
+    },
+    {
+      "round_key": "basecamp-research-2026-09-c",
+      "field": "unnamed_investors",
+      "reason": "Other unnamed senior industry leaders cannot be mapped. Only André Hoffmann is individually named; Roche does not become an investor through his title."
+    },
+    {
+      "round_key": "fulmz-2020-11-a",
+      "field": "unnamed_investors_and_legal_vehicle",
+      "reason": "The word 等 leaves further parties unnamed; 广州金控 is retained exactly as publicly named without inferring a subsidiary fund or legal vehicle."
+    }
+  ]
+}

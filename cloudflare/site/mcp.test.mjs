@@ -380,3 +380,16 @@ test('MCP legacy copy and URLs stay compatible, track aliases map to stable valu
   }));
   assert.equal(alias.result.isError,undefined);
 });
+
+test('company headline matches stay separate from verified events and configuration',async()=>{
+  const response=await payload(await handleMcp(request(legacy('tools/call',{
+    name:'get_company',arguments:{slug:'example'},
+  })),environment,context,async()=>({slug:'example',name_en:'Example',title_watch:{
+    enabled:true,items:[{company_slug:'issuer',title:'Issuer mentions Example',canonical_url:'https://example.org/news',config:'PRIVATE'}]},
+    events:[],sources:[]})));
+  const out=response.result.structuredContent ?? JSON.parse(response.result.content[0].text);
+  assert.equal(out.data.title_watch.status,'headline_matches_only_not_evidence');
+  assert.equal(out.data.title_watch.items[0].source_company_slug,'issuer');
+  assert.deepEqual(out.data.events,[]);
+  assert.ok(!JSON.stringify(out).includes('PRIVATE'));
+});

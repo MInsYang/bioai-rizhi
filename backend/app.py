@@ -75,9 +75,12 @@ def company(slug:str):
         c=conn.execute(DIRECTORY_TOPICS_CTE+'SELECT c.*,'+company_topics_sql()+' AS topic_ids FROM companies c WHERE c.slug=%s',(slug,)).fetchone()
         if not c:raise HTTPException(404,'Company not found')
         c.pop('seed_payload',None)
+        c['title_watch']=conn.execute('SELECT company_title_mentions(%s) AS w',(c['id'],)).fetchone()['w']
         c['alias_records']=conn.execute('SELECT alias,alias_type,verification_status,valid_from,valid_to FROM company_aliases WHERE company_id=%s',(c['id'],)).fetchall()
         c['identity_links']=conn.execute('SELECT * FROM company_identity_links WHERE company_id=%s',(c['id'],)).fetchall()
-        c['sources']=conn.execute('''SELECT id,name,registry_key,source_type,url,platform,verified,verification_status,enabled,adapter,last_success_at,next_poll_at,consecutive_failures,config->>'collection_mode' AS collection_mode,config->>'integration_status' AS integration_status,
+        c['sources']=conn.execute('''SELECT id,name,registry_key,source_type,url,platform,verified,verification_status,enabled,adapter,last_success_at,next_poll_at,consecutive_failures,CASE WHEN verified AND enabled AND source_type='trial_registry' AND adapter='public_index'
+          AND config->>'collection_mode'='registry_snapshot' AND last_success_at>now()-interval '48 hours'
+          THEN config->'last_collection'->'registry' END AS trial_snapshot,config->>'collection_mode' AS collection_mode,config->>'integration_status' AS integration_status,
         COALESCE(config->>'cloud_runtime_enabled'='true' AND (adapter<>'youtube_websub' OR (config->>'lease_until')::timestamptz>now()),false) AS cloud_runtime_enabled FROM sources WHERE company_id=%s AND (source_type<>'social' OR verified) ORDER BY source_type,url''',(c['id'],)).fetchall()
         c['events']=conn.execute("SELECT DISTINCT e.* FROM public_events e JOIN event_entities ee ON ee.event_id=e.id WHERE ee.entity_id=%s AND ee.entity_type='company' AND e.review_status='approved' ORDER BY e.published_at DESC NULLS LAST LIMIT 100",(c['id'],)).fetchall()
         c['relations']=conn.execute("SELECT r.* FROM relations r JOIN public_events e ON e.id=r.event_id WHERE (r.subject_id=%s OR r.object_id=%s) AND e.review_status='approved' AND EXISTS(SELECT 1 FROM event_evidence v WHERE v.event_id=e.id)",(c['id'],c['id'])).fetchall()

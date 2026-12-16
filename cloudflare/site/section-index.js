@@ -27,7 +27,7 @@ function visible(n) {
     if (!element(p)) continue;
     if (NON_CONTENT.has(p.name)) return false;
     if (p.name==='header') {
-      let a=p.parent; while(a && a.name!=='article') a=a.parent;
+      let a=p.parent; while(a && a.name!=='article' && !(a.name==='section' && /^https?:\/\/schema\.org\/(NewsArticle|BlogPosting)\/?$/i.test(a.attribs?.itemtype || ''))) a=a.parent;
       if (!a) return false; // A WordPress article header is part of its card.
     }
     const cs=classes(p);
@@ -77,9 +77,25 @@ function patternMatches(u,p) {
   if(JSON.stringify(keys)!==JSON.stringify(p.query_keys || [])) return false;
   return keys.every(k=>Object.hasOwn(p.fixed_query||{},k) ? u.searchParams.get(k)===p.fixed_query[k] : /^\d+$/.test(u.searchParams.get(k)));
 }
+// A reviewed outbound link may be displayed. It never joins the request host list.
+const WIRE = new Map([
+  ['bynews.bjmu.edu.cn', /^\/zhxw\/20\d{2}\/[a-f0-9]{32}\.htm$/],
+  ['www.prnewswire.com', /^\/(?:apac\/zh\/)?news-releases\/[\w.-]+\.html\/?$/i],
+  ['www.businesswire.com', /^\/news\/home\/\d{8,30}\/([\w-]+\/)*[\w.-]*$/],
+  ['www.globenewswire.com', /^\/news-release\/\d{4}\/\d{2}\/\d{2}\/\d+\/\d+\/[\w-]+\/[\w.-]+\.html\/?$/i],
+]);
+function wireLink(value,base,config) {
+  if (!config.article_hosts?.length) return null;
+  let u; try { u=new URL(value,base); } catch { return null; }
+  if (u.protocol!=='https:' || u.port || u.username || u.password || !config.article_hosts.includes(u.hostname)
+      || !WIRE.get(u.hostname)?.test(u.pathname)) return null;
+  u.hash='';
+  for (const key of [...u.searchParams.keys()]) if (/^utm_|^(fbclid|gclid)$/i.test(key)) u.searchParams.delete(key);
+  return u.search ? null : u;
+}
 function articleURL(value,base,source) {
-  const u=safeURL(value,base,source.config);
-  if(u && /\/(?:news|blog|press|press-releases|publications|investors|media-mentions|resources)(?:\.html?)?\/?$/i.test(u.pathname) && ![...u.searchParams.keys()].some(k=>/^(?:id|aid|nid|newsid)$/i.test(k)))return null;
+  const u=safeURL(value,base,source.config) || wireLink(value,base,source.config);
+  if(u && /\/(?:news|blog|press|press-releases|publications|investors|media-mentions|resources)(?:\.html?)?\/?$/i.test(u.pathname) && ![...u.searchParams.keys()].some(k=>/^(?:id|aid|nid|newsid|item)$/i.test(k)))return null;
   let decodedPath;try{decodedPath=decodeURIComponent(u?.pathname || '');}catch{return null;}
   if(!u || ASSET.test(decodedPath) || ASSET.test(u.href) || INVALID_PATH.test(u.pathname) || u.href===source.url || u.href===source.config.index_resolved_url || u.pathname==='/') return null;
   return source.config.section_contract.article_patterns.some(p=>patternMatches(u,p)) ? u.href : null;
@@ -87,10 +103,13 @@ function articleURL(value,base,source) {
 async function digest(value) {return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))].map(x=>x.toString(16).padStart(2,'0')).join('');}
 export async function validateSectionSource(source) {
   const c=source.config || {}, sc=c.section_contract;
+  if(c.article_hosts!==undefined && (!Array.isArray(c.article_hosts) || c.article_hosts.length>WIRE.size || c.article_hosts.some(h=>!WIRE.has(h))))throw invalid('Unreviewed press wire');
+  if(c.reviewed_form_id!==undefined && (c.company_identity?.canonical_slug!=='genemind-biosciences' || c.reviewed_form_id!=='form1'))throw invalid('Unreviewed form');
+  if(c.reviewed_noscript_metadata!==undefined && (c.company_identity?.canonical_slug!=='personalbio' || c.reviewed_noscript_metadata!==true))throw invalid('Unreviewed fallback');
   if(c.date_format!==undefined && !['MDY','DMY','MDY_SPLIT'].includes(c.date_format) || c.date_labels!==undefined && (!Array.isArray(c.date_labels) || c.date_labels.length>8 || c.date_labels.some(s=>typeof s!=='string' || s.length>40)))throw invalid('Official section date contract is invalid');
   if(source.adapter!=='official_html' || c.collection_mode!=='index_metadata' || c.official_index_verified!==true || c.official_html_verified!==true || c.query_version!==SECTION_QUERY_VERSION || !/^section-[a-z0-9-]+-[a-f0-9]{10}$/.test(source.registry_key || '') || !c.company_identity?.canonical_slug || !c.company_identity?.official_website || source.registry_key!==`section-${c.company_identity.canonical_slug}-${(await digest(source.url)).slice(0,10)}`) throw invalid('Official section lacks its reviewed source identity');
   if(!Array.isArray(c.allowed_hosts) || !c.allowed_hosts.length || c.allowed_hosts.length>8 || c.allowed_hosts.some(h=>typeof h!=='string' || !/^[a-z0-9]+(?:[.-][a-z0-9]+)+$/.test(h)) || !safeURL(source.url,source.url,c) || !safeURL(c.index_resolved_url,source.url,c)) throw invalid('Official section host contract is invalid');
-  if(!Number.isInteger(c.index_max_articles) || c.index_max_articles<1 || c.index_max_articles>8 || !Number.isFinite(c.request_interval_seconds) || c.request_interval_seconds<2 || c.request_interval_seconds>30) throw invalid('Official section lacks its bounded poll policy');
+  if(!Number.isInteger(c.index_max_articles) || c.index_max_articles<1 || c.index_max_articles>8 || !Number.isFinite(c.request_interval_seconds) || c.request_interval_seconds<2 || c.request_interval_seconds>120 || (c.request_interval_seconds>30 && (c.index_resolved_url!==source.url || c.company_identity.canonical_slug!=='genecast-biotechnology'))) throw invalid('Official section lacks its bounded poll policy');
   if(c.robots?.allowed_source!==true || ![200,404,410].includes(c.robots.http_status) || c.collection_mode_review?.decision!=='approved_index_metadata' || c.collection_mode_review.index_url!==source.url || c.index_observation?.url!==source.url || c.index_observation.http_status!==200 || !/^[a-f0-9]{64}$/.test(c.index_observation.body_sha256 || '') || c.collection_mode_review.validated_index_sha256!==c.index_observation.body_sha256) throw invalid('Official section lacks its successful live index and robots evidence');
   if(!sc || sc.version!==1 || !Array.isArray(sc.rules) || !sc.rules.length || sc.rules.length>32 || sc.rules.some(r=>!simpleSelector(r.card_selector) || !simpleSelector(r.anchor_selector) || (r.title_selector!==null && !simpleSelector(r.title_selector))) || !Array.isArray(sc.article_patterns) || !sc.article_patterns.length || sc.article_patterns.length>100) throw invalid('Official section extraction contract is invalid');
   for(const p of sc.article_patterns) {
@@ -112,7 +131,7 @@ function calendar(y,m,d,raw) {
 function explicitDate(raw,format) {
   const s=String(raw||'').trim();let m;
   if((m=s.match(/^((?:19|20)\d{2})[-/.年\s]+(\d{1,2})[-/.月\s]+(\d{1,2})(?:\s*日)?(?:T[\d:.+Z-]+)?$/))) return calendar(m[1],m[2],m[3],s);
-  if((m=s.match(/^([A-Za-z]+)\.?\s+(\d{1,2}),?\s*((?:19|20)\d{2})$/))) {const month=MONTHS.findIndex(x=>x===m[1].toLowerCase() || x.slice(0,3)===m[1].toLowerCase());if(month>=0)return calendar(m[3],month+1,m[2],s);}
+  if((m=s.match(/^([A-Za-z]+)\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s*((?:19|20)\d{2})$/))) {const month=MONTHS.findIndex(x=>x===m[1].toLowerCase() || x.slice(0,3)===m[1].toLowerCase());if(month>=0)return calendar(m[3],month+1,m[2],s);}
   if((m=s.match(/^(\d{1,2})\s+([A-Za-z]+)\.?[,]?\s+((?:19|20)\d{2})$/))) {const month=MONTHS.findIndex(x=>x===m[2].toLowerCase() || x.slice(0,3)===m[2].toLowerCase());if(month>=0)return calendar(m[3],month+1,m[1],s);}
   if((m=s.match(/^(\d{1,2})\s+((?:19|20)\d{2})-(\d{1,2})$/)))return calendar(m[2],m[3],m[1],s);
   if(format==='MDY_SPLIT' && (m=s.match(/^(\d{1,2})\.(\d{1,2})\s+((?:19|20)\d{2})$/)))return calendar(m[3],m[1],m[2],s);
@@ -148,6 +167,14 @@ export function extractSectionArticles(body,source) {
   if(typeof body!=='string' || !body || new TextEncoder().encode(body).byteLength>MAX_HTML)throw invalid('Official section exceeds its bounded HTML contract');
   const document=parseDocument(body,{decodeEntities:true,lowerCaseTags:true,lowerCaseAttributeNames:true});
   const nodes=walk(document).filter(element), found=[],seen=new Set();let candidateCards=0;
+  // Treat only these reviewed static wrappers as containers. Never submit a
+  // form, execute scripts, follow a refresh, or expose controls as article text.
+  for (const n of nodes) {
+    if (n.name==='form' && source.config.reviewed_form_id==='form1' && n.attribs?.id==='form1' &&
+        walk(n).some(child=>child.attribs?.id==='xg_content')) n.name='div';
+    if (n.name==='noscript' && source.config.reviewed_noscript_metadata===true &&
+        walk(n).some(child=>matches(child,'div.article-list'))) n.name='div';
+  }
   for(const card of nodes) {
     if(!visible(card))continue;
     for(const rule of source.config.section_contract.rules) {
@@ -190,7 +217,11 @@ export async function sectionIndex(source,state,env,{request,record}) {
   const config=await validateSectionSource(source);
   // Old detail-page checkpoints never cause a detail fetch in metadata mode.
   const response=await request(source.url,config.allowed_hosts,env,{}, {allow_redirects:config.index_resolved_url!==source.url});
-  if(response.status!==200 || response.url!==config.index_resolved_url)throw invalid('Official section changed its reviewed index response or redirect');
+  // J&J serves this exact reviewed landing page both directly and with a
+  // trailing slash depending on the edge. No query, host or path relaxation.
+  const sameLanding=source.registry_key==='section-johnson-johnson-innovative-medicine-5776b3d9c6' &&
+    source.url==='https://www.jnj.com/innovativemedicine' && config.index_resolved_url===source.url+'/' && response.url===source.url;
+  if(response.status!==200 || (response.url!==config.index_resolved_url && !sameLanding))throw invalid('Official section changed its reviewed index response or redirect');
   const {articles,card_count}=extractSectionArticles(response.body,source);
   if(!articles.length)throw invalid('Official section has no reviewed titled article cards; review required');
   const index_fetched_at=new Date(env.NOW?.() ?? Date.now()).toISOString(),index_content_hash=await digest(response.body),records=[];

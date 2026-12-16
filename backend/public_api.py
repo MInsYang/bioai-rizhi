@@ -142,14 +142,14 @@ def records(q: str='', academic: bool|None=None, company: str='', source: str=''
     if industry_event not in ('', 'funding', 'funding_index'): raise HTTPException(422, 'Unknown industry_event')
     if industry_event == 'funding_index':
         if collection_mode != 'index_metadata': raise HTTPException(422, 'Funding index requires index_metadata')
-        clauses += [ACADEMIC_SQL+' IS NOT TRUE', "r.raw_payload->>'format'='official_index'",
+        clauses += [ACADEMIC_SQL+' IS NOT TRUE', "r.source_type NOT IN ('regulatory_filing','software_release')", "r.raw_payload->>'format'='official_index'",
                     "r.raw_payload->>'fulltext_status'='not_fetched'", "btrim(COALESCE(r.content_text,''))=''",
                     'r.title ~* %s','r.title !~* %s',
                     "r.title !~* 'raises? (full.year|revenue|earnings|profit)|guidance|筹划|拟融资|寻求融资|拟完成|seeks? funding|plans to raise'"]
         args += [FUNDING_TITLE_PATTERN,FUNDING_NOISE_PATTERN]
         if start or end or days: clauses.append('r.published_at IS NOT NULL')
     if industry_event == 'funding':
-        clauses += [ACADEMIC_SQL+' IS NOT TRUE', "r.raw_payload->>'content_level' IS DISTINCT FROM 'index_metadata'",
+        clauses += [ACADEMIC_SQL+' IS NOT TRUE', "r.source_type NOT IN ('regulatory_filing','software_release')", "r.raw_payload->>'content_level' IS DISTINCT FROM 'index_metadata'",
                     "r.raw_payload->'classification'->>'in_scope' IS DISTINCT FROM 'false'",
                     "r.raw_payload->'industry_classification'->>'relevant' IS DISTINCT FROM 'false'",
                     "(jsonb_array_length(CASE WHEN jsonb_typeof(r.raw_payload->'classification'->'topic_ids')='array' THEN r.raw_payload->'classification'->'topic_ids' ELSE '[]'::jsonb END)>0 OR r.raw_payload->'industry_classification'->>'relevant'='true')",
@@ -195,6 +195,9 @@ def source_coverage():
          s.config->>'integration_status' AS integration_status, COALESCE(s.config->>'cloud_runtime_enabled'='true' AND
          (s.adapter<>'youtube_websub' OR (s.config->>'lease_until')::timestamptz>now()),false) AS cloud_runtime_enabled,
          s.last_success_at,s.next_poll_at,s.consecutive_failures,c.slug AS company_slug,c.name_zh,c.name_en,p.ttl_hours,
-         (SELECT count(*) FROM raw_items r WHERE r.source_id=s.id) AS raw_count
+         CASE WHEN s.source_type='trial_registry' AND s.enabled AND s.verified AND s.adapter='public_index'
+        AND s.config->>'collection_mode'='registry_snapshot' AND s.last_success_at>now()-interval '48 hours'
+        THEN jsonb_array_length(s.config->'last_collection'->'registry'->'items') END AS snapshot_count,
+      (SELECT count(*) FROM raw_items r WHERE r.source_id=s.id) AS raw_count
          FROM sources s LEFT JOIN companies c ON c.id=s.company_id JOIN polling_profiles p ON p.id=s.poll_profile
          WHERE s.source_type<>'social' OR s.verified ORDER BY s.last_success_at DESC NULLS LAST,s.name''').fetchall()

@@ -1,0 +1,617 @@
+{
+  "companies": [
+    {
+      "slug": "10x-genomics",
+      "aliases": [
+        "10x Genomics",
+        "10xgenomics.com"
+      ],
+      "note": "不继承10x短名、Scale Biosciences或Scale Bio；并购主体或技术倍数不等同于现目标公司的严格别名。"
+    },
+    {
+      "slug": "a-alpha-bio",
+      "aliases": [
+        "A-Alpha Bio",
+        "aalphabio.com"
+      ]
+    },
+    {
+      "slug": "abbvie",
+      "aliases": [
+        "AbbVie",
+        "艾伯维",
+        "abbvie.com"
+      ]
+    },
+    {
+      "slug": "accutar-biotechnology",
+      "aliases": [
+        "Accutar Biotechnology",
+        "accutarbio.com"
+      ]
+    },
+    {
+      "slug": "acrobiosystems",
+      "aliases": [
+        "ACROBiosystems",
+        "百普赛斯",
+        "acrobiosystems.com"
+      ]
+    },
+    {
+      "slug": "akeso",
+      "aliases": [
+        "康方生物",
+        "akesobio.com"
+      ],
+      "note": "Akeso也用于其他医疗机构名；仅收录康方生物和已给定官网域名。"
+    },
+    {
+      "slug": "aqemia",
+      "aliases": [
+        "AQEMIA",
+        "aqemia.com"
+      ]
+    },
+    {
+      "slug": "ascentage-pharma",
+      "aliases": [
+        "Ascentage Pharma",
+        "亚盛医药",
+        "ascentage.com"
+      ]
+    },
+    {
+      "slug": "astellas-pharma",
+      "aliases": [
+        "Astellas Pharma",
+        "安斯泰来",
+        "astellas.com"
+      ]
+    },
+    {
+      "slug": "astrazeneca",
+      "aliases": [
+        "AstraZeneca",
+        "阿斯利康",
+        "astrazeneca.com"
+      ]
+    },
+    {
+      "slug": "bayer-pharmaceuticals",
+      "aliases": [
+        "Bayer Pharmaceuticals",
+        "拜耳制药",
+        "bayer.com/en/pharma"
+      ],
+      "note": "目标为制药部门，排除Bayer/拜耳裸名及bayer.com根域，只保留部门全称与已登记制药网址路径。"
+    },
+    {
+      "slug": "beone-medicines",
+      "aliases": [
+        "BeOne Medicines",
+        "百济神州",
+        "BeiGene",
+        "beonemedicines.com"
+      ]
+    },
+    {
+      "slug": "berry-genomics",
+      "aliases": [
+        "Berry Genomics",
+        "贝瑞基因",
+        "berrygenomics.com"
+      ]
+    },
+    {
+      "slug": "bgi-genomics",
+      "aliases": [
+        "BGI Genomics",
+        "bgi.com"
+      ],
+      "note": "排除BGI及华大基因裸词，避免把BGI集团、研究院和上市BGI Genomics合并为同一提及。"
+    },
+    {
+      "slug": "biomap",
+      "aliases": [
+        "百图生科",
+        "biomap.com"
+      ],
+      "note": "排除BioMap/BioMAP裸词，避免与其他机构的BioMAP实验平台或生物图谱名混同。"
+    },
+    {
+      "slug": "boehringer-ingelheim",
+      "aliases": [
+        "Boehringer Ingelheim",
+        "勃林格殷格翰",
+        "boehringer-ingelheim.com"
+      ]
+    },
+    {
+      "slug": "boltz",
+      "aliases": [
+        "boltz.com"
+      ],
+      "note": "Boltz既指公司也指模型；未在现有离线证据中得到更长机构全称，仅保留官网域名，不臆造PBC或Inc。"
+    },
+    {
+      "slug": "bristol-myers-squibb",
+      "aliases": [
+        "Bristol Myers Squibb",
+        "百时美施贵宝",
+        "bms.com"
+      ],
+      "note": "排除BMS短名；保留完整公司名、中文品牌及官网域名。"
+    },
+    {
+      "slug": "burning-rock-biotech",
+      "aliases": [
+        "Burning Rock Biotech",
+        "燃石医学",
+        "brbiotech.com"
+      ]
+    },
+    {
+      "slug": "cellarity",
+      "aliases": [
+        "Cellarity",
+        "cellarity.com"
+      ]
+    },
+    {
+      "slug": "cspc-pharmaceutical-group",
+      "aliases": [
+        "CSPC Pharmaceutical Group",
+        "石药集团",
+        "e-cspc.com"
+      ]
+    },
+    {
+      "slug": "daiichi-sankyo",
+      "aliases": [
+        "Daiichi Sankyo",
+        "第一三共",
+        "daiichisankyo.com"
+      ]
+    },
+    {
+      "slug": "dizal",
+      "aliases": [
+        "Dizal",
+        "迪哲医药",
+        "dizalpharma.com"
+      ]
+    },
+    {
+      "slug": "dp-technology",
+      "aliases": [
+        "DP Technology",
+        "深势科技"
+      ],
+      "note": "排除DP及DP Tech短名；dp.tech在标点分隔匹配中会退化为DP Tech，故也排除该域名，保留DP Technology和深势科技。"
+    },
+    {
+      "slug": "elix",
+      "aliases": [
+        "elix-inc.com"
+      ],
+      "note": "Elix是短多义名；官网受robots限制，现有离线证据未给出可核对的更长全称，仅保留已登记官网域名。"
+    },
+    {
+      "slug": "enveda-biosciences",
+      "aliases": [
+        "Enveda",
+        "enveda.com"
+      ]
+    },
+    {
+      "slug": "fosun-pharma",
+      "aliases": [
+        "Fosun Pharma",
+        "复星医药",
+        "fosunpharma.com"
+      ]
+    },
+    {
+      "slug": "genbio-ai",
+      "aliases": [
+        "GenBio AI"
+      ]
+    },
+    {
+      "slug": "genecast-biotechnology",
+      "aliases": [
+        "Genecast Biotechnology",
+        "臻和科技",
+        "genecast.com.cn"
+      ],
+      "note": "不继承OrigiMed China，避免不同公司混同；只保留现有完整英文名和臻和科技。"
+    },
+    {
+      "slug": "genemind-biosciences",
+      "aliases": [
+        "GeneMind Biosciences",
+        "真迈生物",
+        "genemind.com"
+      ]
+    },
+    {
+      "slug": "geneplus",
+      "aliases": [
+        "Geneplus",
+        "吉因加",
+        "geneplus.cn"
+      ]
+    },
+    {
+      "slug": "geneseeq",
+      "aliases": [
+        "Geneseeq",
+        "世和基因",
+        "geneseeq.com"
+      ]
+    },
+    {
+      "slug": "genscript",
+      "aliases": [
+        "GenScript",
+        "金斯瑞",
+        "genscript.com"
+      ]
+    },
+    {
+      "slug": "hutchmed",
+      "aliases": [
+        "HUTCHMED",
+        "和黄医药",
+        "hutch-med.com"
+      ]
+    },
+    {
+      "slug": "inceptive",
+      "aliases": [
+        "inceptive.com"
+      ],
+      "note": "Inceptive为普通英文词；现有离线官网证据未给出可核对的更长机构全称，仅保留官网域名。"
+    },
+    {
+      "slug": "infevo",
+      "aliases": [
+        "INFevo",
+        "无界进化",
+        "infevo.ai"
+      ]
+    },
+    {
+      "slug": "innovent-biologics",
+      "aliases": [
+        "Innovent Biologics",
+        "信达生物",
+        "en.innoventbio.com"
+      ]
+    },
+    {
+      "slug": "insitro",
+      "aliases": [
+        "insitro",
+        "insitro.com"
+      ]
+    },
+    {
+      "slug": "jiangsu-hengrui-pharmaceuticals",
+      "aliases": [
+        "Jiangsu Hengrui Pharmaceuticals",
+        "恒瑞医药",
+        "hengrui.com"
+      ]
+    },
+    {
+      "slug": "johnson-johnson-innovative-medicine",
+      "aliases": [
+        "Johnson & Johnson Innovative Medicine",
+        "强生创新制药",
+        "jnj.com/innovativemedicine"
+      ],
+      "note": "目标为创新制药部门，排除Johnson & Johnson/强生裸名、Janssen/杨森历史品牌及jnj.com根域；只保留部门全称与其已登记网址路径。"
+    },
+    {
+      "slug": "junshi-biosciences",
+      "aliases": [
+        "Junshi Biosciences",
+        "君实生物",
+        "junshipharma.com"
+      ]
+    },
+    {
+      "slug": "kelun-biotech",
+      "aliases": [
+        "Kelun-Biotech",
+        "科伦博泰",
+        "kelun-biotech.com"
+      ]
+    },
+    {
+      "slug": "labgenius-therapeutics",
+      "aliases": [
+        "LabGenius Therapeutics",
+        "labgeniustx.com"
+      ]
+    },
+    {
+      "slug": "megarobo",
+      "aliases": [
+        "MegaRobo",
+        "镁伽科技",
+        "megarobo.com"
+      ]
+    },
+    {
+      "slug": "metis-therapeutics",
+      "aliases": [
+        "METiS Therapeutics",
+        "剂泰医药",
+        "metistechbio.com"
+      ],
+      "note": "排除METiS裸词；保留METiS Therapeutics、剂泰医药和官网域名。"
+    },
+    {
+      "slug": "mobidrop",
+      "aliases": [
+        "MobiDrop",
+        "墨卓生物",
+        "mobidrop.com"
+      ]
+    },
+    {
+      "slug": "moderna",
+      "aliases": [
+        "Moderna",
+        "莫德纳",
+        "modernatx.com"
+      ]
+    },
+    {
+      "slug": "moleculemind",
+      "aliases": [
+        "MoleculeMind",
+        "分子之心",
+        "moleculemind.com"
+      ]
+    },
+    {
+      "slug": "natera",
+      "aliases": [
+        "Natera",
+        "natera.com"
+      ]
+    },
+    {
+      "slug": "nautilus-biotechnology",
+      "aliases": [
+        "Nautilus Biotechnology",
+        "nautilus.bio"
+      ],
+      "note": "排除Nautilus裸词，避免普通名、动物或其他公司；保留完整机构品牌及官网域名。"
+    },
+    {
+      "slug": "noetik",
+      "aliases": [
+        "Noetik",
+        "noetik.ai"
+      ]
+    },
+    {
+      "slug": "ochre-bio",
+      "aliases": [
+        "Ochre Bio",
+        "ochre-bio.com"
+      ]
+    },
+    {
+      "slug": "pacbio",
+      "aliases": [
+        "PacBio",
+        "Pacific Biosciences",
+        "pacb.com"
+      ]
+    },
+    {
+      "slug": "parse-biosciences",
+      "aliases": [
+        "Parse Biosciences",
+        "parsebiosciences.com"
+      ]
+    },
+    {
+      "slug": "personalbio",
+      "aliases": [
+        "Personalbio",
+        "派森诺",
+        "personalbio.cn"
+      ]
+    },
+    {
+      "slug": "pfizer",
+      "aliases": [
+        "Pfizer",
+        "辉瑞",
+        "pfizer.com"
+      ]
+    },
+    {
+      "slug": "pharmaron",
+      "aliases": [
+        "Pharmaron",
+        "康龙化成",
+        "pharmaron.com"
+      ]
+    },
+    {
+      "slug": "pharmolix",
+      "aliases": [
+        "Pharmolix",
+        "水木分子",
+        "pharmolix.com"
+      ]
+    },
+    {
+      "slug": "quanterix",
+      "aliases": [
+        "Quanterix",
+        "quanterix.com"
+      ],
+      "note": "不继承Akoya Biosciences或Akoya；被收购品牌不自动映射为Quanterix的公司提及。"
+    },
+    {
+      "slug": "regeneron",
+      "aliases": [
+        "Regeneron",
+        "再生元",
+        "regeneron.com"
+      ]
+    },
+    {
+      "slug": "rivercell",
+      "aliases": [
+        "Rivercell",
+        "rivercell.ai"
+      ]
+    },
+    {
+      "slug": "roche",
+      "aliases": [
+        "F. Hoffmann-La Roche Ltd",
+        "roche.com"
+      ],
+      "note": "排除Roche裸姓和罗氏裸中文，后者会命中罗氏沼虾等；完整名称来自既有官网页脚。"
+    },
+    {
+      "slug": "schrodinger",
+      "aliases": [
+        "Schrödinger, Inc.",
+        "Schrodinger, Inc.",
+        "schrodinger.com"
+      ],
+      "note": "排除Schrodinger/Schrödinger及薛定谔裸词，避免物理学家、方程和软件引用；仅保留有证据的Inc全称及域名。"
+    },
+    {
+      "slug": "singleron-biotechnologies",
+      "aliases": [
+        "Singleron Biotechnologies",
+        "新格元",
+        "新格元生物",
+        "cn.singleronbio.com"
+      ]
+    },
+    {
+      "slug": "standard-biotools",
+      "aliases": [
+        "Standard BioTools",
+        "standardbio.com"
+      ],
+      "note": "不自动继承Fluidigm或SomaLogic等历史/并购品牌，保留当前完整品牌与官网域名。"
+    },
+    {
+      "slug": "stomics",
+      "aliases": [
+        "STOmics",
+        "华大时空",
+        "stomics.tech"
+      ],
+      "note": "STOmics可能同时指技术/产品品牌；本名单只代表标题提及，不把命中解释为公司交易、合作或法律关系。"
+    },
+    {
+      "slug": "stonewise",
+      "aliases": [
+        "StoneWise",
+        "望石智慧",
+        "stonewise.cn"
+      ]
+    },
+    {
+      "slug": "tahoe-therapeutics",
+      "aliases": [
+        "Tahoe Therapeutics",
+        "tahoelabs.ai"
+      ]
+    },
+    {
+      "slug": "takeda",
+      "aliases": [
+        "武田药品",
+        "Takeda Pharmaceutical Company Limited",
+        "Takeda Pharmaceuticals",
+        "takeda.com"
+      ],
+      "note": "排除Takeda裸姓；完整名称来自现有官网结构化Organization字段和网页标题。"
+    },
+    {
+      "slug": "tempus-ai",
+      "aliases": [
+        "Tempus AI",
+        "tempus.com"
+      ],
+      "note": "排除Tempus裸词；保留Tempus AI及已登记官网域名。"
+    },
+    {
+      "slug": "terray-therapeutics",
+      "aliases": [
+        "Terray Therapeutics",
+        "terraytx.ai"
+      ]
+    },
+    {
+      "slug": "topgene",
+      "aliases": [
+        "拓普基因",
+        "topgene.cn"
+      ]
+    },
+    {
+      "slug": "ultima-genomics",
+      "aliases": [
+        "Ultima Genomics",
+        "ultimagenomics.com"
+      ]
+    },
+    {
+      "slug": "vilya",
+      "aliases": [
+        "vilya.ai"
+      ],
+      "note": "Vilya还指虚构作品中的名称；未见可证实的更长机构全称，精度优先仅保留官网域名。"
+    },
+    {
+      "slug": "wuxi-biologics",
+      "aliases": [
+        "WuXi Biologics",
+        "药明生物",
+        "wuxibiologics.com"
+      ]
+    },
+    {
+      "slug": "xellar-biosystems",
+      "aliases": [
+        "Xellar Biosystems",
+        "耀速科技",
+        "xellarbio.com"
+      ]
+    },
+    {
+      "slug": "zai-lab",
+      "aliases": [
+        "Zai Lab",
+        "再鼎医药",
+        "zailaboratory.com"
+      ]
+    },
+    {
+      "slug": "zelixir-biotech",
+      "aliases": [
+        "Zelixir Biotech",
+        "智峪生科",
+        "zelixir.com"
+      ]
+    }
+  ]
+}

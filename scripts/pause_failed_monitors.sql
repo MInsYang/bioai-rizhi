@@ -3,7 +3,7 @@
 WITH waiting AS (
  SELECT j.id FROM ingestion_jobs j JOIN sources s ON s.id=j.source_id
  WHERE s.registry_key=ANY(%s) AND s.verified AND s.enabled AND s.last_success_at IS NULL
- AND s.config->>'query_version' IN ('industry-extended-rss-2026-12-v1','section-index-2026-12-v1')
+ AND s.config->>'query_version' IN ('industry-extended-rss-2026-12-v1','section-index-2026-12-v1','github-public-releases-v1')
  AND j.status='retry' AND j.attempts>=3 AND j.lease_token IS NULL AND s.last_error=j.last_error
  FOR UPDATE OF j
 ), stopped AS (
@@ -12,7 +12,7 @@ WITH waiting AS (
 ), eligible AS (
  SELECT s.id,s.next_poll_at,s.registry_key,s.last_error,s.config->>'integration_status' prior
  FROM sources s WHERE s.registry_key=ANY(%s) AND s.verified AND s.enabled AND s.last_success_at IS NULL
- AND s.config->>'query_version' IN ('industry-extended-rss-2026-12-v1','section-index-2026-12-v1')
+ AND s.config->>'query_version' IN ('industry-extended-rss-2026-12-v1','section-index-2026-12-v1','github-public-releases-v1')
  AND s.config->>'cloud_runtime_enabled'='true' AND s.last_error IS NOT NULL
  AND (s.id IN (SELECT source_id FROM stopped) OR EXISTS (
  SELECT 1 FROM ingestion_jobs j WHERE j.source_id=s.id AND j.status='dead' AND j.last_error=s.last_error))

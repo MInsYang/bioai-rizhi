@@ -1,0 +1,82 @@
+{
+  "sources": [
+    {
+      "company_slug": "elix",
+      "registry_key": "software-elix",
+      "source_type": "software_release",
+      "url": "https://api.github.com/repos/elix-tech/kmol/releases?per_page=8",
+      "name": "Elix · kmol · GitHub Releases",
+      "adapter": "public_index",
+      "poll_profile": "P2",
+      "config": {
+        "collection_mode": "index_metadata",
+        "official_index_verified": true,
+        "company_identity": {
+          "canonical_slug": "elix",
+          "official_website": "https://www.elix-inc.com/"
+        },
+        "content_domain": "industry",
+        "project_identity_url": "https://www.elix-inc.com/news/newsrelease/1470/",
+        "api_documentation": "https://docs.github.com/en/rest/releases/releases#list-releases",
+        "cloud_runtime_enabled": true,
+        "allowed_hosts": [
+          "api.github.com",
+          "github.com"
+        ],
+        "repository": "elix-tech/kmol",
+        "request_interval_seconds": 3,
+        "query_version": "github-public-releases-v1",
+        "index_observation": {
+          "http_status": 200,
+          "url": "https://api.github.com/repos/elix-tech/kmol/releases?per_page=8",
+          "observed_at": "2026-12-16T13:11:47.943012+00:00",
+          "body_sha256": "da9627a613caf70bbf3b1a927fafd55d028d8ff90b0b1e59a6fdefa5ee614f0d"
+        },
+        "collection_mode_review": {
+          "index_url": "https://api.github.com/repos/elix-tech/kmol/releases?per_page=8",
+          "decision": "approved_index_metadata",
+          "validated_index_sha256": "da9627a613caf70bbf3b1a927fafd55d028d8ff90b0b1e59a6fdefa5ee614f0d"
+        }
+      }
+    },
+    {
+      "company_slug": "genbio-ai",
+      "registry_key": "software-genbio-ai",
+      "source_type": "software_release",
+      "url": "https://api.github.com/repos/genbio-ai/ModelGenerator/releases?per_page=8",
+      "name": "GenBio AI · ModelGenerator · GitHub Releases",
+      "adapter": "public_index",
+      "poll_profile": "P2",
+      "config": {
+        "collection_mode": "index_metadata",
+        "official_index_verified": true,
+        "company_identity": {
+          "canonical_slug": "genbio-ai",
+          "official_website": "https://genbio.ai/"
+        },
+        "content_domain": "industry",
+        "project_identity_url": "https://github.com/genbio-ai/ModelGenerator",
+        "api_documentation": "https://docs.github.com/en/rest/releases/releases#list-releases",
+        "cloud_runtime_enabled": true,
+        "allowed_hosts": [
+          "api.github.com",
+          "github.com"
+        ],
+        "repository": "genbio-ai/ModelGenerator",
+        "request_interval_seconds": 3,
+        "query_version": "github-public-releases-v1",
+        "index_observation": {
+          "http_status": 200,
+          "url": "https://api.github.com/repos/genbio-ai/ModelGenerator/releases?per_page=8",
+          "observed_at": "2026-12-16T13:11:45.833370+00:00",
+          "body_sha256": "a90b1392d936a9605d5522a480ee238339df6c119aed41ff860c9aae1ba47f45"
+        },
+        "collection_mode_review": {
+          "index_url": "https://api.github.com/repos/genbio-ai/ModelGenerator/releases?per_page=8",
+          "decision": "approved_index_metadata",
+          "validated_index_sha256": "a90b1392d936a9605d5522a480ee238339df6c119aed41ff860c9aae1ba47f45"
+        }
+      }
+    }
+  ]
+}

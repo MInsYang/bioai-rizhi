@@ -346,7 +346,7 @@ export function createBioAiServer(apiRead, origin, observeExecution) {
     return page(await boundedRead(apiRead, "/api/companies", params), args.limit, args.offset, (row) => companySummary(row, origin));
   });
 
-  register("get_company", "Read a BioAI company profile", "Read one company directory profile with name/alias provenance, public source verification status and up to 20 published events. Official-website fields in directory metadata are not automatically verified sources.", objectResultSchema, async ({ slug: companySlug }) => {
+  register("get_company", "Read a BioAI company profile", "Read a company profile with aliases, public sources, up to 20 reviewed events and separate unverified headline mentions. Mentions do not establish a business relationship. Official-website fields in directory metadata are not automatically verified sources.", objectResultSchema, async ({ slug: companySlug }) => {
     const row = await boundedRead(apiRead, `/api/companies/${companySlug}`);
     if (!row || typeof row !== "object" || Array.isArray(row)) throw new Error("Invalid public API company");
     const allEvents = (Array.isArray(row.events) ? row.events : []).filter((e) =>
@@ -354,6 +354,14 @@ export function createBioAiServer(apiRead, origin, observeExecution) {
     return { data: {
       ...companySummary(row, origin),
       description: text(row.notes,1200),
+      // Keep unverified third-party name matches out of events and evidence.
+      title_watch: row.title_watch?.enabled === true ? {
+        enabled:true, status:"headline_matches_only_not_evidence",
+        items:(Array.isArray(row.title_watch.items) ? row.title_watch.items : []).slice(0,12).map(r=>({
+          title:text(r.title,1000), source_name:text(r.source_name,300), source_company_slug:text(r.company_slug,120),
+          url:publicUrl(r.canonical_url), published_at:iso(r.published_at),
+        })),
+      } : null,
       aliases: Array.isArray(row.alias_records) ? row.alias_records.slice(0, 40).map((a) => ({
         alias: text(a.alias, 300), alias_type: text(a.alias_type, 100), verification_status: text(a.verification_status, 100),
         valid_from: iso(a.valid_from), valid_to: iso(a.valid_to),

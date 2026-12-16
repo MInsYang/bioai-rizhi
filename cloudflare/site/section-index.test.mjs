@@ -91,3 +91,31 @@ test('does not borrow publication dates from adjacent external recommendation ca
   const body='<div>'+card('missing','Official article without its own date','')+'<article class="news-card"><a href="https://external.example/story"><h3>External recommendation article title</h3></a><time datetime="2026-12-16">December 16, 2026</time></article></div>';
   const {result}=await run(body);assert.equal(result.records.length,1);assert.equal(result.records[0].fields.published_at,null);
 });
+test('press wire is a card destination only and never a request host',async()=>{
+  const s=source({article_hosts:['www.prnewswire.com']});
+  s.config.section_contract.article_patterns.push({path_segments:[{literal:'news-releases'},{kind:'slug'}]});
+  const link='https://www.prnewswire.com/news-releases/company-release-1234.html';
+  const block=url=>card('launch').replace('/news/launch',url);
+  const {result,calls}=await run(block(link)+block(link.replace('.com/','.com.evil.invalid/')),s);
+  assert.equal(calls.length,1);assert.deepEqual(calls[0][1],['www.example.com']);
+  assert.deepEqual(result.records.map(x=>x.fields.canonical_url),[link]);
+  await assert.rejects(run(block(link),source({article_hosts:['evil.invalid']})),/press wire/);
+});
+test('recognizes isolated ordinal dates and microdata headers, not site headers',async()=>{
+  const s=source();s.config.section_contract.rules[0].card_selector='section.post';
+  const post=type=>`<section class="post" itemtype="https://schema.org/${type}"><header><a href="/news/${type}"><h3>Valid press announcement</h3></a></header><span>Jun 29th, 2026</span></section>`;
+  const {result}=await run(post('NewsArticle')+post('Organization'),s);
+  assert.equal(result.records.length,1);
+  assert.equal(result.records[0].fields.published_at,'2026-06-29T00:00:00.000Z');
+  await assert.rejects(run(card('item'),source({reviewed_noscript_metadata:true})),/fallback/);
+  await assert.rejects(run(card('item'),source({reviewed_form_id:'form1'})),/form/);
+});
+test('only the two reviewed J&J landing URLs are equivalent',async()=>{
+  const url='https://www.jnj.com/innovativemedicine';
+  const s=source({allowed_hosts:['www.jnj.com'],index_resolved_url:url+'/',company_identity:{
+    canonical_slug:'johnson-johnson-innovative-medicine',official_website:url}});
+  s.url=url;s.registry_key='section-johnson-johnson-innovative-medicine-'+hash(url).slice(0,10);
+  s.config.collection_mode_review.index_url=url;s.config.index_observation.url=url;
+  const r=await run(card('test'),s,{},()=>true,{url});assert.equal(r.result.records.length,1);
+  await assert.rejects(run(card('test'),s,{},()=>true,{url:url+'?other=1'}),/changed/);
+});

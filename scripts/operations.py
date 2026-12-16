@@ -18,7 +18,7 @@ import httpx
 import psycopg
 
 TABLES = ('companies', 'sources', 'raw_items', 'events', 'event_evidence', 'relations',
-          'ingestion_jobs', 'schema_migrations', 'usage_analytics_state',
+          'ingestion_jobs', 'schema_migrations', 'company_title_watch', 'usage_analytics_state',
           'usage_web_events', 'usage_mcp_calls')
 RESTORE_DATABASES = {'restored', 'bioai_restore_test'}
 SECRET_ENV = {'DATABASE_URL', 'RESTORE_DATABASE_URL', 'BACKUP_PASSPHRASE'}

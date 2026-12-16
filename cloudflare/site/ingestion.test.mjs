@@ -405,3 +405,11 @@ test('title-only industry RSS is stored as index metadata with no summary or bod
   assert.equal(row.content_text,'');assert.equal(row.raw_payload.fulltext_status,'not_fetched');
   assert.equal(row.raw_payload.classification.input_scope,'title_only');assert.equal(row.raw_payload.content_level,'index_metadata');
 });
+test('real company JSON adapter reaches the shared metadata writer with an empty body',async()=>{
+  const s=JSON.parse(await fs.readFile(new URL('../../docs/bootstrap/bioai_recovery_first_v1.json',import.meta.url))).sources.find(a=>a.company_slug==='dizal' && a.adapter==='public_index');
+  const sql=mockSQL(s);const m=msg();
+  await consume({messages:[m]},envFor(JSON.stringify({content:[{id:'a'.repeat(32),title:'Official research update for a new clinical trial',date:'2026-10-01 10:00:00',body:'private'}]})),sql);
+  assert.equal(m.acked,1);const rows=JSON.parse(callOf(sql,'ingestion_finish').params[2]);
+  assert.equal(rows.length,1);assert.equal(rows[0].raw_payload.format,'official_index');assert.equal(rows[0].content_text,'');
+  assert.ok(!JSON.stringify(rows).includes('private'));
+});

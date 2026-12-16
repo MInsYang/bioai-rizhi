@@ -1,0 +1,42 @@
+{
+  "sources": [
+    {
+      "company_slug": "genbio-ai",
+      "registry_key": "pypi-genbio-ai",
+      "source_type": "software_release",
+      "url": "https://pypi.org/pypi/modelgenerator/json",
+      "name": "GenBio AI \u00b7 ModelGenerator \u00b7 PyPI",
+      "adapter": "public_index",
+      "poll_profile": "P2",
+      "config": {
+        "collection_mode": "index_metadata",
+        "official_index_verified": true,
+        "company_identity": {
+          "canonical_slug": "genbio-ai",
+          "official_website": "https://genbio.ai/"
+        },
+        "content_domain": "industry",
+        "project_identity_url": "https://github.com/genbio-ai/ModelGenerator",
+        "api_documentation": "https://docs.pypi.org/api/json/",
+        "cloud_runtime_enabled": true,
+        "allowed_hosts": [
+          "pypi.org"
+        ],
+        "repository": "genbio-ai/ModelGenerator",
+        "request_interval_seconds": 3,
+        "query_version": "pypi-public-releases-v1",
+        "index_observation": {
+          "http_status": 200,
+          "url": "https://pypi.org/pypi/modelgenerator/json",
+          "observed_at": "2026-12-16T13:14:17.148163+00:00",
+          "body_sha256": "1574803927ea730c0ac798d1327d51c35d0b68c451e02527b441b516995d18b3"
+        },
+        "collection_mode_review": {
+          "index_url": "https://pypi.org/pypi/modelgenerator/json",
+          "decision": "approved_index_metadata",
+          "validated_index_sha256": "1574803927ea730c0ac798d1327d51c35d0b68c451e02527b441b516995d18b3"
+        }
+      }
+    }
+  ]
+}

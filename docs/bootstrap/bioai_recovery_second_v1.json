@@ -1,0 +1,328 @@
+{
+  "sources": [
+    {
+      "company_slug": "innovent-biologics",
+      "registry_key": "json-innovent-biologics",
+      "url": "https://en.innoventbio.com//api/api/v1/reports?method=get.reports.list&order_field=published_at&page_size=8",
+      "source_type": "newsroom",
+      "adapter": "public_index",
+      "name": "信达生物 · Newsroom",
+      "poll_profile": "P1",
+      "config": {
+        "collection_mode": "index_metadata",
+        "official_index_verified": true,
+        "query_version": "company-json-2026-12-v1",
+        "index_max_articles": 8,
+        "request_interval_seconds": 2,
+        "allowed_hosts": [
+          "en.innoventbio.com"
+        ],
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "cloud_runtime_enabled": true,
+        "company_identity": {
+          "canonical_slug": "innovent-biologics",
+          "official_website": "https://en.innoventbio.com/"
+        },
+        "index_observation": {
+          "url": "https://en.innoventbio.com//api/api/v1/reports?method=get.reports.list&order_field=published_at&page_size=8",
+          "requested_url": "https://en.innoventbio.com//api/api/v1/reports?method=get.reports.list&order_field=published_at&page_size=8",
+          "resolved_url": "https://en.innoventbio.com//api/api/v1/reports?method=get.reports.list&order_field=published_at&page_size=8",
+          "observed_at": "2026-12-16T12:43:34.441714+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 12:43:35 GMT",
+          "content_type": "application/json; charset=utf-8",
+          "location": null,
+          "body_sha256": "62b71186c0fba6050fa09c91a04bdb2fc05f282783f83fabdbbe4836231c34dd",
+          "bytes": 109768
+        },
+        "robots": {
+          "url": "https://en.innoventbio.com/robots.txt",
+          "requested_url": "https://en.innoventbio.com/robots.txt",
+          "resolved_url": "https://en.innoventbio.com/robots.txt",
+          "observed_at": "2026-12-16T10:00:01.383329+00:00",
+          "http_status": 404,
+          "http_date": "Wed, 16 Dec 2026 10:00:02 GMT",
+          "content_type": "text/html; charset=utf-8",
+          "body_sha256": "76349265e5506d1eba164f3909bd48be1be581943493355b3aad7ddc8ad908b7",
+          "bytes": 149,
+          "crawl_delay_seconds": 2,
+          "allowed_url": "https://en.innoventbio.com//api/api/v1/reports?method=get.reports.list&order_field=published_at&page_size=8",
+          "allowed_source": true
+        },
+        "robots_observations": [
+          {
+            "url": "https://en.innoventbio.com/robots.txt",
+            "requested_url": "https://en.innoventbio.com/robots.txt",
+            "resolved_url": "https://en.innoventbio.com/robots.txt",
+            "observed_at": "2026-12-16T10:00:01.383329+00:00",
+            "http_status": 404,
+            "http_date": "Wed, 16 Dec 2026 10:00:02 GMT",
+            "content_type": "text/html; charset=utf-8",
+            "body_sha256": "76349265e5506d1eba164f3909bd48be1be581943493355b3aad7ddc8ad908b7",
+            "bytes": 149,
+            "crawl_delay_seconds": 2,
+            "allowed_url": "https://en.innoventbio.com//api/api/v1/reports?method=get.reports.list&order_field=published_at&page_size=8",
+            "allowed_source": true
+          }
+        ],
+        "collection_mode_review": {
+          "decision": "approved_index_metadata",
+          "index_url": "https://en.innoventbio.com//api/api/v1/reports?method=get.reports.list&order_field=published_at&page_size=8",
+          "content_level": "index_metadata",
+          "fulltext_status": "not_fetched",
+          "validated_index_sha256": "62b71186c0fba6050fa09c91a04bdb2fc05f282783f83fabdbbe4836231c34dd",
+          "scope": "Official title, original company-supplied URL and explicit publication date only. Ignore all article and summary fields; never request article destinations.",
+          "reviewed_on": "2026-12-16",
+          "validated_with": "production companyJSON fixture replay with independent source samples",
+          "validated_sample_count": 8
+        },
+        "provenance": {
+          "method": "official_publisher_frontend_explicit_api_route",
+          "evidence": [
+            {
+              "url": "https://en.innoventbio.com/_nuxt/ca095fa.js",
+              "observation": {
+                "url": "https://en.innoventbio.com/_nuxt/ca095fa.js",
+                "requested_url": "https://en.innoventbio.com/_nuxt/ca095fa.js",
+                "resolved_url": "https://en.innoventbio.com/_nuxt/ca095fa.js",
+                "observed_at": "2026-12-16T12:24:14.796853+00:00",
+                "http_status": 200,
+                "http_date": "Wed, 16 Dec 2026 12:24:15 GMT",
+                "content_type": "application/javascript; charset=UTF-8",
+                "location": null,
+                "body_sha256": "2f82dcef5f1012646a46d89185fdf2095df30606dd5eca2d5be531d9db7bb853",
+                "bytes": 890244
+              },
+              "explicit_route": "path:\"/InvestorsAndMedia/PressReleaseDetail\", name:\"InvestorsAndMedia-PressReleaseDetail\""
+            },
+            {
+              "url": "https://en.innoventbio.com/_nuxt/c8246f1.js",
+              "observation": {
+                "url": "https://en.innoventbio.com/_nuxt/c8246f1.js",
+                "requested_url": "https://en.innoventbio.com/_nuxt/c8246f1.js",
+                "resolved_url": "https://en.innoventbio.com/_nuxt/c8246f1.js",
+                "observed_at": "2026-12-16T12:48:24.501222+00:00",
+                "http_status": 200,
+                "http_date": "Wed, 16 Dec 2026 12:48:25 GMT",
+                "content_type": "application/javascript; charset=UTF-8",
+                "location": null,
+                "body_sha256": "64faf9003190596e6b8e56dc148ec2f3d3dc9281fcd70f88e0abc95f9f781d7b",
+                "bytes": 1981
+              },
+              "explicit_api": "https://en.innoventbio.com//api + /api/v1/reports?method=get.reports.list"
+            },
+            {
+              "url": "https://en.innoventbio.com/_nuxt/c1a1cfe.js",
+              "observation": {
+                "url": "https://en.innoventbio.com/_nuxt/c1a1cfe.js",
+                "requested_url": "https://en.innoventbio.com/_nuxt/c1a1cfe.js",
+                "resolved_url": "https://en.innoventbio.com/_nuxt/c1a1cfe.js",
+                "observed_at": "2026-12-16T12:49:06.649735+00:00",
+                "http_status": 200,
+                "http_date": "Wed, 16 Dec 2026 12:49:07 GMT",
+                "content_type": "application/javascript; charset=UTF-8",
+                "location": null,
+                "body_sha256": "9197b203a2b9d3a26a4d037b6d2c779ae94bfc90f59cc9ba22ba339f6f9c023c",
+                "bytes": 18943
+              },
+              "explicit_link_renderer": "to:{name:\"InvestorsAndMedia-PressReleaseDetail\",query:{key:e.id}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "company_slug": "biomap",
+      "registry_key": "json-biomap",
+      "url": "https://www.biomap.com/",
+      "source_type": "newsroom",
+      "adapter": "public_index",
+      "name": "百图生科 · Newsroom",
+      "poll_profile": "P1",
+      "config": {
+        "collection_mode": "index_metadata",
+        "official_index_verified": true,
+        "query_version": "company-json-2026-12-v1",
+        "index_max_articles": 8,
+        "request_interval_seconds": 2,
+        "allowed_hosts": [
+          "www.biomap.com",
+          "statics.biomap-inc.com"
+        ],
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "cloud_runtime_enabled": true,
+        "company_identity": {
+          "canonical_slug": "biomap",
+          "official_website": "https://www.biomap.com/"
+        },
+        "index_observation": {
+          "url": "https://www.biomap.com/",
+          "requested_url": "https://www.biomap.com/",
+          "resolved_url": "https://www.biomap.com/",
+          "observed_at": "2026-12-16T09:59:59.373713+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:59:59 GMT",
+          "body_sha256": "0bb8fc5b4852f2bc1993267630484fc46317a6ee613bb45f11b24c4de7d357f1",
+          "bytes": 1307
+        },
+        "robots": {
+          "url": "https://www.biomap.com/robots.txt",
+          "requested_url": "https://www.biomap.com/robots.txt",
+          "resolved_url": "https://www.biomap.com/robots.txt",
+          "observed_at": "2026-12-16T09:59:57.363654+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:59:57 GMT",
+          "content_type": "text/html",
+          "body_sha256": "0bb8fc5b4852f2bc1993267630484fc46317a6ee613bb45f11b24c4de7d357f1",
+          "bytes": 1307,
+          "crawl_delay_seconds": 2,
+          "allowed_url": "https://www.biomap.com/",
+          "allowed_source": true
+        },
+        "robots_observations": [
+          {
+            "url": "https://www.biomap.com/robots.txt",
+            "requested_url": "https://www.biomap.com/robots.txt",
+            "resolved_url": "https://www.biomap.com/robots.txt",
+            "observed_at": "2026-12-16T09:59:57.363654+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 09:59:57 GMT",
+            "content_type": "text/html",
+            "body_sha256": "0bb8fc5b4852f2bc1993267630484fc46317a6ee613bb45f11b24c4de7d357f1",
+            "bytes": 1307,
+            "crawl_delay_seconds": 2,
+            "allowed_url": "https://www.biomap.com/",
+            "allowed_source": true
+          },
+          {
+            "url": "https://statics.biomap-inc.com/robots.txt",
+            "requested_url": "https://statics.biomap-inc.com/robots.txt",
+            "resolved_url": "https://statics.biomap-inc.com/robots.txt",
+            "observed_at": "2026-12-16T12:24:09.960093+00:00",
+            "http_status": 404,
+            "http_date": "Wed, 16 Dec 2026 12:24:10 GMT",
+            "content_type": "application/json; charset=utf-8",
+            "location": null,
+            "body_sha256": "8519c621396098839ecf55fdb02c9411397c37fe2b57d91dccd857a41fe098f0",
+            "bytes": 117,
+            "kind": "robots",
+            "original_robots_url": "https://statics.biomap-inc.com/robots.txt",
+            "allowed_url": "https://statics.biomap-inc.com/biomap-portal-web/assets/index-I9oYGVER.js",
+            "allowed_source": true,
+            "crawl_delay_seconds": 2
+          }
+        ],
+        "collection_mode_review": {
+          "decision": "approved_index_metadata",
+          "index_url": "https://www.biomap.com/",
+          "content_level": "index_metadata",
+          "fulltext_status": "not_fetched",
+          "validated_index_sha256": "0bb8fc5b4852f2bc1993267630484fc46317a6ee613bb45f11b24c4de7d357f1",
+          "scope": "Official title, original company-supplied URL and explicit publication date only. Ignore all article and summary fields; never request article destinations.",
+          "reviewed_on": "2026-12-16",
+          "validated_with": "production companyJSON fixture replay with independent source samples",
+          "validated_sample_count": 8
+        },
+        "provenance": {
+          "method": "official_homepage_module_CDN_and_news_import_chain",
+          "module_observation": {
+            "url": "https://statics.biomap-inc.com/biomap-portal-web/assets/index-I9oYGVER.js",
+            "requested_url": "https://statics.biomap-inc.com/biomap-portal-web/assets/index-I9oYGVER.js",
+            "resolved_url": "https://statics.biomap-inc.com/biomap-portal-web/assets/index-I9oYGVER.js",
+            "observed_at": "2026-12-16T12:24:11.963923+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 12:24:12 GMT",
+            "content_type": "text/javascript",
+            "location": null,
+            "body_sha256": "6083380171c72dabb253b6a28636e101f3c3a22d515fcebc70b4ba62aa8554bb",
+            "bytes": 756842
+          }
+        }
+      }
+    },
+    {
+      "company_slug": "dp-technology",
+      "registry_key": "json-dp-technology",
+      "url": "https://www.dp.tech/publish",
+      "source_type": "newsroom",
+      "adapter": "public_index",
+      "name": "深势科技 · Newsroom",
+      "poll_profile": "P1",
+      "config": {
+        "collection_mode": "index_metadata",
+        "official_index_verified": true,
+        "query_version": "company-json-2026-12-v1",
+        "index_max_articles": 8,
+        "request_interval_seconds": 2,
+        "allowed_hosts": [
+          "www.dp.tech"
+        ],
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "cloud_runtime_enabled": true,
+        "company_identity": {
+          "canonical_slug": "dp-technology",
+          "official_website": "https://www.dp.tech/"
+        },
+        "index_observation": {
+          "url": "https://www.dp.tech/publish",
+          "requested_url": "https://www.dp.tech/publish",
+          "resolved_url": "https://www.dp.tech/publish",
+          "observed_at": "2026-12-16T12:39:57.779499+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 12:39:58 GMT",
+          "content_type": "text/html; charset=utf-8",
+          "location": null,
+          "body_sha256": "915c50c15ea53f129388b22f8e2f8df4a7c407f555220e9fbc5f05409cd98527",
+          "bytes": 48010
+        },
+        "robots": {
+          "url": "https://www.dp.tech/robots.txt",
+          "requested_url": "https://www.dp.tech/robots.txt",
+          "resolved_url": "https://www.dp.tech/robots.txt",
+          "observed_at": "2026-12-16T09:59:55.725767+00:00",
+          "http_status": 404,
+          "http_date": "Wed, 16 Dec 2026 09:59:55 GMT",
+          "content_type": "text/html; charset=utf-8",
+          "body_sha256": "6eb8c68e8ca3ebdcbab5f6a04ab92348bced5946d73dbaaa2a41d63ee65af55d",
+          "bytes": 13548,
+          "crawl_delay_seconds": 2,
+          "allowed_url": "https://www.dp.tech/publish",
+          "allowed_source": true
+        },
+        "robots_observations": [
+          {
+            "url": "https://www.dp.tech/robots.txt",
+            "requested_url": "https://www.dp.tech/robots.txt",
+            "resolved_url": "https://www.dp.tech/robots.txt",
+            "observed_at": "2026-12-16T09:59:55.725767+00:00",
+            "http_status": 404,
+            "http_date": "Wed, 16 Dec 2026 09:59:55 GMT",
+            "content_type": "text/html; charset=utf-8",
+            "body_sha256": "6eb8c68e8ca3ebdcbab5f6a04ab92348bced5946d73dbaaa2a41d63ee65af55d",
+            "bytes": 13548,
+            "crawl_delay_seconds": 2,
+            "allowed_url": "https://www.dp.tech/publish",
+            "allowed_source": true
+          }
+        ],
+        "collection_mode_review": {
+          "decision": "approved_index_metadata",
+          "index_url": "https://www.dp.tech/publish",
+          "content_level": "index_metadata",
+          "fulltext_status": "not_fetched",
+          "validated_index_sha256": "915c50c15ea53f129388b22f8e2f8df4a7c407f555220e9fbc5f05409cd98527",
+          "scope": "Official title, original company-supplied URL and explicit publication date only. Ignore all article and summary fields; never request article destinations.",
+          "reviewed_on": "2026-12-16",
+          "validated_with": "production companyJSON fixture replay with independent source samples",
+          "validated_sample_count": 8
+        },
+        "provenance": {
+          "method": "official_Next_build_manifest_declared_publish_route_with_original_news_anchors"
+        }
+      }
+    }
+  ]
+}

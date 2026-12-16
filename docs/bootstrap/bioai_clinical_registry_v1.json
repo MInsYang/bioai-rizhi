@@ -1,0 +1,152 @@
+{
+  "sources": [
+    {
+      "company_slug": "akeso",
+      "registry_key": "ctgov-akeso",
+      "name": "ClinicalTrials.gov · Akeso",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.spons=%22Akeso%22&fields=NCTId%2CBriefTitle%2CLeadSponsorName%2CCollaboratorName%2CLastUpdatePostDate%2CStudyFirstPostDate&pageSize=20&sort=LastUpdatePostDate%3Adesc",
+      "source_type": "trial_registry",
+      "adapter": "public_index",
+      "poll_profile": "P2",
+      "config": {
+        "collection_mode": "registry_snapshot",
+        "query_version": "clinicaltrials-lead-sponsor-2026-12-v1",
+        "company_identity": {
+          "canonical_slug": "akeso",
+          "official_website": "https://www.akesobio.com/"
+        },
+        "lead_sponsor": "Akeso",
+        "api_documentation": "https://clinicaltrials.gov/data-api/how-download-study-records",
+        "attribution_evidence": "https://clinicaltrials.gov/study/NCT07591090",
+        "request_interval_seconds": 3,
+        "cloud_runtime_enabled": true,
+        "allowed_hosts": [
+          "clinicaltrials.gov"
+        ],
+        "index_observation": {
+          "url": "https://clinicaltrials.gov/api/v2/studies?query.spons=%22Akeso%22&fields=NCTId%2CBriefTitle%2CLeadSponsorName%2CCollaboratorName%2CLastUpdatePostDate%2CStudyFirstPostDate&pageSize=20&sort=LastUpdatePostDate%3Adesc",
+          "observed_at": "2026-12-16T12:55:13.893870+00:00",
+          "http_status": 200,
+          "body_sha256": "dcc951e5c62d79d58b09091037b804bc1527a55753f5ad4571e6724898f8d548",
+          "samples": 16
+        },
+        "collection_mode_review": {
+          "index_url": "https://clinicaltrials.gov/api/v2/studies?query.spons=%22Akeso%22&fields=NCTId%2CBriefTitle%2CLeadSponsorName%2CCollaboratorName%2CLastUpdatePostDate%2CStudyFirstPostDate&pageSize=20&sort=LastUpdatePostDate%3Adesc",
+          "validated_index_sha256": "dcc951e5c62d79d58b09091037b804bc1527a55753f5ad4571e6724898f8d548",
+          "decision": "approved_registry_snapshot"
+        }
+      }
+    },
+    {
+      "company_slug": "boehringer-ingelheim",
+      "registry_key": "ctgov-boehringer-ingelheim",
+      "name": "ClinicalTrials.gov · Boehringer Ingelheim",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.spons=%22Boehringer+Ingelheim%22&fields=NCTId%2CBriefTitle%2CLeadSponsorName%2CCollaboratorName%2CLastUpdatePostDate%2CStudyFirstPostDate&pageSize=20&sort=LastUpdatePostDate%3Adesc",
+      "source_type": "trial_registry",
+      "adapter": "public_index",
+      "poll_profile": "P2",
+      "config": {
+        "collection_mode": "registry_snapshot",
+        "query_version": "clinicaltrials-lead-sponsor-2026-12-v1",
+        "company_identity": {
+          "canonical_slug": "boehringer-ingelheim",
+          "official_website": "https://www.boehringer-ingelheim.com/"
+        },
+        "lead_sponsor": "Boehringer Ingelheim",
+        "api_documentation": "https://clinicaltrials.gov/data-api/how-download-study-records",
+        "attribution_evidence": "https://clinicaltrials.gov/study/NCT07486817",
+        "request_interval_seconds": 3,
+        "cloud_runtime_enabled": true,
+        "allowed_hosts": [
+          "clinicaltrials.gov"
+        ],
+        "index_observation": {
+          "url": "https://clinicaltrials.gov/api/v2/studies?query.spons=%22Boehringer+Ingelheim%22&fields=NCTId%2CBriefTitle%2CLeadSponsorName%2CCollaboratorName%2CLastUpdatePostDate%2CStudyFirstPostDate&pageSize=20&sort=LastUpdatePostDate%3Adesc",
+          "observed_at": "2026-12-16T12:55:20.212936+00:00",
+          "http_status": 200,
+          "body_sha256": "cf2936cabb224011b710dd78a795c7a4f4d5994b5a479838f13c6283080f4d3f",
+          "samples": 18
+        },
+        "collection_mode_review": {
+          "index_url": "https://clinicaltrials.gov/api/v2/studies?query.spons=%22Boehringer+Ingelheim%22&fields=NCTId%2CBriefTitle%2CLeadSponsorName%2CCollaboratorName%2CLastUpdatePostDate%2CStudyFirstPostDate&pageSize=20&sort=LastUpdatePostDate%3Adesc",
+          "validated_index_sha256": "cf2936cabb224011b710dd78a795c7a4f4d5994b5a479838f13c6283080f4d3f",
+          "decision": "approved_registry_snapshot"
+        }
+      }
+    },
+    {
+      "company_slug": "cspc-pharmaceutical-group",
+      "registry_key": "ctgov-cspc-pharmaceutical-group",
+      "name": "ClinicalTrials.gov · CSPC Megalith Biopharmaceutical Co.,Ltd.",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.spons=%22CSPC%22&fields=NCTId%2CBriefTitle%2CLeadSponsorName%2CCollaboratorName%2CLastUpdatePostDate%2CStudyFirstPostDate&pageSize=20&sort=LastUpdatePostDate%3Adesc",
+      "source_type": "trial_registry",
+      "adapter": "public_index",
+      "poll_profile": "P2",
+      "config": {
+        "collection_mode": "registry_snapshot",
+        "query_version": "clinicaltrials-lead-sponsor-2026-12-v1",
+        "company_identity": {
+          "canonical_slug": "cspc-pharmaceutical-group",
+          "official_website": "https://www.e-cspc.com/"
+        },
+        "lead_sponsor": "CSPC Megalith Biopharmaceutical Co.,Ltd.",
+        "api_documentation": "https://clinicaltrials.gov/data-api/how-download-study-records",
+        "attribution_evidence": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042803421.pdf#page=161",
+        "request_interval_seconds": 3,
+        "cloud_runtime_enabled": true,
+        "allowed_hosts": [
+          "clinicaltrials.gov"
+        ],
+        "index_observation": {
+          "url": "https://clinicaltrials.gov/api/v2/studies?query.spons=%22CSPC%22&fields=NCTId%2CBriefTitle%2CLeadSponsorName%2CCollaboratorName%2CLastUpdatePostDate%2CStudyFirstPostDate&pageSize=20&sort=LastUpdatePostDate%3Adesc",
+          "observed_at": "2026-12-16T12:55:23.018729+00:00",
+          "http_status": 200,
+          "body_sha256": "e4d4cb9666eab1cbd64c426332acf65947b2b1953120ee0ed9e3fd1149a9c85c",
+          "samples": 10
+        },
+        "collection_mode_review": {
+          "index_url": "https://clinicaltrials.gov/api/v2/studies?query.spons=%22CSPC%22&fields=NCTId%2CBriefTitle%2CLeadSponsorName%2CCollaboratorName%2CLastUpdatePostDate%2CStudyFirstPostDate&pageSize=20&sort=LastUpdatePostDate%3Adesc",
+          "validated_index_sha256": "e4d4cb9666eab1cbd64c426332acf65947b2b1953120ee0ed9e3fd1149a9c85c",
+          "decision": "approved_registry_snapshot"
+        }
+      }
+    },
+    {
+      "company_slug": "johnson-johnson-innovative-medicine",
+      "registry_key": "ctgov-johnson-johnson-innovative-medicine",
+      "name": "ClinicalTrials.gov · Janssen Research & Development, LLC",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.spons=%22Janssen+Research+%26+Development%22&fields=NCTId%2CBriefTitle%2CLeadSponsorName%2CCollaboratorName%2CLastUpdatePostDate%2CStudyFirstPostDate&pageSize=20&sort=LastUpdatePostDate%3Adesc",
+      "source_type": "trial_registry",
+      "adapter": "public_index",
+      "poll_profile": "P2",
+      "config": {
+        "collection_mode": "registry_snapshot",
+        "query_version": "clinicaltrials-lead-sponsor-2026-12-v1",
+        "company_identity": {
+          "canonical_slug": "johnson-johnson-innovative-medicine",
+          "official_website": "https://www.jnj.com/innovativemedicine"
+        },
+        "lead_sponsor": "Janssen Research & Development, LLC",
+        "api_documentation": "https://clinicaltrials.gov/data-api/how-download-study-records",
+        "attribution_evidence": "https://www.jnj.com/privacy-center/en-us/privacy-statement",
+        "request_interval_seconds": 3,
+        "cloud_runtime_enabled": true,
+        "allowed_hosts": [
+          "clinicaltrials.gov"
+        ],
+        "index_observation": {
+          "url": "https://clinicaltrials.gov/api/v2/studies?query.spons=%22Janssen+Research+%26+Development%22&fields=NCTId%2CBriefTitle%2CLeadSponsorName%2CCollaboratorName%2CLastUpdatePostDate%2CStudyFirstPostDate&pageSize=20&sort=LastUpdatePostDate%3Adesc",
+          "observed_at": "2026-12-16T12:55:34.347363+00:00",
+          "http_status": 200,
+          "body_sha256": "9288e27da836725bbee8ffbd51ae7caf6eb43693d23a05fef9bd426314cd6388",
+          "samples": 18
+        },
+        "collection_mode_review": {
+          "index_url": "https://clinicaltrials.gov/api/v2/studies?query.spons=%22Janssen+Research+%26+Development%22&fields=NCTId%2CBriefTitle%2CLeadSponsorName%2CCollaboratorName%2CLastUpdatePostDate%2CStudyFirstPostDate&pageSize=20&sort=LastUpdatePostDate%3Adesc",
+          "validated_index_sha256": "9288e27da836725bbee8ffbd51ae7caf6eb43693d23a05fef9bd426314cd6388",
+          "decision": "approved_registry_snapshot"
+        }
+      }
+    }
+  ]
+}

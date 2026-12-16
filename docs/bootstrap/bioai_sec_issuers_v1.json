@@ -1,0 +1,177 @@
+{
+  "issuer_list": "https://www.sec.gov/files/company_tickers.json",
+  "issuer_list_sha256": "093c775fbbc1ba7c4004b80b1f85f76557334b11286a4fa30fc7023b8dfcd3de",
+  "issuers": [
+    {
+      "company_slug": "abbvie",
+      "cik": "0001551152",
+      "ticker": "ABBV",
+      "issuer": "AbbVie Inc.",
+      "url": "https://data.sec.gov/submissions/CIK0001551152.json",
+      "body_sha256": "ab82391464c4064d1bc5e655d5976cc5e0b9040ed64fa7d0c3759132fc951829",
+      "observed_at": "2026-12-16T12:25:13.356505+00:00"
+    },
+    {
+      "company_slug": "astrazeneca",
+      "cik": "0000901832",
+      "ticker": "AZN",
+      "issuer": "ASTRAZENECA PLC",
+      "url": "https://data.sec.gov/submissions/CIK0000901832.json",
+      "body_sha256": "a19bea6c77aadfd6c2d57d96ea7bf5426da64cf7a0d1f76e989da798dafc3b19",
+      "observed_at": "2026-12-16T12:25:15.552411+00:00"
+    },
+    {
+      "company_slug": "pfizer",
+      "cik": "0000078003",
+      "ticker": "PFE",
+      "issuer": "PFIZER INC",
+      "url": "https://data.sec.gov/submissions/CIK0000078003.json",
+      "body_sha256": "9d2d9f929dfb7cdee29d2cd26a24624569c92f18023c4b4d744adfec5e4ebc9b",
+      "observed_at": "2026-12-16T12:25:17.604526+00:00"
+    },
+    {
+      "company_slug": "bristol-myers-squibb",
+      "cik": "0000014272",
+      "ticker": "BMY",
+      "issuer": "BRISTOL MYERS SQUIBB CO",
+      "url": "https://data.sec.gov/submissions/CIK0000014272.json",
+      "body_sha256": "c61d1b999012cc958eb29c9b531e4fa1424269459f87cf1d5fcef221fe108787",
+      "observed_at": "2026-12-16T12:25:19.692125+00:00"
+    },
+    {
+      "company_slug": "regeneron",
+      "cik": "0000872589",
+      "ticker": "REGN",
+      "issuer": "REGENERON PHARMACEUTICALS, INC.",
+      "url": "https://data.sec.gov/submissions/CIK0000872589.json",
+      "body_sha256": "94e3065171ba073cba71e6b1277c5dd7f8909c5f258b43733e8e3d72673849e6",
+      "observed_at": "2026-12-16T12:25:22.520582+00:00"
+    },
+    {
+      "company_slug": "moderna",
+      "cik": "0001682852",
+      "ticker": "MRNA",
+      "issuer": "Moderna, Inc.",
+      "url": "https://data.sec.gov/submissions/CIK0001682852.json",
+      "body_sha256": "3164e3f2dec9cb07c46241cbab094443a8fa52304ce3cba299e938996a85f2f0",
+      "observed_at": "2026-12-16T12:25:24.523252+00:00"
+    },
+    {
+      "company_slug": "takeda",
+      "cik": "0001395064",
+      "ticker": "TAK",
+      "issuer": "TAKEDA PHARMACEUTICAL CO LTD",
+      "url": "https://data.sec.gov/submissions/CIK0001395064.json",
+      "body_sha256": "f0c40a3e0df4e7fa8a480a6986e4439598926d31b6b182b067d3cdff5b94c828",
+      "observed_at": "2026-12-16T12:25:28.415175+00:00"
+    },
+    {
+      "company_slug": "beone-medicines",
+      "cik": "0001651308",
+      "ticker": "ONC",
+      "issuer": "BeOne Medicines Ltd.",
+      "url": "https://data.sec.gov/submissions/CIK0001651308.json",
+      "body_sha256": "31d4851d75968c250abd3f793bb653e3613ad06c09342dbacf289516a81b6f7a",
+      "observed_at": "2026-12-16T12:25:30.692466+00:00"
+    },
+    {
+      "company_slug": "natera",
+      "cik": "0001604821",
+      "ticker": "NTRA",
+      "issuer": "Natera, Inc.",
+      "url": "https://data.sec.gov/submissions/CIK0001604821.json",
+      "body_sha256": "9231c3a069b5f81d4c6ae0df4af5dbe12169f59801419a07ee2764e304f3aec0",
+      "observed_at": "2026-12-16T12:25:32.768917+00:00"
+    },
+    {
+      "company_slug": "tempus-ai",
+      "cik": "0001717115",
+      "ticker": "TEM",
+      "issuer": "Tempus AI, Inc.",
+      "url": "https://data.sec.gov/submissions/CIK0001717115.json",
+      "body_sha256": "948d4e5c205f27e6c7ebfc99b1772f46c759e54a1865860a7745869a1945145e",
+      "observed_at": "2026-12-16T12:25:34.592516+00:00"
+    },
+    {
+      "company_slug": "10x-genomics",
+      "cik": "0001770787",
+      "ticker": "TXG",
+      "issuer": "10x Genomics, Inc.",
+      "url": "https://data.sec.gov/submissions/CIK0001770787.json",
+      "body_sha256": "f51fbbd3759b593180c60c64319a7a66a86596a6911098f4270cfa0eb439830c",
+      "observed_at": "2026-12-16T12:25:36.450999+00:00"
+    },
+    {
+      "company_slug": "zai-lab",
+      "cik": "0001704292",
+      "ticker": "ZLAB",
+      "issuer": "Zai Lab Ltd",
+      "url": "https://data.sec.gov/submissions/CIK0001704292.json",
+      "body_sha256": "78f97cf48c2045eaadb8f01cbd8cabd88a44affd37a1c5b55580d4a8d7d2e924",
+      "observed_at": "2026-12-16T12:25:38.714625+00:00"
+    },
+    {
+      "company_slug": "hutchmed",
+      "cik": "0001648257",
+      "ticker": "HCM",
+      "issuer": "HUTCHMED (China) Ltd",
+      "url": "https://data.sec.gov/submissions/CIK0001648257.json",
+      "body_sha256": "bd6f406a0605868bf6db6674197e5fb8c2d14ae51453c1c5cb11291a60722322",
+      "observed_at": "2026-12-16T12:25:41.856591+00:00"
+    },
+    {
+      "company_slug": "schrodinger",
+      "cik": "0001490978",
+      "ticker": "SDGR",
+      "issuer": "Schrodinger, Inc.",
+      "url": "https://data.sec.gov/submissions/CIK0001490978.json",
+      "body_sha256": "f3e2d0653f0982ecfd4d60e84a0500d5efe85d94a529da36659b9550c28df982",
+      "observed_at": "2026-12-16T12:25:43.964182+00:00"
+    },
+    {
+      "company_slug": "ascentage-pharma",
+      "cik": "0002023311",
+      "ticker": "AAPG",
+      "issuer": "ASCENTAGE PHARMA GROUP INTERNATIONAL",
+      "url": "https://data.sec.gov/submissions/CIK0002023311.json",
+      "body_sha256": "f0a89b5b061f50fdaa20dd7ce2a4c0977f17c1bc0096e73b6c33140767aec54e",
+      "observed_at": "2026-12-16T12:25:45.874474+00:00"
+    },
+    {
+      "company_slug": "pacbio",
+      "cik": "0001299130",
+      "ticker": "PACB",
+      "issuer": "PACIFIC BIOSCIENCES OF CALIFORNIA, INC.",
+      "url": "https://data.sec.gov/submissions/CIK0001299130.json",
+      "body_sha256": "19adfcdd6a9a158a5b9ac156822f8ba523f0f885124af053c8a02f488086e4e7",
+      "observed_at": "2026-12-16T12:25:48.093578+00:00"
+    },
+    {
+      "company_slug": "nautilus-biotechnology",
+      "cik": "0001808805",
+      "ticker": "NAUT",
+      "issuer": "Nautilus Biotechnology, Inc.",
+      "url": "https://data.sec.gov/submissions/CIK0001808805.json",
+      "body_sha256": "688c2ea8708f8ba28d82a93ea49818eca21017fdfb61209f170c430e54ceef68",
+      "observed_at": "2026-12-16T12:25:49.998641+00:00"
+    },
+    {
+      "company_slug": "burning-rock-biotech",
+      "cik": "0001792267",
+      "ticker": "BNR",
+      "issuer": "Burning Rock Biotech Ltd",
+      "url": "https://data.sec.gov/submissions/CIK0001792267.json",
+      "body_sha256": "ef57288b8c8fefbb7029cfe8ceab8f48cb4a19e5c0397c0d1306c94c2b6b989f",
+      "observed_at": "2026-12-16T12:25:51.911572+00:00"
+    },
+    {
+      "company_slug": "quanterix",
+      "cik": "0001503274",
+      "ticker": "QTRX",
+      "issuer": "Quanterix Corp",
+      "url": "https://data.sec.gov/submissions/CIK0001503274.json",
+      "body_sha256": "accc892d75551f4087b0016a68a57525d9a0bade4391cae00e843c7e2f0e2bf0",
+      "observed_at": "2026-12-16T12:25:54.013332+00:00"
+    }
+  ]
+}

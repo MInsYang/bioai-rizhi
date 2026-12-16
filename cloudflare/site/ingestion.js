@@ -1,3 +1,7 @@
+import {softwareReleases,RELEASE_VERSION,PACKAGE_VERSION} from './software-releases.js';
+import {trialRegistry,TRIAL_VERSION} from './trial-registry.js';
+import {filings,SEC_VERSION} from './sec-filings.js';
+import {companyJSON} from './company-json.js';
 import {XMLParser, XMLValidator} from 'fast-xml-parser';
 import {classify, FOCUSED_QUERY, PUBMED_QUERY, QUERY_VERSION} from './topics.js';
 import {SELECTED_JOURNALS,selectJournal} from './journals.js';
@@ -108,7 +112,8 @@ function pubmedDate(value) {
 
 async function record(source,fields,payload,state,response) {
   const indexMetadata=payload.content_level==='index_metadata';
-  const approvedDirectory=source.registry_key==='iambic-official-newsroom' ||
+  const approvedDirectory=(source.adapter==='public_index' &&
+    [SEC_VERSION,RELEASE_VERSION,PACKAGE_VERSION,'company-json-2026-12-v1'].includes(source.config.query_version)) || source.registry_key==='iambic-official-newsroom' ||
     (source.adapter==='official_html' && source.config.query_version==='section-index-2026-12-v1' && source.registry_key?.startsWith('section-')) ||
     (source.adapter==='rss' && source.config.query_version==='industry-extended-rss-2026-12-v1' &&
      source.config.collection_mode_review?.index_url===source.url && source.config.official_feed_verified===true);
@@ -373,7 +378,12 @@ export async function dispatch(sql,queue,scheduledAt=Date.now(),triggerKind='cro
   let enqueued=0;
   try {
     if(rows.length && typeof queue.sendBatch==='function') {
-      await queue.sendBatch(rows.map(row=>({body:{job_id:row.job_id}})));enqueued=rows.length;
+      // One database lease per source/window. Confirm only delivered batches.
+      for(let i=0;i<rows.length;i+=100) {
+        const batch=rows.slice(i,i+100);
+        await queue.sendBatch(batch.map(row=>({body:{job_id:row.job_id}})));
+        enqueued+=batch.length;
+      }
     } else {
       for(const row of rows){await queue.send({job_id:row.job_id});enqueued++;}
     }
@@ -401,7 +411,7 @@ export async function consume(batch,env,sql) {
       claimed=claim;
       const {job,source}=claim;
       let checkpoint=job.checkpoint;
-      const dateWindowAdapter=!['rss','official_html'].includes(source.adapter);
+      const dateWindowAdapter=!['rss','official_html','public_index'].includes(source.adapter);
       if(job.attempts===1 && !checkpoint?.target_date && dateWindowAdapter) {
         const history=await sql.query("SELECT id,checkpoint FROM ingestion_jobs WHERE source_id=$1::uuid AND id<>$2::uuid AND status='dead' AND checkpoint->>'query_version'=$3 AND checkpoint ? 'target_date' AND ($4::text IS NULL OR checkpoint->>'target_date'>$4) ORDER BY created_at DESC LIMIT 1",
           [source.id,job.id,source.config.query_version||QUERY_VERSION,source.config.cursor_date||null]);
@@ -409,6 +419,8 @@ export async function consume(batch,env,sql) {
       }
       const state=initialState(source,checkpoint,env.NOW?.()||Date.now());
       const adapter={europepmc:europePMC,pubmed,biorxiv:bioRxiv,crossref,rss,
+        public_index:(s,st,e)=>(s.config.query_version===SEC_VERSION?filings:s.config.query_version===TRIAL_VERSION?trialRegistry:
+          [RELEASE_VERSION,PACKAGE_VERSION].includes(s.config.query_version)?softwareReleases:companyJSON)(s,st,e,{request,record}),
         official_html:(s,st,e)=>(s.config.query_version===SECTION_QUERY_VERSION?sectionIndex:officialHTML)(s,st,e,{request,record})}[source.adapter];
       if(!adapter)throw new IngestionError('Unsupported cloud adapter',{permanent:true});
       const page=await adapter(source,state,env);
@@ -418,6 +430,10 @@ export async function consume(batch,env,sql) {
         ...(page.state.collection_mode==='index_metadata'?{collection_mode:'index_metadata',content_level:'index_metadata',
           fulltext_status:'not_fetched',classification_scope:'title_only',index_url:source.url,
           card_count:page.state.card_count,excluded_pdf_count:page.state.excluded_pdf_count}:{})};
+      if(source.source_type==='trial_registry' && page.state.registry) {
+        metrics.registry=page.state.registry;
+        metrics.collection_mode='registry_snapshot';
+      }
       let result;
       if(page.done) {
         const cursor={query_version:page.state.query_version,...(dateWindowAdapter?{cursor_date:page.state.target_date}:{}),

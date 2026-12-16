@@ -1,0 +1,496 @@
+{
+  "metadata": {
+    "version": "funding-followup-2026-12-v1",
+    "reviewed_at": "2026-12-16T12:50:02.230073+00:00",
+    "inventory_count": 1,
+    "source_count": 1,
+    "supporting_source_count": 1,
+    "entity_count": 16,
+    "event_count": 1,
+    "relation_count": 15,
+    "capture_index_path": "work/coverage-2026-12-16/finance/followup/capture-index.json",
+    "input_files": [
+      {
+        "path": "work/coverage-2026-12-16/remaining-leads.json",
+        "sha256": "2270dfc38432ee8ab4116be80f19a382b9fcfc47d2ac38a3169842e0f4aae427"
+      },
+      {
+        "path": "work/coverage-2026-12-16/new-leads.json",
+        "sha256": "2270dfc38432ee8ab4116be80f19a382b9fcfc47d2ac38a3169842e0f4aae427"
+      }
+    ],
+    "deduplication_basis": "company_slug + canonical_url across remaining-leads.json and new-leads.json; round-key checked against previous manifests",
+    "review_boundary": "offline artifacts only; no source admission, credentials, DB, Git, or deployment"
+  },
+  "inventory": [
+    {
+      "raw_item_id": "f96c3263-5c09-4bea-8912-00df127e4632",
+      "company_slug": "enveda-biosciences",
+      "title": "Enveda Raises $311 Million From Leading AI and Biotech Investors to Bring Pharma Into the 21st Century",
+      "url": "https://enveda.com/news/enveda-raises-311-million/",
+      "published_at": "2026-09-23T13:16:46.000Z",
+      "reviewed_publication_date": "2026-09-23T13:16:46-06:00",
+      "official_page_publication_date": "2026-09-23T13:16:46-06:00",
+      "disposition": "reviewed_group",
+      "round_key": "enveda-biosciences-2026-09-e",
+      "reason": "2026-09-23官网公告$311M Series E，Catalio Capital Management领投；8家existing investors记follow_on。More than $845M为公司创立以来累计融资，不能作为本轮金额或额外事件。T. Rowe Price Investment Management所管理账户及一只主权财富基金未具名，均不连边。Surveyor与Citadel不重复计；Lightspeed及ICONIQ按原文品牌保留，不猜法律主体。官网CMS时区与原始索引时间差6小时，保留二者并将精确时间仅作为发布时间元数据，非交割时间。"
+    }
+  ],
+  "entities": [
+    {
+      "slug": "enveda-biosciences",
+      "name_en": "Enveda Biosciences",
+      "name_zh": "",
+      "entity_kind": "operating_company",
+      "evidence_names": [
+        "Enveda"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true,
+      "identity_note": "Reuse the existing enveda-biosciences directory entity; Enveda is the disclosed current brand, not a new recipient."
+    },
+    {
+      "slug": "catalio-capital-management",
+      "name_en": "Catalio Capital Management",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Catalio Capital Management"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    },
+    {
+      "slug": "durable-capital-partners",
+      "name_en": "Durable Capital Partners",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Durable Capital Partners"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "iconiq",
+      "name_en": "ICONIQ",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "ICONIQ"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false,
+      "identity_note": "Use exactly ICONIQ as disclosed; do not silently replace with ICONIQ Growth or an unnamed investment vehicle."
+    },
+    {
+      "slug": "lightspeed",
+      "name_en": "Lightspeed",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Lightspeed"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false,
+      "identity_note": "Use exactly the disclosed brand Lightspeed; do not infer a legal fund or rename to a particular Lightspeed partnership."
+    },
+    {
+      "slug": "surveyor-capital",
+      "name_en": "Surveyor Capital",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Surveyor Capital"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false,
+      "identity_note": "Surveyor Capital is the directly disclosed investing arm; Citadel is its stated affiliation and receives no separate edge."
+    },
+    {
+      "slug": "digitalis-ventures",
+      "name_en": "Digitalis Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Digitalis Ventures"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "alderline-group",
+      "name_en": "Alderline Group",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Alderline Group"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "baillie-gifford",
+      "name_en": "Baillie Gifford",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Baillie Gifford"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "premji-invest",
+      "name_en": "Premji Invest",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Premji Invest"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    },
+    {
+      "slug": "fpv-ventures",
+      "name_en": "FPV Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "FPV Ventures"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "true-ventures",
+      "name_en": "True Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "True Ventures"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    },
+    {
+      "slug": "kinnevik",
+      "name_en": "Kinnevik",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Kinnevik"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "dimension",
+      "name_en": "Dimension",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Dimension"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    },
+    {
+      "slug": "lifeforce-capital",
+      "name_en": "Lifeforce Capital",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Lifeforce Capital"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "lux-capital",
+      "name_en": "Lux Capital",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Lux Capital"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    }
+  ],
+  "sources": [
+    {
+      "key": "enveda-20260923-official",
+      "company_slug": "enveda-biosciences",
+      "registry_key": "json-enveda-biosciences",
+      "publisher": "Enveda · Newsroom",
+      "source_type": "newsroom",
+      "url": "https://enveda.com/news/enveda-raises-311-million/",
+      "title": "Enveda Raises $311 Million From Leading AI and Biotech Investors to Bring Pharma Into the 21st Century",
+      "published_at": "2026-09-23T13:16:46-06:00",
+      "published_on": "2026-09-23",
+      "date_precision": "second",
+      "original_raw_item_id": "f96c3263-5c09-4bea-8912-00df127e4632",
+      "body_sha256": "067634195f817d43e4b8ee895de19e52446c4f584fd29105a98079805a5cba6c",
+      "normalized_sha256": "9eef4c5232a05b8c26adb2c4959c67ac7156b931a2cc37c044a2f2d33c2f3b21",
+      "observed_at": "2026-12-16T12:47:39.841135+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:47:40 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/followup/snapshots/enveda-20260923-official.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/followup/snapshots/enveda-20260923-official.txt",
+      "robots_url": "https://enveda.com/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/followup/snapshots/enveda.com-robots.txt",
+      "robots_body_sha256": "f610a49a7dc57c065cb7bbce1f33ee863a437cf98898ee17db4565e32249c4b7",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://enveda.com/news/enveda-raises-311-million/",
+      "excerpt_spans": [
+        "a $311 million Series E financing led by Catalio Capital Management",
+        "total capital raised since inception to more than $845 million"
+      ],
+      "excerpt": "a $311 million Series E financing led by Catalio Capital Management\n[…]\ntotal capital raised since inception to more than $845 million",
+      "investor_facts": [
+        "Catalio Capital Management",
+        "Durable Capital Partners",
+        "ICONIQ",
+        "Lightspeed",
+        "Surveyor Capital",
+        "Digitalis Ventures",
+        "Alderline Group",
+        "Baillie Gifford",
+        "Premji Invest",
+        "FPV Ventures",
+        "True Ventures",
+        "Kinnevik",
+        "Dimension",
+        "Lifeforce Capital",
+        "Lux Capital"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 479,
+          "normalized_end": 908,
+          "context_sha256": "a9356c992d5e2cda785669db58b43a5733a401411a9b2c8a40a57e788f25e460",
+          "investor_names": [
+            "Catalio Capital Management",
+            "Durable Capital Partners",
+            "ICONIQ",
+            "Lightspeed",
+            "Surveyor Capital",
+            "Digitalis Ventures",
+            "Alderline Group",
+            "Baillie Gifford",
+            "Premji Invest",
+            "FPV Ventures",
+            "True Ventures",
+            "Kinnevik",
+            "Dimension",
+            "Lifeforce Capital",
+            "Lux Capital"
+          ],
+          "relationship_basis": "explicit_current_disclosure_investment_statement"
+        }
+      ],
+      "index_publication_date": "2026-09-23T13:16:46.000Z",
+      "publication_date_note": "Visible article and Business Wire dateline both give 2026-09-23. HTML article:published_time and JSON-LD datePublished give 13:16:46-06:00 (19:16:46Z). The original index-derived raw item stores 13:16:46Z; retain that original separately, do not silently treat the local CMS timestamp as UTC. Timestamp is website publication metadata, not independently verified wire release or closing time.",
+      "structured_non_edge_facts": [
+        {
+          "name_as_disclosed": "accounts advised by T. Rowe Price Investment Management",
+          "reason": "Investment accounts are unnamed; T. Rowe Price Investment Management is explicitly their adviser, not identified as the direct subscribing entity."
+        },
+        {
+          "name_as_disclosed": "a notable Sovereign Wealth Fund",
+          "reason": "Unnamed sovereign fund; do not resolve to any named state fund."
+        },
+        {
+          "name_as_disclosed": "Citadel",
+          "reason": "Parent affiliation of Surveyor Capital only, no separate current investment asserted."
+        }
+      ],
+      "supporting_source_keys": [
+        "enveda-terms"
+      ]
+    }
+  ],
+  "supporting_sources": [
+    {
+      "key": "enveda-terms",
+      "publisher": "Enveda",
+      "url": "https://enveda.com/terms-of-service",
+      "title": "Terms of Service - Enveda",
+      "published_at": null,
+      "published_on": null,
+      "date_precision": "unknown",
+      "body_sha256": "a7a14ed467bbdfc38c6b13ce1187fdd387cdc125495e26ee254cca8e3ac3dc45",
+      "normalized_sha256": "af5d6d0ce7d779e793f25b10aae18163b4292eac26a166c479cbecd612279024",
+      "observed_at": "2026-12-16T12:48:16.203261+00:00",
+      "http_date": "Wed, 16 Dec 2026 12:48:18 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/followup/snapshots/enveda-terms.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/followup/snapshots/enveda-terms.txt",
+      "robots_url": "https://enveda.com/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/followup/snapshots/enveda.com-robots.txt",
+      "robots_body_sha256": "f610a49a7dc57c065cb7bbce1f33ee863a437cf98898ee17db4565e32249c4b7",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://enveda.com/terms-of-service/",
+      "excerpt_spans": [
+        "Enveda Therapeutics, Inc. SMS Text Messaging Terms of Service"
+      ],
+      "excerpt": "Enveda Therapeutics, Inc. SMS Text Messaging Terms of Service",
+      "evidence_note": "The linked page contains SMS text-messaging terms rather than a general web scraping licence. Robots explicitly allows ChatGPT-User; evidence is retained as short quotes and structured facts only."
+    }
+  ],
+  "rounds": [
+    {
+      "key": "enveda-biosciences-2026-09-e",
+      "recipient_slug": "enveda-biosciences",
+      "title": "Enveda raises $311M Series E",
+      "stage": "Series E",
+      "amount": "$311 million",
+      "amount_basis": "round",
+      "published_at": "2026-09-23T13:16:46-06:00",
+      "publication_date_precision": "second",
+      "date_basis": "publication_date_not_completion_date",
+      "occurred_at": null,
+      "source_keys": [
+        "enveda-20260923-official"
+      ],
+      "investors": [
+        {
+          "entity_slug": "catalio-capital-management",
+          "evidence_name": "Catalio Capital Management",
+          "source_keys": [
+            "enveda-20260923-official"
+          ],
+          "role": "lead"
+        },
+        {
+          "entity_slug": "durable-capital-partners",
+          "evidence_name": "Durable Capital Partners",
+          "source_keys": [
+            "enveda-20260923-official"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "iconiq",
+          "evidence_name": "ICONIQ",
+          "source_keys": [
+            "enveda-20260923-official"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "lightspeed",
+          "evidence_name": "Lightspeed",
+          "source_keys": [
+            "enveda-20260923-official"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "surveyor-capital",
+          "evidence_name": "Surveyor Capital",
+          "source_keys": [
+            "enveda-20260923-official"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "digitalis-ventures",
+          "evidence_name": "Digitalis Ventures",
+          "source_keys": [
+            "enveda-20260923-official"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "alderline-group",
+          "evidence_name": "Alderline Group",
+          "source_keys": [
+            "enveda-20260923-official"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "baillie-gifford",
+          "evidence_name": "Baillie Gifford",
+          "source_keys": [
+            "enveda-20260923-official"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "premji-invest",
+          "evidence_name": "Premji Invest",
+          "source_keys": [
+            "enveda-20260923-official"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "fpv-ventures",
+          "evidence_name": "FPV Ventures",
+          "source_keys": [
+            "enveda-20260923-official"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "true-ventures",
+          "evidence_name": "True Ventures",
+          "source_keys": [
+            "enveda-20260923-official"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "kinnevik",
+          "evidence_name": "Kinnevik",
+          "source_keys": [
+            "enveda-20260923-official"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "dimension",
+          "evidence_name": "Dimension",
+          "source_keys": [
+            "enveda-20260923-official"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "lifeforce-capital",
+          "evidence_name": "Lifeforce Capital",
+          "source_keys": [
+            "enveda-20260923-official"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "lux-capital",
+          "evidence_name": "Lux Capital",
+          "source_keys": [
+            "enveda-20260923-official"
+          ],
+          "role": "follow_on"
+        }
+      ],
+      "review_note": "2026-09-23官网公告$311M Series E，Catalio Capital Management领投；8家existing investors记follow_on。More than $845M为公司创立以来累计融资，不能作为本轮金额或额外事件。T. Rowe Price Investment Management所管理账户及一只主权财富基金未具名，均不连边。Surveyor与Citadel不重复计；Lightspeed及ICONIQ按原文品牌保留，不猜法律主体。官网CMS时区与原始索引时间差6小时，保留二者并将精确时间仅作为发布时间元数据，非交割时间。",
+      "cumulative_amount_disclosed": {
+        "amount": "more than $845 million",
+        "scope": "total capital raised since inception",
+        "not_additive_to_current_round": true
+      },
+      "unresolved_investors": [
+        "Unnamed accounts advised by T. Rowe Price Investment Management",
+        "Unnamed notable Sovereign Wealth Fund"
+      ]
+    }
+  ],
+  "unresolved": []
+}

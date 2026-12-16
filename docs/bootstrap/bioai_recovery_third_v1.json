@@ -1,0 +1,381 @@
+{
+  "sources": [
+    {
+      "company_slug": "fosun-pharma",
+      "registry_key": "section-fosun-pharma-7aead60401",
+      "url": "https://www.fosunpharma.com/innovate/progress.html",
+      "source_type": "newsroom",
+      "adapter": "official_html",
+      "poll_profile": "P1",
+      "name": "复星医药 · Newsroom",
+      "config": {
+        "collection_mode": "index_metadata",
+        "official_index_verified": true,
+        "official_html_verified": true,
+        "query_version": "section-index-2026-12-v1",
+        "index_max_articles": 8,
+        "allowed_hosts": [
+          "www.fosunpharma.com"
+        ],
+        "index_resolved_url": "https://www.fosunpharma.com/innovate/progress.html",
+        "request_interval_seconds": 2,
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "section_contract": {
+          "version": 1,
+          "rules": [
+            {
+              "card_selector": "li.wow",
+              "anchor_selector": "a",
+              "title_selector": "h3.greencolor"
+            }
+          ],
+          "article_patterns": [
+            {
+              "path_regex": "^/content/[^/?#]+\\.html/?$",
+              "path_segments": [
+                {
+                  "literal": "content"
+                },
+                {
+                  "kind": "slug",
+                  "suffix": ".html"
+                }
+              ]
+            }
+          ]
+        },
+        "index_observation": {
+          "url": "https://www.fosunpharma.com/innovate/progress.html",
+          "requested_url": "https://www.fosunpharma.com/innovate/progress.html",
+          "resolved_url": "https://www.fosunpharma.com/innovate/progress.html",
+          "observed_at": "2026-12-16T12:51:35.558878+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 12:51:34 GMT",
+          "content_type": "text/html",
+          "location": null,
+          "body_sha256": "6525d6d67847ad86a7d6ad54dce3998abc12319b10988e9cdbab1ffdb397e528",
+          "bytes": 74967
+        },
+        "robots": {
+          "url": "https://www.fosunpharma.com/robots.txt",
+          "requested_url": "https://www.fosunpharma.com/robots.txt",
+          "resolved_url": "https://www.fosunpharma.com/robots.txt",
+          "observed_at": "2026-12-16T09:59:02.665769+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:59:02 GMT",
+          "content_type": "text/plain",
+          "body_sha256": "db458509657019f50d8c69eb17672b949118467b63b75f3cfaa7c17118edaa94",
+          "bytes": 88,
+          "crawl_delay_seconds": 2,
+          "allowed_url": "https://www.fosunpharma.com/innovate/progress.html",
+          "allowed_source": true
+        },
+        "company_identity": {
+          "canonical_slug": "fosun-pharma",
+          "official_website": "https://www.fosunpharma.com/",
+          "evidence": {
+            "url": "https://www.fosunpharma.com/innovate/progress.html",
+            "http_status": 200,
+            "body_sha256": "6525d6d67847ad86a7d6ad54dce3998abc12319b10988e9cdbab1ffdb397e528",
+            "observed_at": "2026-12-16T12:51:35.558878+00:00",
+            "summary": "Company-owned hostname from company registry and inspected company news title/link fields in original HTML."
+          }
+        },
+        "collection_mode_review": {
+          "decision": "approved_index_metadata",
+          "index_url": "https://www.fosunpharma.com/innovate/progress.html",
+          "content_level": "index_metadata",
+          "fulltext_status": "not_fetched",
+          "reviewed_on": "2026-12-16",
+          "validated_index_sha256": "6525d6d67847ad86a7d6ad54dce3998abc12319b10988e9cdbab1ffdb397e528",
+          "scope": "Original company-owned HTML list titles, official links, explicit publication date fields only. No summaries or text created.",
+          "validated_with": "production sectionIndex",
+          "validated_sample_count": 8,
+          "dated_sample_count": 8
+        },
+        "provenance": {
+          "discovered_on": "https://www.fosunpharma.com/innovate/progress.html",
+          "method": "official_company_domain_reviewed_original_html"
+        },
+        "robots_observations": [
+          {
+            "url": "https://www.fosunpharma.com/robots.txt",
+            "requested_url": "https://www.fosunpharma.com/robots.txt",
+            "resolved_url": "https://www.fosunpharma.com/robots.txt",
+            "observed_at": "2026-12-16T09:59:02.665769+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 09:59:02 GMT",
+            "content_type": "text/plain",
+            "body_sha256": "db458509657019f50d8c69eb17672b949118467b63b75f3cfaa7c17118edaa94",
+            "bytes": 88,
+            "crawl_delay_seconds": 2,
+            "allowed_url": "https://www.fosunpharma.com/innovate/progress.html",
+            "allowed_source": true
+          }
+        ]
+      }
+    },
+    {
+      "company_slug": "infevo",
+      "registry_key": "section-infevo-49065954d9",
+      "url": "https://infevo.ai/",
+      "source_type": "newsroom",
+      "adapter": "official_html",
+      "poll_profile": "P1",
+      "name": "无界进化 · Newsroom",
+      "config": {
+        "collection_mode": "index_metadata",
+        "official_index_verified": true,
+        "official_html_verified": true,
+        "query_version": "section-index-2026-12-v1",
+        "index_max_articles": 8,
+        "allowed_hosts": [
+          "infevo.ai"
+        ],
+        "index_resolved_url": "https://infevo.ai/",
+        "request_interval_seconds": 2,
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "section_contract": {
+          "version": 1,
+          "rules": [
+            {
+              "card_selector": "a.stat-link",
+              "anchor_selector": "a.stat-link",
+              "title_selector": "div.stat-label"
+            }
+          ],
+          "article_patterns": [
+            {
+              "path_regex": "^/apac/zh/news\\-releases/[^/?#]+\\.html/?$",
+              "path_segments": [
+                {
+                  "literal": "apac"
+                },
+                {
+                  "literal": "zh"
+                },
+                {
+                  "literal": "news-releases"
+                },
+                {
+                  "kind": "slug",
+                  "suffix": ".html"
+                }
+              ]
+            },
+            {
+              "path_regex": "^/zhxw/\\d+/[^/?#]+\\.htm/?$",
+              "path_segments": [
+                {
+                  "literal": "zhxw"
+                },
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "slug",
+                  "suffix": ".htm"
+                }
+              ]
+            }
+          ]
+        },
+        "index_observation": {
+          "url": "https://infevo.ai/",
+          "requested_url": "https://infevo.ai/",
+          "resolved_url": "https://infevo.ai/",
+          "observed_at": "2026-12-16T12:30:45.249410+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 12:30:48 GMT",
+          "content_type": "text/html",
+          "location": null,
+          "body_sha256": "ce092b464c27abcc7dd8aabedfe49bda13369b512af861e46f8ff1ea53e2b70f",
+          "bytes": 52645
+        },
+        "robots": {
+          "url": "https://infevo.ai/robots.txt",
+          "requested_url": "https://infevo.ai/robots.txt",
+          "resolved_url": "https://infevo.ai/robots.txt",
+          "observed_at": "2026-12-16T09:59:17.723705+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:59:19 GMT",
+          "content_type": "text/plain",
+          "body_sha256": "92f49254d54990c4ca002efbab3e4da54291c827117c1426e3df65d7cc97fd87",
+          "bytes": 63,
+          "crawl_delay_seconds": 2,
+          "allowed_url": "https://infevo.ai/",
+          "allowed_source": true
+        },
+        "company_identity": {
+          "canonical_slug": "infevo",
+          "official_website": "https://infevo.ai/",
+          "evidence": {
+            "url": "https://infevo.ai/",
+            "http_status": 200,
+            "body_sha256": "ce092b464c27abcc7dd8aabedfe49bda13369b512af861e46f8ff1ea53e2b70f",
+            "observed_at": "2026-12-16T12:30:45.249410+00:00",
+            "summary": "Company-owned hostname from company registry and inspected company news title/link fields in original HTML."
+          }
+        },
+        "collection_mode_review": {
+          "decision": "approved_index_metadata",
+          "index_url": "https://infevo.ai/",
+          "content_level": "index_metadata",
+          "fulltext_status": "not_fetched",
+          "reviewed_on": "2026-12-16",
+          "validated_index_sha256": "ce092b464c27abcc7dd8aabedfe49bda13369b512af861e46f8ff1ea53e2b70f",
+          "scope": "Original company-owned HTML list titles, official links, explicit publication date fields only. No summaries or text created. Month-only labels preserved in publisher_month_labels and samples; published_at remains null, no invented day.",
+          "validated_with": "production sectionIndex",
+          "validated_sample_count": 2,
+          "dated_sample_count": 0
+        },
+        "provenance": {
+          "discovered_on": "https://infevo.ai/",
+          "method": "official_company_domain_reviewed_original_html"
+        },
+        "robots_observations": [
+          {
+            "url": "https://infevo.ai/robots.txt",
+            "requested_url": "https://infevo.ai/robots.txt",
+            "resolved_url": "https://infevo.ai/robots.txt",
+            "observed_at": "2026-12-16T09:59:17.723705+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 09:59:19 GMT",
+            "content_type": "text/plain",
+            "body_sha256": "92f49254d54990c4ca002efbab3e4da54291c827117c1426e3df65d7cc97fd87",
+            "bytes": 63,
+            "crawl_delay_seconds": 2,
+            "allowed_url": "https://infevo.ai/",
+            "allowed_source": true
+          }
+        ],
+        "article_hosts": [
+          "www.prnewswire.com",
+          "bynews.bjmu.edu.cn"
+        ],
+        "publisher_month_labels": [
+          {
+            "canonical_url": "https://www.prnewswire.com/apac/zh/news-releases/-infevo-302787769.html",
+            "publication_month_raw": "2026 .06"
+          },
+          {
+            "canonical_url": "https://bynews.bjmu.edu.cn/zhxw/2026/7b690e6903174765864121cdc096ad1d.htm",
+            "publication_month_raw": "2026 .08"
+          }
+        ]
+      }
+    },
+    {
+      "company_slug": "kelun-biotech",
+      "registry_key": "json-kelun-biotech",
+      "url": "https://en.kelun-biotech.com/newsCenter.aspx?mid=18",
+      "source_type": "newsroom",
+      "adapter": "public_index",
+      "name": "科伦博泰 · Newsroom",
+      "poll_profile": "P1",
+      "config": {
+        "collection_mode": "index_metadata",
+        "official_index_verified": true,
+        "query_version": "company-json-2026-12-v1",
+        "index_max_articles": 8,
+        "request_interval_seconds": 2,
+        "allowed_hosts": [
+          "en.kelun-biotech.com"
+        ],
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "cloud_runtime_enabled": true,
+        "company_identity": {
+          "canonical_slug": "kelun-biotech",
+          "official_website": "https://en.kelun-biotech.com/"
+        },
+        "index_observation": {
+          "url": "https://en.kelun-biotech.com/newsCenter.aspx?mid=18",
+          "requested_url": "https://en.kelun-biotech.com/newsCenter.aspx?mid=18",
+          "resolved_url": "https://en.kelun-biotech.com/newsCenter.aspx?mid=18",
+          "observed_at": "2026-12-16T12:52:09.638297+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 12:52:10 GMT",
+          "content_type": "text/html; charset=utf-8",
+          "location": null,
+          "body_sha256": "5fce19d787d05e10c6a3a39fcdc1957e34cfb3170e060d5e2266f5d83f2e9f7b",
+          "bytes": 51340
+        },
+        "robots": {
+          "url": "https://en.kelun-biotech.com/robots.txt",
+          "requested_url": "https://en.kelun-biotech.com/robots.txt",
+          "resolved_url": "https://en.kelun-biotech.com/robots.txt",
+          "observed_at": "2026-12-16T12:51:33.554431+00:00",
+          "http_status": 404,
+          "http_date": "Wed, 16 Dec 2026 12:51:34 GMT",
+          "content_type": "text/html; charset=utf-8",
+          "location": null,
+          "body_sha256": "fd069ddca6e289b0dcdff944127495a389e1dcff53396b383d2cdc7f4b85cef6",
+          "bytes": 4741,
+          "kind": "robots",
+          "original_robots_url": "https://en.kelun-biotech.com/robots.txt",
+          "allowed_url": "https://en.kelun-biotech.com/newsCenter.aspx?mid=18",
+          "allowed_source": true,
+          "crawl_delay_seconds": 2
+        },
+        "robots_observations": [
+          {
+            "url": "https://en.kelun-biotech.com/robots.txt",
+            "requested_url": "https://en.kelun-biotech.com/robots.txt",
+            "resolved_url": "https://en.kelun-biotech.com/robots.txt",
+            "observed_at": "2026-12-16T12:51:33.554431+00:00",
+            "http_status": 404,
+            "http_date": "Wed, 16 Dec 2026 12:51:34 GMT",
+            "content_type": "text/html; charset=utf-8",
+            "location": null,
+            "body_sha256": "fd069ddca6e289b0dcdff944127495a389e1dcff53396b383d2cdc7f4b85cef6",
+            "bytes": 4741,
+            "kind": "robots",
+            "original_robots_url": "https://en.kelun-biotech.com/robots.txt",
+            "allowed_url": "https://en.kelun-biotech.com/newsCenter.aspx?mid=18",
+            "allowed_source": true,
+            "crawl_delay_seconds": 2
+          }
+        ],
+        "collection_mode_review": {
+          "decision": "approved_index_metadata",
+          "index_url": "https://en.kelun-biotech.com/newsCenter.aspx?mid=18",
+          "content_level": "index_metadata",
+          "fulltext_status": "not_fetched",
+          "validated_index_sha256": "5fce19d787d05e10c6a3a39fcdc1957e34cfb3170e060d5e2266f5d83f2e9f7b",
+          "scope": "Official title, original company-supplied URL and explicit publication date only. Ignore all article and summary fields; never request article destinations.",
+          "reviewed_on": "2026-12-16",
+          "validated_with": "production companyJSON fixture replay with independent source samples",
+          "validated_sample_count": 7
+        },
+        "provenance": {
+          "method": "official_English_newsroom_same_card_full_title_and_publisher_supplied_hidden_link",
+          "evidence": [
+            {
+              "url": "https://en.kelun-biotech.com/newsCenter.aspx?mid=18",
+              "observation": {
+                "url": "https://en.kelun-biotech.com/newsCenter.aspx?mid=18",
+                "requested_url": "https://en.kelun-biotech.com/newsCenter.aspx?mid=18",
+                "resolved_url": "https://en.kelun-biotech.com/newsCenter.aspx?mid=18",
+                "observed_at": "2026-12-16T12:52:09.638297+00:00",
+                "http_status": 200,
+                "http_date": "Wed, 16 Dec 2026 12:52:10 GMT",
+                "content_type": "text/html; charset=utf-8",
+                "location": null,
+                "body_sha256": "5fce19d787d05e10c6a3a39fcdc1957e34cfb3170e060d5e2266f5d83f2e9f7b",
+                "bytes": 51340
+              },
+              "explicit_card_mapping": "Every accepted div.item.href has one complete h3.title, one p.time, and one input.otherlinks with a company-supplied external PR Newswire URL."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

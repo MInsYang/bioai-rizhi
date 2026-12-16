@@ -1,0 +1,309 @@
+{
+  "metadata": {
+    "version": "funding-additional-2026-12-v1",
+    "reviewed_at": "2026-12-16T13:07:45.058883+00:00",
+    "inventory_count": 2,
+    "source_count": 1,
+    "supporting_source_count": 1,
+    "entity_count": 4,
+    "event_count": 1,
+    "relation_count": 3,
+    "capture_index_path": "work/coverage-2026-12-16/finance/latest/capture-index.json",
+    "input_path": "work/coverage-2026-12-16/latest-leads.json",
+    "input_sha256": "356a6699a8a5db00f6a15eaeff231d8cd3a7070f6a4551024e0100459ad7448c",
+    "review_boundary": "offline evidence only; no production/DB/Git/source-admission changes"
+  },
+  "inventory": [
+    {
+      "raw_item_id": "43fa667d-b880-467e-b9b8-0f3396964f36",
+      "company_slug": "infevo",
+      "title": "Tens of millions of RMB raised in angel financing",
+      "url": "https://www.prnewswire.com/apac/zh/news-releases/-infevo-302787769.html",
+      "published_at": null,
+      "reviewed_publication_date": "2026-06-02T09:15:00+08:00",
+      "official_page_publication_date": "2026-06-02T09:15:00+08:00",
+      "disposition": "reviewed_group",
+      "round_key": "infevo-2026-06-angel",
+      "reason": "晶泰科技提供的美通社原文明确披露2026-06-02数千万元天使轮及3家共同参与者；未出现领投口径，均记participant。晶泰科技为孵化方和消息提供者，不据此添加其当轮出资边。与既有2026-11-16超亿元Pre-A轮分开；本条不是该后续轮次的新证据。公告日与网页时间均有原文支持，不推断交割时刻。"
+    },
+    {
+      "raw_item_id": "9fd9f6cd-ba42-4626-af00-0b2ebaf5835f",
+      "company_slug": "moleculemind",
+      "title": "MoleculeMind Secures Series A Funding at Hundreds of Millions: World-Class AI Protein Tech Powers Next-Gen Biotech Infrastructure",
+      "url": "https://mp.weixin.qq.com/s/wqG3bYX2gpzyHnRRTu3lRQ",
+      "published_at": "2024-09-13T00:00:00.000Z",
+      "disposition": "unresolved",
+      "reason": "原始微信文章 /s/wqG3bYX2gpzyHnRRTu3lRQ 被 mp.weixin.qq.com robots 的 Disallow:/ 覆盖，未请求正文；官网 news 入口 robots URL 返回 HTML 应用壳而非 robots 文本，无法确认自动读取权限，未继续取其正文。新京报2024-09-13 13:29报道交叉支持数亿元A轮和4家投资名单，但没有用它替换原始canonical URL、registry_key或已核来源。保留待查，0条投资边。",
+      "supporting_source_keys": [
+        "moleculemind-bjnews"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "slug": "infevo",
+      "name_en": "INFevo",
+      "name_zh": "无界进化",
+      "entity_kind": "funding_recipient",
+      "evidence_names": [
+        "INFevo",
+        "无界进化"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    },
+    {
+      "slug": "shunwei-capital",
+      "name_en": "顺为资本",
+      "name_zh": "顺为资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "順為資本",
+        "顺为资本"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    },
+    {
+      "slug": "hongshan",
+      "name_en": "红杉中国",
+      "name_zh": "红杉中国",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "紅杉中國",
+        "红杉中国"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    },
+    {
+      "slug": "sgh-capital",
+      "name_en": "松禾资本",
+      "name_zh": "松禾资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "松禾資本",
+        "松禾资本"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    }
+  ],
+  "sources": [
+    {
+      "key": "infevo-20260602-official-wire",
+      "company_slug": "infevo",
+      "registry_key": "section-infevo-49065954d9",
+      "publisher": "晶泰科技 via PR Newswire",
+      "original_source_name": "无界进化 · Newsroom",
+      "source_type": "newsroom",
+      "url": "https://www.prnewswire.com/apac/zh/news-releases/-infevo-302787769.html",
+      "title": "Tens of millions of RMB raised in angel financing",
+      "reported_source_title": "晶泰科技孵化虛擬細胞引擎 INFevo（無界進化）完成數千萬元天使輪融資，加速藥物新靶點發現與臨床轉化",
+      "published_at": "2026-06-02T09:15:00+08:00",
+      "published_on": "2026-06-02",
+      "date_precision": "minute",
+      "original_raw_item_id": "43fa667d-b880-467e-b9b8-0f3396964f36",
+      "body_sha256": "c5e97928dd6005521d82dd330514445443c89152ebeb7cb1150b50eed3b415a2",
+      "normalized_sha256": "719aab3e24ed6382104ff8c05919c95909ceb80664e7ff12ae5f6040a054e043",
+      "observed_at": "2026-12-16T13:05:17.569597+00:00",
+      "http_date": "Wed, 16 Dec 2026 13:05:17 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/latest/snapshots/infevo-original.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/latest/snapshots/infevo-original.txt",
+      "robots_url": "https://www.prnewswire.com/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/latest/snapshots/www.prnewswire.com-robots.txt",
+      "robots_body_sha256": "906828bd8cf3ae9fd8bfd1475ae1abe7db4cfda54a2ddbf88dcb80cd55f522b2",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.prnewswire.com/apac/zh/news-releases/-infevo-302787769.html",
+      "excerpt_spans": [
+        "無界進化（INFevo）已完成數千萬元天使輪融資，由順為資本、紅杉中國與松禾資本共同參與。"
+      ],
+      "excerpt": "無界進化（INFevo）已完成數千萬元天使輪融資，由順為資本、紅杉中國與松禾資本共同參與。",
+      "investor_facts": [
+        "順為資本",
+        "紅杉中國",
+        "松禾資本"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 2607,
+          "normalized_end": 2668,
+          "context_sha256": "08b4ecb2da14c7775fcc0ca10ec6f4f3535561235430811a2ed35b890147ce03",
+          "investor_names": [
+            "順為資本",
+            "紅杉中國",
+            "松禾資本"
+          ],
+          "relationship_basis": "explicit_current_disclosure_investment_statement"
+        }
+      ],
+      "index_publication_date": null,
+      "publication_date_note": "Original index date was null. PR Newswire visible publication time is 02 Jun 2026 09:15 CST and dateline 2026-06-02. JSON-LD datePublished is 2026-06-02T02:15:00+01:00, the same instant as 09:15+08:00; metadata precision is minute. This is disclosure time, not a closing date.",
+      "publication_date_raw_metadata": "2026-06-02T02:15:00+01:00",
+      "publisher_basis": "Wire explicitly identifies 晶泰科技 as the news provider; original INFevo official homepage links this announcement."
+    }
+  ],
+  "supporting_sources": [
+    {
+      "key": "moleculemind-bjnews",
+      "publisher": "新京报",
+      "source_type": "news",
+      "url": "https://m.bjnews.com.cn/detail/1726205353168177.html",
+      "title": "分子之心获数亿元人民币A轮融资，深创投等联合领投",
+      "published_at": "2024-09-13T13:29:00+08:00",
+      "published_on": "2024-09-13",
+      "date_precision": "minute",
+      "body_sha256": "2049ee8c227c615083bf51405e6894a02723250bf054a5b9c75157bb567364e9",
+      "normalized_sha256": "3c125effa77d086ed5ab340edc0a083ef20198cbe3f25a2b2f2719ac5e50f117",
+      "observed_at": "2026-12-16T13:06:03.937632+00:00",
+      "http_date": "Wed, 16 Dec 2026 13:06:04 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/coverage-2026-12-16/finance/latest/snapshots/moleculemind-bjnews.html",
+      "text_snapshot_path": "work/coverage-2026-12-16/finance/latest/snapshots/moleculemind-bjnews.txt",
+      "robots_url": "https://m.bjnews.com.cn/robots.txt",
+      "robots_snapshot_path": "work/coverage-2026-12-16/finance/latest/snapshots/m.bjnews.com.cn-robots.txt",
+      "robots_body_sha256": "87c2a1af587cb99b7b98c107c6169fa07f9a02d0f9762907277cf82730117f3d",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://m.bjnews.com.cn/detail/1726205353168177.html",
+      "excerpt_spans": [
+        "本轮融资额达数亿元人民币，由谢诺投资、深创投联合领投，商汤国香资本、久奕投资跟投。"
+      ],
+      "excerpt": "本轮融资额达数亿元人民币，由谢诺投资、深创投联合领投，商汤国香资本、久奕投资跟投。",
+      "investor_facts": [
+        "谢诺投资",
+        "深创投",
+        "商汤国香资本",
+        "久奕投资"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 158,
+          "normalized_end": 199,
+          "context_sha256": "db5ea920e4caa846b34659fdeb84c8c9dfaa07245583c88c8b997eb59b88bf9f",
+          "investor_names": [
+            "谢诺投资",
+            "深创投",
+            "商汤国香资本",
+            "久奕投资"
+          ],
+          "relationship_basis": "secondary_cross_report_only_no_relation_authorization"
+        }
+      ],
+      "evidence_note": "Authoritative independent same-day reporting; corroboration only. Not imported as the original company-linked WeChat source; no relations or new entities are authorised from this support record."
+    }
+  ],
+  "rounds": [
+    {
+      "key": "infevo-2026-06-angel",
+      "recipient_slug": "infevo",
+      "title": "无界进化完成数千万元天使轮融资",
+      "stage": "天使轮",
+      "amount": "数千万元人民币",
+      "amount_basis": "round",
+      "published_at": "2026-06-02T09:15:00+08:00",
+      "publication_date_precision": "minute",
+      "date_basis": "publication_date_not_completion_date",
+      "occurred_at": null,
+      "source_keys": [
+        "infevo-20260602-official-wire"
+      ],
+      "investors": [
+        {
+          "entity_slug": "shunwei-capital",
+          "evidence_name": "順為資本",
+          "source_keys": [
+            "infevo-20260602-official-wire"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "hongshan",
+          "evidence_name": "紅杉中國",
+          "source_keys": [
+            "infevo-20260602-official-wire"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "sgh-capital",
+          "evidence_name": "松禾資本",
+          "source_keys": [
+            "infevo-20260602-official-wire"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": "晶泰科技提供的美通社原文明确披露2026-06-02数千万元天使轮及3家共同参与者；未出现领投口径，均记participant。晶泰科技为孵化方和消息提供者，不据此添加其当轮出资边。与既有2026-11-16超亿元Pre-A轮分开；本条不是该后续轮次的新证据。公告日与网页时间均有原文支持，不推断交割时刻。"
+    }
+  ],
+  "unresolved": [
+    {
+      "raw_item_id": "9fd9f6cd-ba42-4626-af00-0b2ebaf5835f",
+      "company_slug": "moleculemind",
+      "registry_key": "json-moleculemind",
+      "canonical_url": "https://mp.weixin.qq.com/s/wqG3bYX2gpzyHnRRTu3lRQ",
+      "reason": "原始微信文章 /s/wqG3bYX2gpzyHnRRTu3lRQ 被 mp.weixin.qq.com robots 的 Disallow:/ 覆盖，未请求正文；官网 news 入口 robots URL 返回 HTML 应用壳而非 robots 文本，无法确认自动读取权限，未继续取其正文。新京报2024-09-13 13:29报道交叉支持数亿元A轮和4家投资名单，但没有用它替换原始canonical URL、registry_key或已核来源。保留待查，0条投资边。",
+      "blocked_observations": [
+        {
+          "key": "moleculemind-original",
+          "url": "https://mp.weixin.qq.com/s/wqG3bYX2gpzyHnRRTu3lRQ",
+          "robots": {
+            "url": "https://mp.weixin.qq.com/robots.txt",
+            "agent": "ChatGPT-User",
+            "observed_at": "2026-12-16T13:05:18.092020+00:00",
+            "status": 200,
+            "path": "work/coverage-2026-12-16/finance/latest/snapshots/mp.weixin.qq.com-robots.txt",
+            "sha256": "a977bd9cd7a2fd924457fe0e671ad93754ada7b998083a75b3f58b713a6c409e",
+            "http_date": null,
+            "content_type": "text/plain",
+            "resolved_url": "https://mp.weixin.qq.com/robots.txt"
+          },
+          "robots_allowed": false,
+          "error": "robots_not_confirmed_or_disallowed"
+        },
+        {
+          "key": "moleculemind-official-index",
+          "url": "https://moleculemind.com/about-us/news",
+          "robots": {
+            "url": "https://moleculemind.com/robots.txt",
+            "agent": "ChatGPT-User",
+            "observed_at": "2026-12-16T13:06:03.320575+00:00",
+            "status": 200,
+            "path": "work/coverage-2026-12-16/finance/latest/snapshots/moleculemind.com-robots.txt",
+            "sha256": "bcc881e1d85e0a51d68432cfe5a0b656ad4a5fa43e2293a2e55f1eca6aa90729",
+            "http_date": "Wed, 16 Dec 2026 13:06:03 GMT",
+            "content_type": "text/html",
+            "resolved_url": "https://moleculemind.com/robots.txt",
+            "note": "Robots inaccessible or HTML rather than robots text."
+          },
+          "robots_allowed": false,
+          "error": "robots_not_confirmed_or_disallowed"
+        }
+      ],
+      "supporting_source_keys": [
+        "moleculemind-bjnews"
+      ],
+      "cross_report_facts": {
+        "disclosed_date": "2024-09-13",
+        "amount": "数亿元人民币",
+        "stage": "A轮",
+        "co_leads": [
+          "谢诺投资",
+          "深创投"
+        ],
+        "participants": [
+          "商汤国香资本",
+          "久奕投资"
+        ],
+        "not_imported": true
+      },
+      "potential_overlap_with_existing_round_key": "moleculemind-2026-06-a-series",
+      "overlap_note": "Existing later A-series disclosure is cumulative and internal sub-round boundaries were unresolved; do not infer that it is this 2024 round or create a duplicate from the aggregate."
+    }
+  ]
+}
