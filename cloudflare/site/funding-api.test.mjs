@@ -80,17 +80,20 @@ try {
 } catch { /* SQL-shape tests remain available without a local PostgreSQL server. */ }
 
 test('PostgreSQL funding search resolves Chinese brand, English brand and legal name only for the linked company', { skip: !isLocalTestDatabase }, async () => {
-  const { Client, Pool } = await import('pg');
+  const { Client } = await import('pg');
   const databaseName = 'bioai_funding_alias_test_' + crypto.randomUUID().replaceAll('-', '');
   const adminURL = new URL(testDatabaseURL); adminURL.pathname = '/postgres';
   const control = new Client({ connectionString: adminURL.href });
   await control.connect();
-  let pool, created = false;
+  let db, created = false;
   try {
     await control.query(`CREATE DATABASE "${databaseName}"`); created = true;
     const isolatedURL = new URL(testDatabaseURL); isolatedURL.pathname = '/' + databaseName;
-    pool = new Pool({ connectionString: isolatedURL.href });
-    const sql = { query: async (text, args = []) => (await pool.query(text, args)).rows };
+    // This fixture runs sequentially. Wait for its socket to close before
+    // dropping the database, including on a failed assertion.
+    db = new Client({ connectionString: isolatedURL.href });
+    await db.connect();
+    const sql = { query: async (text, args = []) => (await db.query(text, args)).rows };
     const migrations = new URL('../../backend/migrations/', import.meta.url);
     for (const file of (await readdir(migrations)).filter(file => file.endsWith('.sql')).sort()) await sql.query(await readFile(new URL(file, migrations), 'utf8'));
     await sql.query("INSERT INTO polling_profiles VALUES ('P0',1)");
@@ -135,8 +138,11 @@ test('PostgreSQL funding search resolves Chinese brand, English brand and legal 
     await sql.query("UPDATE sources SET verified=false,verification_status='rejected' WHERE id=$1", [source]);
     assert.equal((await apiRead('/api/records', { ...params, q: 'Vitaura' }, sql)).total, 0);
   } finally {
-    if (pool) await pool.end();
-    if (created) await control.query(`DROP DATABASE "${databaseName}" WITH (FORCE)`);
-    await control.end();
+    try {
+      await db?.end();
+      if (created) await control.query(`DROP DATABASE "${databaseName}"`);
+    } finally {
+      await control.end();
+    }
   }
 });
