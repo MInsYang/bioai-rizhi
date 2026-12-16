@@ -8,7 +8,7 @@ def dispatch(scheduled_at=None,source_id=None):
     created=[]
     with connection() as conn:
         rows=conn.execute('''SELECT s.id,p.ttl_hours FROM sources s JOIN polling_profiles p ON p.id=s.poll_profile
-          WHERE (%s::uuid IS NULL OR s.id=%s::uuid) AND s.enabled AND s.adapter<>'unsupported' AND (s.verified OR s.adapter='discover') AND s.next_poll_at<=now()
+          WHERE (%s::uuid IS NULL OR s.id=%s::uuid) AND s.enabled AND s.adapter NOT IN ('unsupported','youtube_websub') AND (s.verified OR s.adapter='discover') AND s.next_poll_at<=now()
           AND NOT EXISTS(SELECT 1 FROM ingestion_jobs j WHERE j.source_id=s.id AND j.status IN ('queued','retry','running'))
           ORDER BY s.next_poll_at LIMIT 500 FOR UPDATE OF s SKIP LOCKED''',(source_id,source_id)).fetchall()
         for s in rows:
@@ -29,7 +29,7 @@ def claim(worker_id,source_id=None):
             conn.execute("UPDATE sources SET consecutive_failures=consecutive_failures+1,last_error='Worker lease expired' WHERE id=%s",(j['source_id'],))
         j=conn.execute('''SELECT j.* FROM ingestion_jobs j JOIN sources s ON s.id=j.source_id
           WHERE (%s::uuid IS NULL OR j.source_id=%s::uuid) AND j.status IN ('queued','retry') AND j.available_at<=now() AND j.attempts<j.max_attempts
-          AND s.enabled AND (s.verified OR s.adapter='discover') AND s.adapter<>'unsupported'
+          AND s.enabled AND (s.verified OR s.adapter='discover') AND s.adapter NOT IN ('unsupported','youtube_websub')
           ORDER BY j.available_at,j.created_at LIMIT 1 FOR UPDATE OF j SKIP LOCKED''',(source_id,source_id)).fetchone()
         if not j:return None
         token=uuid.uuid4()

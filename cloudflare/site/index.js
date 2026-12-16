@@ -1,6 +1,7 @@
 import { database } from './db.js';
 import { apiRead, handleApi } from './api.js';
 import { dispatch, consume } from './ingestion.js';
+import { renewChannels, youtubeCallback } from './youtube.js';
 import { handleMcp } from './mcp.js';
 import { publication } from './publication.js';
 import { candidateApi } from './candidates.js';
@@ -45,6 +46,7 @@ export function createWorker(dbFactory=database) {
         // Static assets do not need a database connection.
         if(!path.startsWith('/api/') && !path.startsWith('/internal/') && path!='/mcp' && path!='/health' && !['/','/feed.xml','/robots.txt','/llms.txt','/sitemap.xml','/connect','/guides','/briefings'].includes(path) && !/^\/(topics|companies|records|events|digest|guides|sitemaps)\//.test(path))return secure(await env.ASSETS.fetch(request));
         if(path==='/api/config')return json({version:'3.3.0',github_url:env.GITHUB_URL || null,cadence_hours:1,daily_digest_time:'08:00',timezone:'Asia/Shanghai',mcp_url:(env.SITE_ORIGIN || url.origin)+'/mcp'});
+        if(path.startsWith('/api/youtube/'))return secure(await youtubeCallback(request,env,dbFactory(env)));
         if(path==='/api/telemetry')return secure(await handleTelemetry(request,env,()=>dbFactory(env)));
         const sql=dbFactory(env), read=(p,params={})=>apiRead(p,params,sql);
         if(path.startsWith('/api/admin/candidates')) {
@@ -57,6 +59,7 @@ export function createWorker(dbFactory=database) {
           const rows=await sql.query('SELECT 1 AS ok');
           return json({database:rows[0].ok,version:'3.3.0',runtime:'cloudflare',cadence_hours:1});
         }
+        if(path==='/internal/youtube' && request.method==='POST')return json(await renewChannels(sql,env));
         if(path==='/internal/dispatch' && request.method==='POST')return json(await dispatch(sql,env.INGEST_QUEUE,Date.now(),'manual'));
         if(path==='/internal/digest' && request.method==='POST')return json((await sql.query('SELECT generate_daily_digest(now()) AS digest'))[0]);
         if(path.startsWith('/internal/'))return json({detail:'Not found'},404);
@@ -83,6 +86,7 @@ export function createWorker(dbFactory=database) {
       }
       else {
         ctx.waitUntil(dispatch(sql,env.INGEST_QUEUE,controller.scheduledTime));
+        if(env.WEBSUB_SIGNING_KEY)ctx.waitUntil(renewChannels(sql,env));
         ctx.waitUntil(sql.query('SELECT propose_industry_candidates()'));
         // Retry the immutable daily selection on hourly ticks if 08:00 invocation failed.
         ctx.waitUntil(sql.query('SELECT generate_daily_digest($1::timestamptz)',[new Date(controller.scheduledTime).toISOString()]));

@@ -35,9 +35,9 @@ export const TOOL_SCHEMAS = Object.freeze({
     academic: z.enum(["all", "academic", "industry"]).default("all"),
     journal_tier: z.enum(["selected", "all"]).default("selected"),
     company: slug.optional(),
-    source: slug.optional().describe('Exact source registry key. The approved Iambic company/source directory includes index entries and historical text.'),
+    source: slug.optional().describe('Exact source registry key. A reviewed company or source directory includes index entries and historical text.'),
     collection_mode: z.enum(['index_metadata','existing']).optional().describe('index_metadata selects title/date/link-only records; existing excludes them. Unmarked historical records have unknown content completeness.'),
-    focused: z.boolean().optional().describe('Optional explicit topic-scope gate. Omit to preserve the API default; true also filters the Iambic directory by its real classification.'),
+    focused: z.boolean().optional().describe('Optional explicit topic-scope gate. Omit to preserve the API default; true also filters a reviewed official directory by its real classification.'),
     days: z.number().int().min(0).max(3660).default(30),
     ...pageFields,
   }).strict(),
@@ -295,7 +295,7 @@ export function createBioAiServer(apiRead, origin, observeExecution) {
     return output;
   });
 
-  register("search_resources", "Search BioAI resources", "Search stored public research abstracts and industry source records by keywords, topic, academic/industry category and time window. days=0 searches all stored dates. The approved Iambic company/source directory also exposes official index metadata; index_metadata records contain title/date/link only and have no abstract or full text. Historical stored text is preserved. These are source records, not editor-reviewed news.", resourceListSchema, async (args) => {
+  register("search_resources", "Search BioAI resources", "Search stored public research abstracts and industry source records by keywords, topic, academic/industry category and time window. days=0 searches all stored dates. A reviewed company or source directory also exposes official index metadata; index_metadata records contain title/date/link only and have no abstract or full text. Historical stored text is preserved. These are source records, not editor-reviewed news.", resourceListSchema, async (args) => {
     const params = { q: args.query, days: args.days, limit: args.limit, offset: args.offset, journal_tier: args.journal_tier };
     if (args.topic) params.topic = args.topic;
     if (args.company) params.company = args.company;
@@ -353,6 +353,7 @@ export function createBioAiServer(apiRead, origin, observeExecution) {
       e.review_status === "approved" && count(e.evidence_count) !== null && count(e.evidence_count) >= 1);
     return { data: {
       ...companySummary(row, origin),
+      description: text(row.notes,1200),
       aliases: Array.isArray(row.alias_records) ? row.alias_records.slice(0, 40).map((a) => ({
         alias: text(a.alias, 300), alias_type: text(a.alias_type, 100), verification_status: text(a.verification_status, 100),
         valid_from: iso(a.valid_from), valid_to: iso(a.valid_to),

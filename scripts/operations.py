@@ -83,13 +83,17 @@ def health(report):
             age = (now - recent).total_seconds() / 3600 if recent else None
             if age is None or age > 3:
                 problems.append('hourly_scheduler_stale')
-            sources = connection.execute("""SELECT registry_key,name,consecutive_failures,last_success_at
-                FROM sources WHERE enabled AND verified AND config->>'cloud_runtime_enabled'='true'""").fetchall()
+            sources = connection.execute("""SELECT registry_key,name,consecutive_failures,last_success_at,
+                adapter='youtube_websub' AS push, (config->>'lease_until')::timestamptz AS lease_until
+                FROM sources WHERE enabled AND verified AND (config->>'cloud_runtime_enabled'='true'
+                OR (adapter='youtube_websub' AND (created_at<now()-interval '24 hours' OR config ? 'lease_until')))""").fetchall()
             sources_enabled = len(sources)
             warnings = [{'source': row[0] or row[1], 'failures': row[2]} for row in sources if row[2] > 0]
-            no_success = [row[0] or row[1] for row in sources if row[3] is None]
+            no_success = [row[0] or row[1] for row in sources if not row[4] and row[3] is None]
+            if any(row[4] and (not row[5] or row[5] <= now) for row in sources):
+                problems.append('youtube_subscription_missing_or_expired')
             stale = [row[0] or row[1] for row in sources
-                     if row[3] is not None and (now - row[3]).total_seconds() > 172800]
+                     if not row[4] and row[3] is not None and (now - row[3]).total_seconds() > 172800]
             if no_success:
                 problems.append('sources_without_success_record')
             if stale:

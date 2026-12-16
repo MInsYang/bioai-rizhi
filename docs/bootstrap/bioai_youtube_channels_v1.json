@@ -1,0 +1,305 @@
+{
+  "version": "youtube-2026-12-v1",
+  "channels": [
+    {
+      "company_slug": "amgen",
+      "url": "https://www.youtube.com/user/Amgen",
+      "channel_id": "UCDCWgYMRqAQL8uqghy328-g",
+      "observed_at": "2026-12-16T09:56:16.141881+00:00",
+      "title": "Amgen",
+      "channel_url": "https://www.youtube.com/channel/UCDCWgYMRqAQL8uqghy328-g",
+      "homepage": "https://www.amgen.com/",
+      "page_sha256": "8763c6c5fd575fcd6182ad9dd6b4163fb95fc1714999d03b901abd822c5447e6"
+    },
+    {
+      "company_slug": "benchsci",
+      "url": "https://www.youtube.com/@BenchSci",
+      "channel_id": "UCLWLNk6VrkHZvyO42AKZtSw",
+      "observed_at": "2026-12-16T09:56:20.775134+00:00",
+      "title": "BenchSci",
+      "channel_url": "https://www.youtube.com/channel/UCLWLNk6VrkHZvyO42AKZtSw",
+      "homepage": "https://www.benchsci.com/",
+      "page_sha256": "0660a0622253f28eb87ef91218f9003ab90bc7d3455bb8b220d1eb629eb7d5d4"
+    },
+    {
+      "company_slug": "biontech",
+      "url": "https://www.youtube.com/@biontech2008",
+      "channel_id": "UCCsu_OJVnDAPzgpEoCif3iA",
+      "observed_at": "2026-12-16T09:56:24.520030+00:00",
+      "title": "BioNTech SE",
+      "channel_url": "https://www.youtube.com/channel/UCCsu_OJVnDAPzgpEoCif3iA",
+      "homepage": "https://www.biontech.com/int/en/home.html",
+      "page_sha256": "86e7ccc0bba78e98208868ac6b891fc985e998baa43749671788578993c78863"
+    },
+    {
+      "company_slug": "bruker-spatial-biology",
+      "url": "https://www.youtube.com/@brukerspatial",
+      "channel_id": "UC7NMzjti9b4JG-NJZ7X99_w",
+      "observed_at": "2026-12-16T09:56:28.466456+00:00",
+      "title": "Bruker Spatial Biology",
+      "channel_url": "https://www.youtube.com/channel/UC7NMzjti9b4JG-NJZ7X99_w",
+      "homepage": "https://brukerspatialbiology.com/",
+      "page_sha256": "45d1ceb65d8171ba2e600d3f91c564abf0012e94d1717241aea114820028cf60"
+    },
+    {
+      "company_slug": "element-biosciences",
+      "url": "https://www.youtube.com/@elembio",
+      "channel_id": "UC1cnqPvB6guNuI4ymTVC24g",
+      "observed_at": "2026-12-16T09:56:32.963100+00:00",
+      "title": "Element Biosciences",
+      "channel_url": "https://www.youtube.com/channel/UC1cnqPvB6guNuI4ymTVC24g",
+      "homepage": "https://www.elementbiosciences.com/",
+      "page_sha256": "9aafaea11095d843e5c9e99794040139ee8b3e1201817248b297719eb20ec9b9"
+    },
+    {
+      "company_slug": "emulate",
+      "url": "https://www.youtube.com/@emulateinc",
+      "channel_id": "UCuymQ0X0gzNMYwgjeev8Qjg",
+      "observed_at": "2026-12-16T09:56:36.573424+00:00",
+      "title": "Emulate, Inc.",
+      "channel_url": "https://www.youtube.com/channel/UCuymQ0X0gzNMYwgjeev8Qjg",
+      "homepage": "https://emulatebio.com/",
+      "page_sha256": "d11e13758c6ada9a0285bb089714a487326d905b758ea8a0f7beb411cdc806de"
+    },
+    {
+      "company_slug": "formation-bio",
+      "url": "https://www.youtube.com/@FormationBio",
+      "channel_id": "UCChYq8_Js0hpIWqWxcGwDgw",
+      "observed_at": "2026-12-16T09:56:41.544891+00:00",
+      "title": "Formation Bio",
+      "channel_url": "https://www.youtube.com/channel/UCChYq8_Js0hpIWqWxcGwDgw",
+      "homepage": "https://www.formation.bio/",
+      "page_sha256": "bf0ec53416d14d67fdb523fc31ce0a551654c2289a11f5b0ec0baca596b96558"
+    },
+    {
+      "company_slug": "generate-biomedicines",
+      "url": "https://www.youtube.com/@GenerateBiomedicines",
+      "channel_id": "UCOrjVqdtkrxDy4MHX5WEVGA",
+      "observed_at": "2026-12-16T09:56:47.860893+00:00",
+      "title": "Generate:Biomedicines ",
+      "channel_url": "https://www.youtube.com/channel/UCOrjVqdtkrxDy4MHX5WEVGA",
+      "homepage": "https://generatebiomedicines.com/",
+      "page_sha256": "27cf19ef40c3467064228ba90636515af7a6e58958eed83fc0a1b905b137e3e4"
+    },
+    {
+      "company_slug": "gilead-sciences",
+      "url": "https://www.youtube.com/channel/UCNSt7PtsfNGbezR9hmvRI1w",
+      "channel_id": "UCNSt7PtsfNGbezR9hmvRI1w",
+      "observed_at": "2026-12-16T09:56:52.359268+00:00",
+      "title": "Gilead Sciences",
+      "channel_url": "https://www.youtube.com/channel/UCNSt7PtsfNGbezR9hmvRI1w",
+      "homepage": "https://www.gilead.com/",
+      "page_sha256": "f32a0f4f811c0c7217027b3b41b609adc03df6725654ce17c2cebe24575b268b"
+    },
+    {
+      "company_slug": "immunai",
+      "url": "https://www.youtube.com/channel/UC4RFLZLSaNvIkbgyJY2hncw",
+      "channel_id": "UC4RFLZLSaNvIkbgyJY2hncw",
+      "observed_at": "2026-12-16T09:56:55.955075+00:00",
+      "title": "Immunai",
+      "channel_url": "https://www.youtube.com/channel/UC4RFLZLSaNvIkbgyJY2hncw",
+      "homepage": "https://www.immunai.com/",
+      "page_sha256": "f57819c9a8a58c2aadaf793710642786c374a82cb2a290baa778fc0bb6270772"
+    },
+    {
+      "company_slug": "insilico-medicine",
+      "url": "https://www.youtube.com/c/InsilicoMedicine",
+      "channel_id": "UCdOEPN17winJ-PlXYukXwNA",
+      "observed_at": "2026-12-16T09:57:00.887445+00:00",
+      "title": "Insilico Medicine",
+      "channel_url": "https://www.youtube.com/channel/UCdOEPN17winJ-PlXYukXwNA",
+      "homepage": "https://insilico.com/",
+      "page_sha256": "7674f9eed731b543c67f9325fb24ee6ab677db7d90f0071c2ad6c2a9bb60b18a"
+    },
+    {
+      "company_slug": "legend-biotech",
+      "url": "https://www.youtube.com/@LegendBiotech",
+      "channel_id": "UC0E2IKbXdQqyKk2aFuNxbZg",
+      "observed_at": "2026-12-16T09:57:04.340099+00:00",
+      "title": "Legend Biotech",
+      "channel_url": "https://www.youtube.com/channel/UC0E2IKbXdQqyKk2aFuNxbZg",
+      "homepage": "https://legendbiotech.com/",
+      "page_sha256": "962c14298a4d41cf82f7161bbdf8804f9dad230cf3b38302104103d71af9c906"
+    },
+    {
+      "company_slug": "merck-co",
+      "url": "https://www.youtube.com/user/Merck",
+      "channel_id": "UCvsS9VxRV6MrCpfcgYQbWlw",
+      "observed_at": "2026-12-16T09:57:09.485912+00:00",
+      "title": "Merck",
+      "channel_url": "https://www.youtube.com/channel/UCvsS9VxRV6MrCpfcgYQbWlw",
+      "homepage": "https://www.merck.com/",
+      "page_sha256": "1681536c19257306df61ef964ce7f04f51de58541dffb3fd339b822ee75eff99"
+    },
+    {
+      "company_slug": "mgi-tech",
+      "url": "https://www.youtube.com/c/MGIInternational",
+      "channel_id": "UCKKPhGZqnAapvrt-RZ3kwig",
+      "observed_at": "2026-12-16T09:57:15.380929+00:00",
+      "title": "MGI",
+      "channel_url": "https://www.youtube.com/channel/UCKKPhGZqnAapvrt-RZ3kwig",
+      "homepage": "https://global-mgitech.com/",
+      "page_sha256": "f9aa47319158ce6f34b5c8e40527595fa3db8816cc560da1569ec610235a97ce"
+    },
+    {
+      "company_slug": "mimetas",
+      "url": "https://www.youtube.com/c/Mimetas",
+      "channel_id": "UCff-8B1GSNVSgUgn19iv3Vg",
+      "observed_at": "2026-12-16T09:57:18.933809+00:00",
+      "title": "MIMETAS - Human Tissue Models for Better Therapies",
+      "channel_url": "https://www.youtube.com/channel/UCff-8B1GSNVSgUgn19iv3Vg",
+      "homepage": "https://www.mimetas.com/",
+      "page_sha256": "c2513e3def1c78e97b0a04e702d880c0bba65b1fdfde1e568a9554f3c647cd92"
+    },
+    {
+      "company_slug": "mission-bio",
+      "url": "https://www.youtube.com/channel/UC3xFKde4blclowu-FbYMFeA",
+      "channel_id": "UC3xFKde4blclowu-FbYMFeA",
+      "observed_at": "2026-12-16T09:57:22.554254+00:00",
+      "title": "Mission Bio",
+      "channel_url": "https://www.youtube.com/channel/UC3xFKde4blclowu-FbYMFeA",
+      "homepage": "https://www.missionbio.com/",
+      "page_sha256": "8a15b6742b9b6b6a526940dfe41aef79d1054fb3dfd23ad524c6a70b0411dce5"
+    },
+    {
+      "company_slug": "novartis",
+      "url": "https://www.youtube.com/user/novartis",
+      "channel_id": "UCSg28bDoEVjVegY4-htQM7A",
+      "observed_at": "2026-12-16T09:57:26.300425+00:00",
+      "title": "Novartis",
+      "channel_url": "https://www.youtube.com/channel/UCSg28bDoEVjVegY4-htQM7A",
+      "homepage": "https://www.novartis.com/",
+      "page_sha256": "819e51e3992abe20492bcdeb604563a2957771fe88a908f5c760af6cee0b8484"
+    },
+    {
+      "company_slug": "novo-nordisk",
+      "url": "https://www.youtube.com/user/novonordisk",
+      "channel_id": "UCkWQnCHTXo1BrWm4QM8BIWQ",
+      "observed_at": "2026-12-16T09:57:30.743131+00:00",
+      "title": "Novo Nordisk",
+      "channel_url": "https://www.youtube.com/channel/UCkWQnCHTXo1BrWm4QM8BIWQ",
+      "homepage": "https://www.novonordisk.com/",
+      "page_sha256": "d108c6cf83ee12f34d2f1c0b690f9d127fbf2d5f779397dae74e118517e7ff5f"
+    },
+    {
+      "company_slug": "olink-proteomics",
+      "url": "https://www.youtube.com/@olinkproteomics",
+      "channel_id": "UCwePTCex7jAcDl75drp41RQ",
+      "observed_at": "2026-12-16T09:57:34.746208+00:00",
+      "title": "Olink Proteomics, part of Thermo Fisher Scientific",
+      "channel_url": "https://www.youtube.com/channel/UCwePTCex7jAcDl75drp41RQ",
+      "homepage": "https://olink.com/",
+      "page_sha256": "f00794fde942653d7d0b8033f73336f8579ef335406f3f9fa69c5d613ad5fee1"
+    },
+    {
+      "company_slug": "owkin",
+      "url": "https://www.youtube.com/@OwkinScience",
+      "channel_id": "UCtJc2QdEu_A5NzId9GBOpEQ",
+      "observed_at": "2026-12-16T09:57:38.815592+00:00",
+      "title": "Owkin",
+      "channel_url": "https://www.youtube.com/channel/UCtJc2QdEu_A5NzId9GBOpEQ",
+      "homepage": "https://www.owkin.com/",
+      "page_sha256": "0b19461dfcd4ada4170831072abe6517cbe2075ac41a355ca202ae3afb159936"
+    },
+    {
+      "company_slug": "oxford-nanopore-technologies",
+      "url": "https://www.youtube.com/channel/UC5yMlYjHSgFfZ37LYq-dzig",
+      "channel_id": "UC5yMlYjHSgFfZ37LYq-dzig",
+      "observed_at": "2026-12-16T09:57:44.051106+00:00",
+      "title": "Oxford Nanopore Technologies",
+      "channel_url": "https://www.youtube.com/channel/UC5yMlYjHSgFfZ37LYq-dzig",
+      "homepage": "https://nanoporetech.com/",
+      "page_sha256": "f9e4bc8e4e9ac55b0cbae872e6d87d78e1aa3c3ea697e7b44078a3f5c8f81619"
+    },
+    {
+      "company_slug": "pathai",
+      "url": "https://www.youtube.com/@Path_AI",
+      "channel_id": "UC-fn9WZPQTlTMgrID6rGf_Q",
+      "observed_at": "2026-12-16T09:57:47.987791+00:00",
+      "title": "PathAI",
+      "channel_url": "https://www.youtube.com/channel/UC-fn9WZPQTlTMgrID6rGf_Q",
+      "homepage": "https://www.pathai.com/",
+      "page_sha256": "7afd349d50f90b34d5b4f8414112541a342347b70b3a7b74ba0df515a4861b07"
+    },
+    {
+      "company_slug": "profluent",
+      "url": "https://www.youtube.com/@Profluent-Bio",
+      "channel_id": "UCGubeRbYW3_xyqw1R6YXAcQ",
+      "observed_at": "2026-12-16T10:05:13.169606+00:00",
+      "title": "Profluent",
+      "channel_url": "https://www.youtube.com/channel/UCGubeRbYW3_xyqw1R6YXAcQ",
+      "homepage": "https://www.profluent.bio/",
+      "page_sha256": "4524b0a0d67bb29051a3d44a75451ca4ce016dfad7bc36abbdf156421a12db9a"
+    },
+    {
+      "company_slug": "quantum-si",
+      "url": "https://www.youtube.com/channel/UCMwCU-1Qw093XKXcPI9yc4Q",
+      "channel_id": "UCMwCU-1Qw093XKXcPI9yc4Q",
+      "observed_at": "2026-12-16T09:57:56.338208+00:00",
+      "title": "Quantum-Si",
+      "channel_url": "https://www.youtube.com/channel/UCMwCU-1Qw093XKXcPI9yc4Q",
+      "homepage": "https://www.quantum-si.com/",
+      "page_sha256": "966eb5a3c82ce5ae58bb089a142528e5b5d7fc97778fe5eb7e0d16825689c39d"
+    },
+    {
+      "company_slug": "recursion",
+      "url": "https://www.youtube.com/channel/UCXZs32Pik1MWsT9zLQ-K7iA",
+      "channel_id": "UCXZs32Pik1MWsT9zLQ-K7iA",
+      "observed_at": "2026-12-16T09:58:00.336532+00:00",
+      "title": "Recursion",
+      "channel_url": "https://www.youtube.com/channel/UCXZs32Pik1MWsT9zLQ-K7iA",
+      "homepage": "https://www.recursion.com/",
+      "page_sha256": "c21e74655ffe768774a3f595f40d967c2d217fde14bb055c395f0f8e0e3447c4"
+    },
+    {
+      "company_slug": "sanofi",
+      "url": "https://www.youtube.com/@sanofi",
+      "channel_id": "UCP-CyvGQF6BVCfKwXaNvORA",
+      "observed_at": "2026-12-16T09:58:04.991439+00:00",
+      "title": "Sanofi",
+      "channel_url": "https://www.youtube.com/channel/UCP-CyvGQF6BVCfKwXaNvORA",
+      "homepage": "https://www.sanofi.com/en",
+      "page_sha256": "af484a8d37d09b6cd63b482f2c3990695f2b140c6b6d9d3ebd84a2d1bb653434"
+    },
+    {
+      "company_slug": "seekgene",
+      "url": "https://www.youtube.com/@SeekGene",
+      "channel_id": "UCBBtpzcwM6rB0uzOrLMFNeg",
+      "observed_at": "2026-12-16T09:58:09.511621+00:00",
+      "title": "SeekGene BioSciences",
+      "channel_url": "https://www.youtube.com/channel/UCBBtpzcwM6rB0uzOrLMFNeg",
+      "homepage": "https://www.seekgene.com/",
+      "page_sha256": "b96d7068a76e0172512925c1ead1543241a9fc60e3c25c3649083730cb4a4c3e"
+    },
+    {
+      "company_slug": "tigermed",
+      "url": "https://www.youtube.com/channel/UCUI32N_MF-Q1seqJ4cIquTg",
+      "channel_id": "UCUI32N_MF-Q1seqJ4cIquTg",
+      "observed_at": "2026-12-16T09:58:13.199362+00:00",
+      "title": "Tigermed Group",
+      "channel_url": "https://www.youtube.com/channel/UCUI32N_MF-Q1seqJ4cIquTg",
+      "homepage": "https://www.tigermedgrp.com/en/homepage",
+      "page_sha256": "b1118f6b1c22bf591c19804833bfbf3ef0bbd38feb3a46d3199a97c4513373c3"
+    },
+    {
+      "company_slug": "vazyme-biotech",
+      "url": "https://www.youtube.com/c/Vazyme/",
+      "channel_id": "UC2Y8c3XE_tSE3vfAwFk7I3Q",
+      "observed_at": "2026-12-16T09:58:17.730684+00:00",
+      "title": "Vazyme",
+      "channel_url": "https://www.youtube.com/channel/UC2Y8c3XE_tSE3vfAwFk7I3Q",
+      "homepage": "https://www.vazymeglobal.com/",
+      "page_sha256": "6a7fab0d033b11dc9d8f8753632c54906c694bf6d1fbeb3db03b808dedee6eac"
+    },
+    {
+      "company_slug": "vizgen",
+      "url": "https://www.youtube.com/channel/UC1wSKpnIIT_FhqdZaZ8pcUQ",
+      "channel_id": "UC1wSKpnIIT_FhqdZaZ8pcUQ",
+      "observed_at": "2026-12-16T09:58:21.355027+00:00",
+      "title": "Vizgen",
+      "channel_url": "https://www.youtube.com/channel/UC1wSKpnIIT_FhqdZaZ8pcUQ",
+      "homepage": "https://vizgen.com/",
+      "page_sha256": "1484fef44a56ad59a580a51b94ea7bfc85d029d964e7a80ccbb54d80fe0950e8"
+    }
+  ]
+}

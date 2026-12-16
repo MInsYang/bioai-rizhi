@@ -1,0 +1,1981 @@
+{
+  "metadata": {
+    "version": "industry-extended-rss-2026-12-v1",
+    "generated_at": "2026-12-16T10:11:15.908635+00:00",
+    "company_count": 5,
+    "source_count": 16,
+    "candidate_count": 0,
+    "polling_profile": {
+      "id": "P0",
+      "ttl_hours": 1
+    },
+    "scope": "Incremental official RSS only; evidence captured read-only. Empty-body feed items are enumerated; no article fulltext, production DB, deployment, event approval or relationship mutation."
+  },
+  "companies": [
+    {
+      "slug": "biogeometry",
+      "name_en": "BioGeometry",
+      "name_zh": "百奥几何",
+      "aliases": [],
+      "official_website": "https://www.biogeom.com/zh/",
+      "track": "AI与模型数据",
+      "region": "中国",
+      "priority": "P0",
+      "status": "active",
+      "include_in_company_wall": true,
+      "focus": [
+        "分子基础模型",
+        "虚拟细胞",
+        "蛋白质设计"
+      ],
+      "notes": "以 GeoFlow 分子模型、GeoCell 虚拟细胞模型及自动化实验平台开展分子设计和药物研发。",
+      "identity_evidence": {
+        "url": "https://www.biogeom.com/zh/%e6%96%b0%e9%97%bb%e5%8a%a8%e6%80%81/",
+        "requested_url": "https://www.biogeom.com/zh/%e6%96%b0%e9%97%bb%e5%8a%a8%e6%80%81/",
+        "resolved_url": "https://www.biogeom.com/zh/%e6%96%b0%e9%97%bb%e5%8a%a8%e6%80%81/",
+        "observed_at": "2026-12-16T09:58:48.824853+00:00",
+        "http_status": 200,
+        "http_date": "Wed, 16 Dec 2026 09:58:49 GMT",
+        "body_sha256": "4ea2eb1e79397c5c04ab9aac663f58d8ce42f4bc12aadf6d12679c13aacb101d",
+        "bytes": 133403,
+        "body_path": "work/pair-live-2026-12-16/feeds/raw/3130041273ff9f17a48c.body",
+        "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+      }
+    },
+    {
+      "slug": "bit-bio",
+      "name_en": "bit.bio",
+      "name_zh": "",
+      "aliases": [],
+      "official_website": "https://www.bit.bio/",
+      "track": "生物医药",
+      "region": "英国",
+      "priority": "P0",
+      "status": "active",
+      "include_in_company_wall": true,
+      "focus": [
+        "iPSC细胞编程",
+        "疾病模型",
+        "药物发现"
+      ],
+      "notes": "开发经编程的人类 iPSC 衍生细胞，用于研究、疾病建模与药物发现。",
+      "identity_evidence": {
+        "url": "https://www.bit.bio/blog",
+        "requested_url": "https://www.bit.bio/blog",
+        "resolved_url": "https://www.bit.bio/blog",
+        "observed_at": "2026-12-16T09:58:52.481608+00:00",
+        "http_status": 200,
+        "http_date": "Wed, 16 Dec 2026 09:58:53 GMT",
+        "body_sha256": "36aeed4df38f43a99c9af4b473cdecd456113f5bd414d2aac2a7ab720ef90e72",
+        "bytes": 266710,
+        "body_path": "work/pair-live-2026-12-16/feeds/raw/c97d8d369f10e61979af.body",
+        "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+      }
+    },
+    {
+      "slug": "deepcell",
+      "name_en": "Deepcell",
+      "name_zh": "",
+      "aliases": [],
+      "official_website": "https://www.deepcell.com/",
+      "track": "AI与模型数据",
+      "region": "美国",
+      "priority": "P0",
+      "status": "active",
+      "include_in_company_wall": true,
+      "focus": [
+        "细胞图像基础模型",
+        "细胞表型",
+        "微流控"
+      ],
+      "notes": "结合 AI、高分辨率成像与微流控分析细胞身份和功能。",
+      "identity_evidence": {
+        "url": "https://www.deepcell.com/blog",
+        "requested_url": "https://www.deepcell.com/blog",
+        "resolved_url": "https://www.deepcell.com/blog",
+        "observed_at": "2026-12-16T09:58:59.613758+00:00",
+        "http_status": 200,
+        "http_date": "Wed, 16 Dec 2026 07:19:28 GMT",
+        "body_sha256": "213532cf2603a1eadfb837ad5d7332a57b2ef3f43d083ec281ed440e1c3e09c2",
+        "bytes": 180110,
+        "body_path": "work/pair-live-2026-12-16/feeds/raw/5f216a44383367bc16c7.body",
+        "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+      }
+    },
+    {
+      "slug": "hub-organoids",
+      "name_en": "HUB Organoids",
+      "name_zh": "",
+      "aliases": [],
+      "official_website": "https://www.huborganoids.nl/",
+      "track": "生物医药",
+      "region": "荷兰",
+      "priority": "P0",
+      "status": "active",
+      "include_in_company_wall": true,
+      "focus": [
+        "患者来源类器官",
+        "类器官药物筛选"
+      ],
+      "notes": "已并入 Merck KGaA, Darmstadt, Germany 的 Life Science 业务（美国及加拿大使用 MilliporeSigma 名称）；不是美国 Merck/MSD。官网公告称收购于 2024-12-23 完成；保留为历史及已并购实体，可通过包含历史的搜索查看。已核实 RSS 的最新文章日期为 2025-01-06，不能视为最新新闻。类器官业务不等于 AI 能力。",
+      "identity_evidence": {
+        "url": "https://blog.huborganoids.nl/",
+        "requested_url": "https://blog.huborganoids.nl/",
+        "resolved_url": "https://blog.huborganoids.nl/",
+        "observed_at": "2026-12-16T09:59:13.534375+00:00",
+        "http_status": 200,
+        "http_date": "Wed, 16 Dec 2026 09:59:14 GMT",
+        "body_sha256": "f3d41ee6da509ee7441f18fb085bb06a2d0fa43c75769dc1154974d274357028",
+        "bytes": 33847,
+        "body_path": "work/pair-live-2026-12-16/feeds/raw/50c5ce6c7f41b3ede503.body",
+        "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+      }
+    },
+    {
+      "slug": "k2-oncology",
+      "name_en": "K2 Oncology",
+      "name_zh": "科途医学",
+      "aliases": [
+        "北京科途医学科技有限公司"
+      ],
+      "official_website": "https://k2oncology.cn/",
+      "track": "生物医药",
+      "region": "中国",
+      "priority": "P0",
+      "status": "active",
+      "include_in_company_wall": true,
+      "focus": [
+        "肿瘤类器官",
+        "药物评价",
+        "类器官数据库"
+      ],
+      "notes": "提供肿瘤类器官模型、培养试剂及药物筛选和评价服务，官网列有 AI 个体化药物平台。",
+      "identity_evidence": {
+        "url": "https://k2oncology.cn/k2news/",
+        "requested_url": "https://k2oncology.cn/k2news/",
+        "resolved_url": "https://k2oncology.cn/k2news/",
+        "observed_at": "2026-12-16T09:59:23.178048+00:00",
+        "http_status": 200,
+        "http_date": "Sun, 22 Nov 2026 15:04:06 GMT",
+        "body_sha256": "962e075e92a8e9920f783b286c4824f1b9ad871adfc9f4dcf6f80a1805a402e7",
+        "bytes": 198786,
+        "body_path": "work/pair-live-2026-12-16/feeds/raw/ef64a6aa4353e979a4a6.body",
+        "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "registry_key": "biogeometry-official-rss",
+      "company_slug": "biogeometry",
+      "name": "BioGeometry official RSS",
+      "source_type": "rss",
+      "adapter": "rss",
+      "url": "https://www.biogeom.com/zh/feed/",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "official_feed_verified": true,
+        "allowed_hosts": [
+          "www.biogeom.com"
+        ],
+        "request_interval_seconds": 2,
+        "query_version": "industry-extended-rss-2026-12-v1",
+        "integration_status": "existing_rss_adapter",
+        "operational_status": "verified_feed_endpoint",
+        "company_identity": {
+          "canonical_slug": "biogeometry",
+          "official_website": "https://www.biogeom.com/zh/",
+          "evidence": {
+            "url": "https://www.biogeom.com/zh/%e6%96%b0%e9%97%bb%e5%8a%a8%e6%80%81/",
+            "requested_url": "https://www.biogeom.com/zh/%e6%96%b0%e9%97%bb%e5%8a%a8%e6%80%81/",
+            "resolved_url": "https://www.biogeom.com/zh/%e6%96%b0%e9%97%bb%e5%8a%a8%e6%80%81/",
+            "observed_at": "2026-12-16T09:58:48.824853+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 09:58:49 GMT",
+            "body_sha256": "4ea2eb1e79397c5c04ab9aac663f58d8ce42f4bc12aadf6d12679c13aacb101d",
+            "bytes": 133403,
+            "body_path": "work/pair-live-2026-12-16/feeds/raw/3130041273ff9f17a48c.body",
+            "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+          }
+        },
+        "provenance": {
+          "method": "official_column_feed_backlink",
+          "discovered_on": "https://www.biogeom.com/zh/%e6%96%b0%e9%97%bb%e5%8a%a8%e6%80%81/",
+          "chain": [
+            {
+              "url": "https://www.biogeom.com/zh/%e6%96%b0%e9%97%bb%e5%8a%a8%e6%80%81/",
+              "requested_url": "https://www.biogeom.com/zh/%e6%96%b0%e9%97%bb%e5%8a%a8%e6%80%81/",
+              "resolved_url": "https://www.biogeom.com/zh/%e6%96%b0%e9%97%bb%e5%8a%a8%e6%80%81/",
+              "observed_at": "2026-12-16T09:58:48.824853+00:00",
+              "http_status": 200,
+              "http_date": "Wed, 16 Dec 2026 09:58:49 GMT",
+              "body_sha256": "4ea2eb1e79397c5c04ab9aac663f58d8ce42f4bc12aadf6d12679c13aacb101d",
+              "bytes": 133403,
+              "body_path": "work/pair-live-2026-12-16/feeds/raw/3130041273ff9f17a48c.body",
+              "page_url": "https://www.biogeom.com/zh/%e6%96%b0%e9%97%bb%e5%8a%a8%e6%80%81/",
+              "href": "https://www.biogeom.com/zh/feed/",
+              "target_url": "https://www.biogeom.com/zh/feed/"
+            }
+          ],
+          "live_validated_at": "2026-12-16T10:00:10.968095+00:00"
+        },
+        "http_observation": {
+          "url": "https://www.biogeom.com/zh/feed/",
+          "requested_url": "https://www.biogeom.com/zh/feed/",
+          "resolved_url": "https://www.biogeom.com/zh/feed/",
+          "observed_at": "2026-12-16T10:00:10.968095+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 10:00:11 GMT",
+          "content_type": "application/rss+xml; charset=UTF-8",
+          "body_sha256": "a0cf9fa354edd39d05265c7513824322c5c0ab58f044af341d15b41fb4b444d0",
+          "bytes": 100309,
+          "redirects": [],
+          "body_path": "work/pair-live-2026-12-16/feeds/raw/b4af304acb4acc671d3f.body",
+          "format": "rss",
+          "item_count": 10,
+          "latest_article_published_at": "2026-11-17T11:14:27+00:00",
+          "latest_article_date_raw": "Tue, 17 Nov 2026 11:14:27 +0000",
+          "latest_article_url": "https://www.biogeom.com/zh/2026/11/17/geoflow-v4-%e5%8f%91%e5%b8%83%ef%bd%9c%e4%bb%8e%e8%83%bd%e7%bb%93%e5%90%88%e5%88%b0%e5%8f%af%e6%88%90%e8%8d%af%ef%bc%8c%e7%99%be%e5%a5%a5%e5%87%a0%e4%bd%95%e5%8f%91/",
+          "latest_article_title": "GeoFlow V4 发布｜从“能结合”到“可成药”，百奥几何发布新一代药物研发引擎"
+        },
+        "robots": {
+          "url": "https://www.biogeom.com/robots.txt",
+          "requested_url": "https://www.biogeom.com/robots.txt",
+          "resolved_url": "https://www.biogeom.com/robots.txt",
+          "observed_at": "2026-12-16T09:58:46.819941+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:58:47 GMT",
+          "content_type": "text/plain; charset=utf-8",
+          "body_sha256": "18812369e9f36565949847bded7b4530c0f02adfe85dafb537ca934d2968ffd5",
+          "bytes": 116,
+          "body": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\nSitemap: https://www.biogeom.com/wp-sitemap.xml\n",
+          "crawl_delay_seconds": 0,
+          "allowed_source": true
+        },
+        "feed_content_observation": {
+          "items_missing_body": 0,
+          "captured_item_count": 10,
+          "body_presence_not_guaranteed": false,
+          "fulltext_article_requests": 0
+        },
+        "runtime_replay": {
+          "slug": "biogeometry",
+          "url": "https://www.biogeom.com/zh/feed/",
+          "success": true,
+          "network_requests": 0,
+          "replayed_requests": 1,
+          "done": true,
+          "retrieved_total": 10,
+          "rejected_links": 0,
+          "matched_total": 7
+        },
+        "scope": "Publisher RSS title, date, canonical URL and feed-provided content only. No article fulltext was fetched. Current topical admission is measured separately; no event or relationship is approved."
+      }
+    },
+    {
+      "registry_key": "bit-bio-official-blog-rss",
+      "company_slug": "bit-bio",
+      "name": "bit.bio official blog RSS",
+      "source_type": "rss",
+      "adapter": "rss",
+      "url": "https://www.bit.bio/blog/rss.xml",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "official_feed_verified": true,
+        "allowed_hosts": [
+          "www.bit.bio"
+        ],
+        "request_interval_seconds": 2,
+        "query_version": "industry-extended-rss-2026-12-v1",
+        "integration_status": "existing_rss_adapter",
+        "operational_status": "verified_feed_endpoint",
+        "company_identity": {
+          "canonical_slug": "bit-bio",
+          "official_website": "https://www.bit.bio/",
+          "evidence": {
+            "url": "https://www.bit.bio/blog",
+            "requested_url": "https://www.bit.bio/blog",
+            "resolved_url": "https://www.bit.bio/blog",
+            "observed_at": "2026-12-16T09:58:52.481608+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 09:58:53 GMT",
+            "body_sha256": "36aeed4df38f43a99c9af4b473cdecd456113f5bd414d2aac2a7ab720ef90e72",
+            "bytes": 266710,
+            "body_path": "work/pair-live-2026-12-16/feeds/raw/c97d8d369f10e61979af.body",
+            "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+          }
+        },
+        "provenance": {
+          "method": "official_column_feed_backlink",
+          "discovered_on": "https://www.bit.bio/blog",
+          "chain": [
+            {
+              "url": "https://www.bit.bio/blog",
+              "requested_url": "https://www.bit.bio/blog",
+              "resolved_url": "https://www.bit.bio/blog",
+              "observed_at": "2026-12-16T09:58:52.481608+00:00",
+              "http_status": 200,
+              "http_date": "Wed, 16 Dec 2026 09:58:53 GMT",
+              "body_sha256": "36aeed4df38f43a99c9af4b473cdecd456113f5bd414d2aac2a7ab720ef90e72",
+              "bytes": 266710,
+              "body_path": "work/pair-live-2026-12-16/feeds/raw/c97d8d369f10e61979af.body",
+              "page_url": "https://www.bit.bio/blog",
+              "href": "https://www.bit.bio/blog/rss.xml",
+              "target_url": "https://www.bit.bio/blog/rss.xml"
+            }
+          ],
+          "live_validated_at": "2026-12-16T10:00:10.968497+00:00"
+        },
+        "http_observation": {
+          "url": "https://www.bit.bio/blog/rss.xml",
+          "requested_url": "https://www.bit.bio/blog/rss.xml",
+          "resolved_url": "https://www.bit.bio/blog/rss.xml",
+          "observed_at": "2026-12-16T10:00:10.968497+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 10:00:11 GMT",
+          "content_type": "text/xml; charset=UTF-8",
+          "body_sha256": "c44fd9a8c58672ba73d9cfe02435233be7011e61af6d65b5a263c12cd4f9e124",
+          "bytes": 53898,
+          "redirects": [],
+          "body_path": "work/pair-live-2026-12-16/feeds/raw/049fbb28f549a01b255e.body",
+          "format": "rss",
+          "item_count": 10,
+          "latest_article_published_at": "2026-11-27T11:29:43+00:00",
+          "latest_article_date_raw": "Fri, 27 Nov 2026 11:29:43 GMT",
+          "latest_article_url": "https://www.bit.bio/blog/human-first-toxicology-how-ipsc-derived-cells-are-reshaping-preclinical-safety",
+          "latest_article_title": "Human-first toxicology: How iPSC-derived cells are reshaping preclinical safety"
+        },
+        "robots": {
+          "url": "https://www.bit.bio/robots.txt",
+          "requested_url": "https://www.bit.bio/robots.txt",
+          "resolved_url": "https://www.bit.bio/robots.txt",
+          "observed_at": "2026-12-16T09:58:50.467496+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:58:51 GMT",
+          "content_type": "text/plain; charset=utf-8",
+          "body_sha256": "f5b0b47f59a910de8668000d17bc7173a2960b2004f281788cd314ac6b5a84d2",
+          "bytes": 228,
+          "body": "User-agent: *\nDisallow: /_hcms/preview/\nDisallow: /hs/manage-preferences/\nDisallow: /hs/preferences-center/\nDisallow: /*?*hs_preview=*\nDisallow: /*?*hsCacheBuster=*\n\nSitemap: https://www.bit.bio/hs/serverless/sitemap?action=xml\n",
+          "crawl_delay_seconds": 0,
+          "allowed_source": true
+        },
+        "feed_content_observation": {
+          "items_missing_body": 0,
+          "captured_item_count": 10,
+          "body_presence_not_guaranteed": false,
+          "fulltext_article_requests": 0
+        },
+        "runtime_replay": {
+          "slug": "bit-bio",
+          "url": "https://www.bit.bio/blog/rss.xml",
+          "success": true,
+          "network_requests": 0,
+          "replayed_requests": 1,
+          "done": true,
+          "retrieved_total": 10,
+          "rejected_links": 0,
+          "matched_total": 0
+        },
+        "scope": "Publisher RSS title, date, canonical URL and feed-provided content only. No article fulltext was fetched. Current topical admission is measured separately; no event or relationship is approved."
+      }
+    },
+    {
+      "registry_key": "bit-bio-official-news-rss",
+      "company_slug": "bit-bio",
+      "name": "bit.bio official news RSS",
+      "source_type": "rss",
+      "adapter": "rss",
+      "url": "https://www.bit.bio/news/rss.xml",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "official_feed_verified": true,
+        "allowed_hosts": [
+          "www.bit.bio"
+        ],
+        "request_interval_seconds": 2,
+        "query_version": "industry-extended-rss-2026-12-v1",
+        "integration_status": "existing_rss_adapter",
+        "operational_status": "verified_feed_endpoint",
+        "company_identity": {
+          "canonical_slug": "bit-bio",
+          "official_website": "https://www.bit.bio/",
+          "evidence": {
+            "url": "https://www.bit.bio/news",
+            "requested_url": "https://www.bit.bio/news",
+            "resolved_url": "https://www.bit.bio/news",
+            "observed_at": "2026-12-16T09:58:54.491648+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 09:58:55 GMT",
+            "body_sha256": "c0b3deee2789b7b2986593a4021b471fb66573fb6ef9e28fb22bb37e0cb79387",
+            "bytes": 266426,
+            "body_path": "work/pair-live-2026-12-16/feeds/raw/cc36c8565577de1a0f3f.body",
+            "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+          }
+        },
+        "provenance": {
+          "method": "official_column_feed_backlink",
+          "discovered_on": "https://www.bit.bio/news",
+          "chain": [
+            {
+              "url": "https://www.bit.bio/news",
+              "requested_url": "https://www.bit.bio/news",
+              "resolved_url": "https://www.bit.bio/news",
+              "observed_at": "2026-12-16T09:58:54.491648+00:00",
+              "http_status": 200,
+              "http_date": "Wed, 16 Dec 2026 09:58:55 GMT",
+              "body_sha256": "c0b3deee2789b7b2986593a4021b471fb66573fb6ef9e28fb22bb37e0cb79387",
+              "bytes": 266426,
+              "body_path": "work/pair-live-2026-12-16/feeds/raw/cc36c8565577de1a0f3f.body",
+              "page_url": "https://www.bit.bio/news",
+              "href": "https://www.bit.bio/news/rss.xml",
+              "target_url": "https://www.bit.bio/news/rss.xml"
+            }
+          ],
+          "live_validated_at": "2026-12-16T10:00:12.969537+00:00"
+        },
+        "http_observation": {
+          "url": "https://www.bit.bio/news/rss.xml",
+          "requested_url": "https://www.bit.bio/news/rss.xml",
+          "resolved_url": "https://www.bit.bio/news/rss.xml",
+          "observed_at": "2026-12-16T10:00:12.969537+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 10:00:13 GMT",
+          "content_type": "text/xml; charset=UTF-8",
+          "body_sha256": "178d843cb6af6e8168ef0f92c722490c1893b33b8411a853cca100f5043acc80",
+          "bytes": 32144,
+          "redirects": [],
+          "body_path": "work/pair-live-2026-12-16/feeds/raw/2fd75ce9dc1ac08aaa6c.body",
+          "format": "rss",
+          "item_count": 10,
+          "latest_article_published_at": "2026-12-01T10:42:41+00:00",
+          "latest_article_date_raw": "Tue, 01 Dec 2026 10:42:41 GMT",
+          "latest_article_url": "https://www.bit.bio/news/saguaro-biosciences-and-bit.bio-partner-to-build-the-first-live-cell-drug-response-dataset-in-human-neurons",
+          "latest_article_title": "Saguaro Biosciences and bit.bio partner to build the first live-cell drug-response dataset in human neurons"
+        },
+        "robots": {
+          "url": "https://www.bit.bio/robots.txt",
+          "requested_url": "https://www.bit.bio/robots.txt",
+          "resolved_url": "https://www.bit.bio/robots.txt",
+          "observed_at": "2026-12-16T09:58:50.467496+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:58:51 GMT",
+          "content_type": "text/plain; charset=utf-8",
+          "body_sha256": "f5b0b47f59a910de8668000d17bc7173a2960b2004f281788cd314ac6b5a84d2",
+          "bytes": 228,
+          "body": "User-agent: *\nDisallow: /_hcms/preview/\nDisallow: /hs/manage-preferences/\nDisallow: /hs/preferences-center/\nDisallow: /*?*hs_preview=*\nDisallow: /*?*hsCacheBuster=*\n\nSitemap: https://www.bit.bio/hs/serverless/sitemap?action=xml\n",
+          "crawl_delay_seconds": 0,
+          "allowed_source": true
+        },
+        "feed_content_observation": {
+          "items_missing_body": 2,
+          "captured_item_count": 10,
+          "body_presence_not_guaranteed": true,
+          "fulltext_article_requests": 0
+        },
+        "runtime_replay": {
+          "slug": "bit-bio",
+          "url": "https://www.bit.bio/news/rss.xml",
+          "success": true,
+          "network_requests": 0,
+          "replayed_requests": 1,
+          "done": true,
+          "retrieved_total": 10,
+          "rejected_links": 0,
+          "matched_total": 2
+        },
+        "scope": "Publisher RSS title, date, canonical URL and feed-provided content only. No article fulltext was fetched. Current topical admission is measured separately; no event or relationship is approved.",
+        "collection_mode": "index_metadata",
+        "official_index_verified": true,
+        "collection_mode_review": {
+          "decision": "approved_index_metadata",
+          "index_url": "https://www.bit.bio/news/rss.xml",
+          "content_level": "index_metadata",
+          "fulltext_status": "not_fetched",
+          "reviewed_on": "2026-12-16",
+          "scope": "This feed includes titles without article bodies. Collect titles, verified URLs and stated dates only.",
+          "validated_index_sha256": "178d843cb6af6e8168ef0f92c722490c1893b33b8411a853cca100f5043acc80"
+        }
+      }
+    },
+    {
+      "registry_key": "deepcell-official-blog-rss",
+      "company_slug": "deepcell",
+      "name": "Deepcell official blog RSS",
+      "source_type": "rss",
+      "adapter": "rss",
+      "url": "https://www.deepcell.com/blog?format=rss",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "official_feed_verified": true,
+        "allowed_hosts": [
+          "www.deepcell.com"
+        ],
+        "request_interval_seconds": 2,
+        "query_version": "industry-extended-rss-2026-12-v1",
+        "integration_status": "existing_rss_adapter",
+        "operational_status": "verified_feed_endpoint",
+        "company_identity": {
+          "canonical_slug": "deepcell",
+          "official_website": "https://www.deepcell.com/",
+          "evidence": {
+            "url": "https://www.deepcell.com/blog",
+            "requested_url": "https://www.deepcell.com/blog",
+            "resolved_url": "https://www.deepcell.com/blog",
+            "observed_at": "2026-12-16T09:58:59.613758+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 07:19:28 GMT",
+            "body_sha256": "213532cf2603a1eadfb837ad5d7332a57b2ef3f43d083ec281ed440e1c3e09c2",
+            "bytes": 180110,
+            "body_path": "work/pair-live-2026-12-16/feeds/raw/5f216a44383367bc16c7.body",
+            "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+          }
+        },
+        "provenance": {
+          "method": "official_column_feed_backlink",
+          "discovered_on": "https://www.deepcell.com/blog",
+          "chain": [
+            {
+              "url": "https://www.deepcell.com/blog",
+              "requested_url": "https://www.deepcell.com/blog",
+              "resolved_url": "https://www.deepcell.com/blog",
+              "observed_at": "2026-12-16T09:58:59.613758+00:00",
+              "http_status": 200,
+              "http_date": "Wed, 16 Dec 2026 07:19:28 GMT",
+              "body_sha256": "213532cf2603a1eadfb837ad5d7332a57b2ef3f43d083ec281ed440e1c3e09c2",
+              "bytes": 180110,
+              "body_path": "work/pair-live-2026-12-16/feeds/raw/5f216a44383367bc16c7.body",
+              "page_url": "https://www.deepcell.com/blog",
+              "href": "https://www.deepcell.com/blog?format=rss",
+              "target_url": "https://www.deepcell.com/blog?format=rss"
+            }
+          ],
+          "live_validated_at": "2026-12-16T10:00:11.477199+00:00"
+        },
+        "http_observation": {
+          "url": "https://www.deepcell.com/blog?format=rss",
+          "requested_url": "https://www.deepcell.com/blog?format=rss",
+          "resolved_url": "https://www.deepcell.com/blog?format=rss",
+          "observed_at": "2026-12-16T10:00:11.477199+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 10:00:12 GMT",
+          "content_type": "application/rss+xml; charset=UTF-8",
+          "body_sha256": "b19d821dacbded2c0f0cee60575309fbf00b7f7f730503eeeaa84de982d15cab",
+          "bytes": 114598,
+          "redirects": [],
+          "body_path": "work/pair-live-2026-12-16/feeds/raw/14852c4184ac2ea59b02.body",
+          "format": "rss",
+          "item_count": 7,
+          "latest_article_published_at": "2026-12-03T20:53:03+00:00",
+          "latest_article_date_raw": "Thu, 03 Dec 2026 20:53:03 +0000",
+          "latest_article_url": "https://www.deepcell.com/blog/the-midden-and-the-medical-record",
+          "latest_article_title": "The midden and the medical record"
+        },
+        "robots": {
+          "url": "https://www.deepcell.com/robots.txt",
+          "requested_url": "https://www.deepcell.com/robots.txt",
+          "resolved_url": "https://www.deepcell.com/robots.txt",
+          "observed_at": "2026-12-16T09:58:57.612353+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 07:40:03 GMT",
+          "content_type": "text/plain;charset=utf-8",
+          "body_sha256": "84abfbbace4393768d050c38c1ab576fdd3d9d624e25c3297aa2997d41b85439",
+          "bytes": 1507,
+          "body": "# Squarespace Robots Txt\n\nUser-agent: AI2Bot\nUser-agent: Ai2Bot-Dolma\nUser-agent: aiHitBot\nUser-agent: Amazonbot\nUser-agent: anthropic-ai\nUser-agent: Applebot-Extended\nUser-agent: Bytespider\nUser-agent: CCBot\nUser-agent: ClaudeBot\nUser-agent: cohere-ai\nUser-agent: cohere-training-data-crawler\nUser-agent: DuckAssistBot\nUser-agent: FacebookBot\nUser-agent: Google-Extended\nUser-agent: GoogleOther\nUser-agent: GoogleOther-Image\nUser-agent: GoogleOther-Video\nUser-agent: GPTBot\nUser-agent: img2dataset\nUser-agent: Meta-ExternalAgent\nUser-agent: MyCentralAIScraperBot\nUser-agent: omgili\nUser-agent: omgilibot\nUser-agent: Quora-Bot\nUser-agent: TikTokSpider\nUser-agent: YouBot\nUser-agent: AdsBot-Google\nUser-agent: AdsBot-Google-Mobile\nUser-agent: AdsBot-Google-Mobile-Apps\nUser-agent: *\nDisallow: /config\nDisallow: /search\nDisallow: /account$\nDisallow: /account/\nDisallow: /commerce/digital-download/\nDisallow: /api/\nAllow: /api/ui-extensions/\nDisallow: /static/\nDisallow:/*?author=*\nDisallow:/*&author=*\nDisallow:/*?tag=*\nDisallow:/*&tag=*\nDisallow:/*?month=*\nDisallow:/*&month=*\nDisallow:/*?view=*\nDisallow:/*&view=*\nDisallow:/*?format=json\nDisallow:/*&format=json\nDisallow:/*?format=page-context\nDisallow:/*&format=page-context\nDisallow:/*?format=main-content\nDisallow:/*&format=main-content\nDisallow:/*?format=json-pretty\nDisallow:/*&format=json-pretty\nDisallow:/*?format=ical\nDisallow:/*&format=ical\nDisallow:/*?reversePaginate=*\nDisallow:/*&reversePaginate=*\n\nSitemap: https://www.deepcell.com/sitemap.xml\n",
+          "crawl_delay_seconds": 0,
+          "allowed_source": true
+        },
+        "feed_content_observation": {
+          "items_missing_body": 0,
+          "captured_item_count": 7,
+          "body_presence_not_guaranteed": false,
+          "fulltext_article_requests": 0
+        },
+        "runtime_replay": {
+          "slug": "deepcell",
+          "url": "https://www.deepcell.com/blog?format=rss",
+          "success": true,
+          "network_requests": 0,
+          "replayed_requests": 1,
+          "done": true,
+          "retrieved_total": 7,
+          "rejected_links": 0,
+          "matched_total": 4
+        },
+        "scope": "Publisher RSS title, date, canonical URL and feed-provided content only. No article fulltext was fetched. Current topical admission is measured separately; no event or relationship is approved."
+      }
+    },
+    {
+      "registry_key": "deepcell-official-press-rss",
+      "company_slug": "deepcell",
+      "name": "Deepcell official press RSS",
+      "source_type": "rss",
+      "adapter": "rss",
+      "url": "https://www.deepcell.com/press-releases?format=rss",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "official_feed_verified": true,
+        "allowed_hosts": [
+          "www.deepcell.com"
+        ],
+        "request_interval_seconds": 2,
+        "query_version": "industry-extended-rss-2026-12-v1",
+        "integration_status": "existing_rss_adapter",
+        "operational_status": "verified_feed_endpoint",
+        "company_identity": {
+          "canonical_slug": "deepcell",
+          "official_website": "https://www.deepcell.com/",
+          "evidence": {
+            "url": "https://www.deepcell.com/press-releases",
+            "requested_url": "https://www.deepcell.com/press-releases",
+            "resolved_url": "https://www.deepcell.com/press-releases",
+            "observed_at": "2026-12-16T09:59:01.614357+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 09:13:24 GMT",
+            "body_sha256": "75912da58700f75db73b38b544ea41e1d6673f9e9201a6441ed367c7484a69da",
+            "bytes": 124959,
+            "body_path": "work/pair-live-2026-12-16/feeds/raw/82467efb7feaca08db8f.body",
+            "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+          }
+        },
+        "provenance": {
+          "method": "official_column_feed_backlink",
+          "discovered_on": "https://www.deepcell.com/press-releases",
+          "chain": [
+            {
+              "url": "https://www.deepcell.com/press-releases",
+              "requested_url": "https://www.deepcell.com/press-releases",
+              "resolved_url": "https://www.deepcell.com/press-releases",
+              "observed_at": "2026-12-16T09:59:01.614357+00:00",
+              "http_status": 200,
+              "http_date": "Wed, 16 Dec 2026 09:13:24 GMT",
+              "body_sha256": "75912da58700f75db73b38b544ea41e1d6673f9e9201a6441ed367c7484a69da",
+              "bytes": 124959,
+              "body_path": "work/pair-live-2026-12-16/feeds/raw/82467efb7feaca08db8f.body",
+              "page_url": "https://www.deepcell.com/press-releases",
+              "href": "https://www.deepcell.com/press-releases?format=rss",
+              "target_url": "https://www.deepcell.com/press-releases?format=rss"
+            }
+          ],
+          "live_validated_at": "2026-12-16T10:00:13.487238+00:00"
+        },
+        "http_observation": {
+          "url": "https://www.deepcell.com/press-releases?format=rss",
+          "requested_url": "https://www.deepcell.com/press-releases?format=rss",
+          "resolved_url": "https://www.deepcell.com/press-releases?format=rss",
+          "observed_at": "2026-12-16T10:00:13.487238+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 10:00:14 GMT",
+          "content_type": "application/rss+xml; charset=UTF-8",
+          "body_sha256": "d707a05dc493c8b6c18dc9ff363cd30b2c0fc2033cd5979d6182b844e2a84c03",
+          "bytes": 13061,
+          "redirects": [],
+          "body_path": "work/pair-live-2026-12-16/feeds/raw/bcc2346bf07907ad1075.body",
+          "format": "rss",
+          "item_count": 2,
+          "latest_article_published_at": "2026-08-20T14:37:31+00:00",
+          "latest_article_date_raw": "Thu, 20 Aug 2026 14:37:31 +0000",
+          "latest_article_url": "https://www.deepcell.com/press-releases/deepcell-announces-collaboration-with-gilead-sciences-to-co-develop-an-ai-foundation-model-for-cho-cell-line-development",
+          "latest_article_title": "Deepcell Announces Collaboration with Gilead Sciences to Co-Develop an AI Foundation Model for CHO Cell Line Development"
+        },
+        "robots": {
+          "url": "https://www.deepcell.com/robots.txt",
+          "requested_url": "https://www.deepcell.com/robots.txt",
+          "resolved_url": "https://www.deepcell.com/robots.txt",
+          "observed_at": "2026-12-16T09:58:57.612353+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 07:40:03 GMT",
+          "content_type": "text/plain;charset=utf-8",
+          "body_sha256": "84abfbbace4393768d050c38c1ab576fdd3d9d624e25c3297aa2997d41b85439",
+          "bytes": 1507,
+          "body": "# Squarespace Robots Txt\n\nUser-agent: AI2Bot\nUser-agent: Ai2Bot-Dolma\nUser-agent: aiHitBot\nUser-agent: Amazonbot\nUser-agent: anthropic-ai\nUser-agent: Applebot-Extended\nUser-agent: Bytespider\nUser-agent: CCBot\nUser-agent: ClaudeBot\nUser-agent: cohere-ai\nUser-agent: cohere-training-data-crawler\nUser-agent: DuckAssistBot\nUser-agent: FacebookBot\nUser-agent: Google-Extended\nUser-agent: GoogleOther\nUser-agent: GoogleOther-Image\nUser-agent: GoogleOther-Video\nUser-agent: GPTBot\nUser-agent: img2dataset\nUser-agent: Meta-ExternalAgent\nUser-agent: MyCentralAIScraperBot\nUser-agent: omgili\nUser-agent: omgilibot\nUser-agent: Quora-Bot\nUser-agent: TikTokSpider\nUser-agent: YouBot\nUser-agent: AdsBot-Google\nUser-agent: AdsBot-Google-Mobile\nUser-agent: AdsBot-Google-Mobile-Apps\nUser-agent: *\nDisallow: /config\nDisallow: /search\nDisallow: /account$\nDisallow: /account/\nDisallow: /commerce/digital-download/\nDisallow: /api/\nAllow: /api/ui-extensions/\nDisallow: /static/\nDisallow:/*?author=*\nDisallow:/*&author=*\nDisallow:/*?tag=*\nDisallow:/*&tag=*\nDisallow:/*?month=*\nDisallow:/*&month=*\nDisallow:/*?view=*\nDisallow:/*&view=*\nDisallow:/*?format=json\nDisallow:/*&format=json\nDisallow:/*?format=page-context\nDisallow:/*&format=page-context\nDisallow:/*?format=main-content\nDisallow:/*&format=main-content\nDisallow:/*?format=json-pretty\nDisallow:/*&format=json-pretty\nDisallow:/*?format=ical\nDisallow:/*&format=ical\nDisallow:/*?reversePaginate=*\nDisallow:/*&reversePaginate=*\n\nSitemap: https://www.deepcell.com/sitemap.xml\n",
+          "crawl_delay_seconds": 0,
+          "allowed_source": true
+        },
+        "feed_content_observation": {
+          "items_missing_body": 0,
+          "captured_item_count": 2,
+          "body_presence_not_guaranteed": false,
+          "fulltext_article_requests": 0
+        },
+        "runtime_replay": {
+          "slug": "deepcell",
+          "url": "https://www.deepcell.com/press-releases?format=rss",
+          "success": true,
+          "network_requests": 0,
+          "replayed_requests": 1,
+          "done": true,
+          "retrieved_total": 2,
+          "rejected_links": 0,
+          "matched_total": 0
+        },
+        "scope": "Publisher RSS title, date, canonical URL and feed-provided content only. No article fulltext was fetched. Current topical admission is measured separately; no event or relationship is approved."
+      }
+    },
+    {
+      "registry_key": "element-biosciences-official-blog-rss",
+      "company_slug": "element-biosciences",
+      "name": "Element Biosciences official blog RSS",
+      "source_type": "rss",
+      "adapter": "rss",
+      "url": "https://www.elementbiosciences.com/blog/rss.xml",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "official_feed_verified": true,
+        "allowed_hosts": [
+          "www.elementbiosciences.com"
+        ],
+        "request_interval_seconds": 2,
+        "query_version": "industry-extended-rss-2026-12-v1",
+        "integration_status": "existing_rss_adapter",
+        "operational_status": "verified_feed_endpoint",
+        "company_identity": {
+          "canonical_slug": "element-biosciences",
+          "official_website": "https://www.elementbiosciences.com/",
+          "evidence": {
+            "url": "https://www.elementbiosciences.com/blog",
+            "requested_url": "https://www.elementbiosciences.com/blog",
+            "resolved_url": "https://www.elementbiosciences.com/blog",
+            "observed_at": "2026-12-16T09:59:00.798741+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 09:59:01 GMT",
+            "body_sha256": "75460dfbf182e0d769f4db778027c1a9cbee7be92cc8e72895654cb56c3e7e36",
+            "bytes": 118477,
+            "body_path": "work/pair-live-2026-12-16/feeds/raw/69e35960c1b4ff2f9d76.body",
+            "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+          }
+        },
+        "provenance": {
+          "method": "official_column_feed_backlink",
+          "discovered_on": "https://www.elementbiosciences.com/blog",
+          "chain": [
+            {
+              "url": "https://www.elementbiosciences.com/blog",
+              "requested_url": "https://www.elementbiosciences.com/blog",
+              "resolved_url": "https://www.elementbiosciences.com/blog",
+              "observed_at": "2026-12-16T09:59:00.798741+00:00",
+              "http_status": 200,
+              "http_date": "Wed, 16 Dec 2026 09:59:01 GMT",
+              "body_sha256": "75460dfbf182e0d769f4db778027c1a9cbee7be92cc8e72895654cb56c3e7e36",
+              "bytes": 118477,
+              "body_path": "work/pair-live-2026-12-16/feeds/raw/69e35960c1b4ff2f9d76.body",
+              "page_url": "https://www.elementbiosciences.com/blog",
+              "href": "https://www.elementbiosciences.com/blog/rss.xml",
+              "target_url": "https://www.elementbiosciences.com/blog/rss.xml"
+            }
+          ],
+          "live_validated_at": "2026-12-16T10:00:11.860791+00:00"
+        },
+        "http_observation": {
+          "url": "https://www.elementbiosciences.com/blog/rss.xml",
+          "requested_url": "https://www.elementbiosciences.com/blog/rss.xml",
+          "resolved_url": "https://www.elementbiosciences.com/blog/rss.xml",
+          "observed_at": "2026-12-16T10:00:11.860791+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 10:00:12 GMT",
+          "content_type": "text/xml; charset=UTF-8",
+          "body_sha256": "bac33bf1d74d7c9ac8498eec83d888033c0e4d9b0f7f1dcfbc00c88b5b30e3a5",
+          "bytes": 122008,
+          "redirects": [],
+          "body_path": "work/pair-live-2026-12-16/feeds/raw/1098cf06a16757b326c8.body",
+          "format": "rss",
+          "item_count": 10,
+          "latest_article_published_at": "2026-12-08T00:25:34+00:00",
+          "latest_article_date_raw": "Tue, 08 Dec 2026 00:25:34 GMT",
+          "latest_article_url": "https://www.elementbiosciences.com/blog/from-rna-to-protein-to-phenotype-a-new-lens-for-single-cell-biology",
+          "latest_article_title": "From RNA to Protein to Phenotype: A New Lens for Single Cell Biology"
+        },
+        "robots": {
+          "url": "https://www.elementbiosciences.com/robots.txt",
+          "requested_url": "https://www.elementbiosciences.com/robots.txt",
+          "resolved_url": "https://www.elementbiosciences.com/robots.txt",
+          "observed_at": "2026-12-16T09:58:58.798005+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:58:59 GMT",
+          "content_type": "text/plain; charset=utf-8",
+          "body_sha256": "57a84f59d8a0c5e6af575b7e27720d3ae822e106f5c454e480e1a081572e318e",
+          "bytes": 400,
+          "body": "User-agent: *\nDisallow: /events/beyond-2026-product-roadmap-event-in-review\nDisallow: /resources/core-director-forum-q3-2026\nDisallow: /resources/2026-multiomics-showcase-on-demand-hub-success\nSitemap: https://www.elementbiosciences.com/sitemap.xml\nDisallow: /_hcms/preview/\nDisallow: /hs/manage-preferences/\nDisallow: /hs/preferences-center/\nDisallow: /*?*hs_preview=*\nDisallow: /*?*hsCacheBuster=*\n",
+          "crawl_delay_seconds": 0,
+          "allowed_source": true
+        },
+        "feed_content_observation": {
+          "items_missing_body": 0,
+          "captured_item_count": 10,
+          "body_presence_not_guaranteed": false,
+          "fulltext_article_requests": 0
+        },
+        "runtime_replay": {
+          "slug": "element-biosciences",
+          "url": "https://www.elementbiosciences.com/blog/rss.xml",
+          "success": true,
+          "network_requests": 0,
+          "replayed_requests": 1,
+          "done": true,
+          "retrieved_total": 10,
+          "rejected_links": 0,
+          "matched_total": 0
+        },
+        "scope": "Publisher RSS title, date, canonical URL and feed-provided content only. No article fulltext was fetched. Current topical admission is measured separately; no event or relationship is approved."
+      }
+    },
+    {
+      "registry_key": "hub-organoids-official-blog-rss",
+      "company_slug": "hub-organoids",
+      "name": "HUB Organoids official blog RSS",
+      "source_type": "rss",
+      "adapter": "rss",
+      "url": "https://blog.huborganoids.nl/rss.xml",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "official_feed_verified": true,
+        "allowed_hosts": [
+          "blog.huborganoids.nl"
+        ],
+        "request_interval_seconds": 2,
+        "query_version": "industry-extended-rss-2026-12-v1",
+        "integration_status": "existing_rss_adapter",
+        "operational_status": "verified_feed_endpoint",
+        "company_identity": {
+          "canonical_slug": "hub-organoids",
+          "official_website": "https://www.huborganoids.nl/",
+          "evidence": {
+            "url": "https://blog.huborganoids.nl/",
+            "requested_url": "https://blog.huborganoids.nl/",
+            "resolved_url": "https://blog.huborganoids.nl/",
+            "observed_at": "2026-12-16T09:59:13.534375+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 09:59:14 GMT",
+            "body_sha256": "f3d41ee6da509ee7441f18fb085bb06a2d0fa43c75769dc1154974d274357028",
+            "bytes": 33847,
+            "body_path": "work/pair-live-2026-12-16/feeds/raw/50c5ce6c7f41b3ede503.body",
+            "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+          }
+        },
+        "provenance": {
+          "method": "official_column_feed_backlink",
+          "discovered_on": "https://blog.huborganoids.nl/",
+          "chain": [
+            {
+              "url": "https://blog.huborganoids.nl/",
+              "requested_url": "https://blog.huborganoids.nl/",
+              "resolved_url": "https://blog.huborganoids.nl/",
+              "observed_at": "2026-12-16T09:59:13.534375+00:00",
+              "http_status": 200,
+              "http_date": "Wed, 16 Dec 2026 09:59:14 GMT",
+              "body_sha256": "f3d41ee6da509ee7441f18fb085bb06a2d0fa43c75769dc1154974d274357028",
+              "bytes": 33847,
+              "body_path": "work/pair-live-2026-12-16/feeds/raw/50c5ce6c7f41b3ede503.body",
+              "page_url": "https://blog.huborganoids.nl/",
+              "href": "https://blog.huborganoids.nl/rss.xml",
+              "target_url": "https://blog.huborganoids.nl/rss.xml"
+            }
+          ],
+          "live_validated_at": "2026-12-16T10:00:13.654995+00:00"
+        },
+        "http_observation": {
+          "url": "https://blog.huborganoids.nl/rss.xml",
+          "requested_url": "https://blog.huborganoids.nl/rss.xml",
+          "resolved_url": "https://blog.huborganoids.nl/rss.xml",
+          "observed_at": "2026-12-16T10:00:13.654995+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 10:00:14 GMT",
+          "content_type": "text/xml; charset=UTF-8",
+          "body_sha256": "ddbf186e1a59017912f05ae196887be14b265c4fdab0d3818ae481561faa3b63",
+          "bytes": 33686,
+          "redirects": [],
+          "body_path": "work/pair-live-2026-12-16/feeds/raw/0c0ad410a18ecd37e267.body",
+          "format": "rss",
+          "item_count": 10,
+          "latest_article_published_at": "2026-11-30T16:26:59+00:00",
+          "latest_article_date_raw": "Mon, 30 Nov 2026 16:26:59 GMT",
+          "latest_article_url": "https://blog.huborganoids.nl/dili-is-still-a-blind-spot-why-liver-safety-models-must-reflect-human-biology-over-time",
+          "latest_article_title": "DILI is still a blind spot: why liver safety models must reflect human biology over time"
+        },
+        "robots": {
+          "url": "https://blog.huborganoids.nl/robots.txt",
+          "requested_url": "https://blog.huborganoids.nl/robots.txt",
+          "resolved_url": "https://blog.huborganoids.nl/robots.txt",
+          "observed_at": "2026-12-16T09:59:11.524343+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:59:12 GMT",
+          "content_type": "text/plain; charset=utf-8",
+          "body_sha256": "ea8e85a2b5420fc4539c4997c85a6821500c4e4a4ebb410b0c926f648fddb5ce",
+          "bytes": 165,
+          "body": "User-agent: *\nDisallow: /_hcms/preview/\nDisallow: /hs/manage-preferences/\nDisallow: /hs/preferences-center/\nDisallow: /*?*hs_preview=*\nDisallow: /*?*hsCacheBuster=*\n",
+          "crawl_delay_seconds": 0,
+          "allowed_source": true
+        },
+        "feed_content_observation": {
+          "items_missing_body": 0,
+          "captured_item_count": 10,
+          "body_presence_not_guaranteed": false,
+          "fulltext_article_requests": 0
+        },
+        "runtime_replay": {
+          "slug": "hub-organoids",
+          "url": "https://blog.huborganoids.nl/rss.xml",
+          "success": true,
+          "network_requests": 0,
+          "replayed_requests": 1,
+          "done": true,
+          "retrieved_total": 10,
+          "rejected_links": 0,
+          "matched_total": 1
+        },
+        "scope": "Publisher RSS title, date, canonical URL and feed-provided content only. No article fulltext was fetched. Current topical admission is measured separately; no event or relationship is approved."
+      }
+    },
+    {
+      "registry_key": "k2-oncology-official-rss",
+      "company_slug": "k2-oncology",
+      "name": "K2 Oncology official RSS",
+      "source_type": "rss",
+      "adapter": "rss",
+      "url": "https://k2oncology.cn/feed/",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "official_feed_verified": true,
+        "allowed_hosts": [
+          "k2oncology.cn"
+        ],
+        "request_interval_seconds": 2,
+        "query_version": "industry-extended-rss-2026-12-v1",
+        "integration_status": "existing_rss_adapter",
+        "operational_status": "verified_feed_endpoint",
+        "company_identity": {
+          "canonical_slug": "k2-oncology",
+          "official_website": "https://k2oncology.cn/",
+          "evidence": {
+            "url": "https://k2oncology.cn/k2news/",
+            "requested_url": "https://k2oncology.cn/k2news/",
+            "resolved_url": "https://k2oncology.cn/k2news/",
+            "observed_at": "2026-12-16T09:59:23.178048+00:00",
+            "http_status": 200,
+            "http_date": "Sun, 22 Nov 2026 15:04:06 GMT",
+            "body_sha256": "962e075e92a8e9920f783b286c4824f1b9ad871adfc9f4dcf6f80a1805a402e7",
+            "bytes": 198786,
+            "body_path": "work/pair-live-2026-12-16/feeds/raw/ef64a6aa4353e979a4a6.body",
+            "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+          }
+        },
+        "provenance": {
+          "method": "official_column_feed_backlink",
+          "discovered_on": "https://k2oncology.cn/k2news/",
+          "chain": [
+            {
+              "url": "https://k2oncology.cn/k2news/",
+              "requested_url": "https://k2oncology.cn/k2news/",
+              "resolved_url": "https://k2oncology.cn/k2news/",
+              "observed_at": "2026-12-16T09:59:23.178048+00:00",
+              "http_status": 200,
+              "http_date": "Sun, 22 Nov 2026 15:04:06 GMT",
+              "body_sha256": "962e075e92a8e9920f783b286c4824f1b9ad871adfc9f4dcf6f80a1805a402e7",
+              "bytes": 198786,
+              "body_path": "work/pair-live-2026-12-16/feeds/raw/ef64a6aa4353e979a4a6.body",
+              "page_url": "https://k2oncology.cn/k2news/",
+              "href": "https://k2oncology.cn/feed/",
+              "target_url": "https://k2oncology.cn/feed/"
+            }
+          ],
+          "live_validated_at": "2026-12-16T10:00:16.670112+00:00"
+        },
+        "http_observation": {
+          "url": "https://k2oncology.cn/feed/",
+          "requested_url": "https://k2oncology.cn/feed/",
+          "resolved_url": "https://k2oncology.cn/feed/",
+          "observed_at": "2026-12-16T10:00:16.670112+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 09 Dec 2026 05:01:16 GMT",
+          "content_type": "application/rss+xml; charset=UTF-8",
+          "body_sha256": "073b3844a30b47b37590b60662cb8756eadf57ffeda4fe0f79fac45f5344205a",
+          "bytes": 20192,
+          "redirects": [],
+          "body_path": "work/pair-live-2026-12-16/feeds/raw/72353d33651616e73ff3.body",
+          "format": "rss",
+          "item_count": 10,
+          "latest_article_published_at": "2026-11-23T03:03:37+00:00",
+          "latest_article_date_raw": "Mon, 23 Nov 2026 03:03:37 +0000",
+          "latest_article_url": "https://k2oncology.cn/news-202611231/",
+          "latest_article_title": "铂耐药卵巢癌：首个 CLDN6 ADC 进入 III 期"
+        },
+        "robots": {
+          "url": "https://k2oncology.cn/robots.txt",
+          "requested_url": "https://k2oncology.cn/robots.txt",
+          "resolved_url": "https://k2oncology.cn/robots.txt",
+          "observed_at": "2026-12-16T09:59:21.177643+00:00",
+          "http_status": 200,
+          "http_date": "Tue, 08 Dec 2026 05:13:36 GMT",
+          "content_type": "text/plain; charset=utf-8",
+          "body_sha256": "93db29aff8ec75af2052e8862944d8b4cbfa5fec85e44d7589d3de15eb3c8252",
+          "bytes": 111,
+          "body": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\nSitemap: https://k2oncology.cn/sitemap.xml\n",
+          "crawl_delay_seconds": 0,
+          "allowed_source": true
+        },
+        "feed_content_observation": {
+          "items_missing_body": 0,
+          "captured_item_count": 10,
+          "body_presence_not_guaranteed": false,
+          "fulltext_article_requests": 0
+        },
+        "runtime_replay": {
+          "slug": "k2-oncology",
+          "url": "https://k2oncology.cn/feed/",
+          "success": true,
+          "network_requests": 0,
+          "replayed_requests": 1,
+          "done": true,
+          "retrieved_total": 10,
+          "rejected_links": 0,
+          "matched_total": 0
+        },
+        "scope": "Publisher RSS title, date, canonical URL and feed-provided content only. No article fulltext was fetched. Current topical admission is measured separately; no event or relationship is approved."
+      }
+    },
+    {
+      "registry_key": "latent-labs-official-press-rss",
+      "company_slug": "latent-labs",
+      "name": "Latent Labs official press RSS",
+      "source_type": "rss",
+      "adapter": "rss",
+      "url": "https://www.latentlabs.com/press-release/feed/",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "official_feed_verified": true,
+        "allowed_hosts": [
+          "www.latentlabs.com"
+        ],
+        "request_interval_seconds": 2,
+        "query_version": "industry-extended-rss-2026-12-v1",
+        "integration_status": "existing_rss_adapter",
+        "operational_status": "verified_feed_endpoint",
+        "company_identity": {
+          "canonical_slug": "latent-labs",
+          "official_website": "https://www.latentlabs.com/",
+          "evidence": {
+            "url": "https://www.latentlabs.com/press-release/",
+            "requested_url": "https://www.latentlabs.com/press-release/",
+            "resolved_url": "https://www.latentlabs.com/press-release/",
+            "observed_at": "2026-12-16T09:59:24.347658+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 09:59:25 GMT",
+            "body_sha256": "c7467c5047b5bff1c24d1178e47caab37c198499d23bfefab12825b1e744b2a9",
+            "bytes": 43162,
+            "body_path": "work/pair-live-2026-12-16/feeds/raw/53e04b191b65f5e2bbcf.body",
+            "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+          }
+        },
+        "provenance": {
+          "method": "official_column_feed_backlink",
+          "discovered_on": "https://www.latentlabs.com/press-release/",
+          "chain": [
+            {
+              "url": "https://www.latentlabs.com/press-release/",
+              "requested_url": "https://www.latentlabs.com/press-release/",
+              "resolved_url": "https://www.latentlabs.com/press-release/",
+              "observed_at": "2026-12-16T09:59:24.347658+00:00",
+              "http_status": 200,
+              "http_date": "Wed, 16 Dec 2026 09:59:25 GMT",
+              "body_sha256": "c7467c5047b5bff1c24d1178e47caab37c198499d23bfefab12825b1e744b2a9",
+              "bytes": 43162,
+              "body_path": "work/pair-live-2026-12-16/feeds/raw/53e04b191b65f5e2bbcf.body",
+              "page_url": "https://www.latentlabs.com/press-release/",
+              "href": "https://www.latentlabs.com/press-release/feed/",
+              "target_url": "https://www.latentlabs.com/press-release/feed/"
+            }
+          ],
+          "live_validated_at": "2026-12-16T10:00:18.822746+00:00"
+        },
+        "http_observation": {
+          "url": "https://www.latentlabs.com/press-release/feed/",
+          "requested_url": "https://www.latentlabs.com/press-release/feed/",
+          "resolved_url": "https://www.latentlabs.com/press-release/feed/",
+          "observed_at": "2026-12-16T10:00:18.822746+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 10:00:19 GMT",
+          "content_type": "application/rss+xml; charset=UTF-8",
+          "body_sha256": "8fb4771e623900b65e9e237f3d81d093c154b58554278f2da29d62c19bdc351e",
+          "bytes": 6781,
+          "redirects": [],
+          "body_path": "work/pair-live-2026-12-16/feeds/raw/cca2f730b0ef3e9403bc.body",
+          "format": "rss",
+          "item_count": 10,
+          "latest_article_published_at": "2026-12-10T14:00:56+00:00",
+          "latest_article_date_raw": "Thu, 10 Dec 2026 14:00:56 +0000",
+          "latest_article_url": "https://www.latentlabs.com/press-release/latent-labs-launches-latent-x3-a-frontier-ai-model-for-the-challenges-that-stall-drug-programs/",
+          "latest_article_title": "Latent Labs launches Latent-X3, a frontier AI model for the challenges that stall drug programs"
+        },
+        "robots": {
+          "url": "https://www.latentlabs.com/robots.txt",
+          "requested_url": "https://www.latentlabs.com/robots.txt",
+          "resolved_url": "https://www.latentlabs.com/robots.txt",
+          "observed_at": "2026-12-16T09:59:21.801942+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:59:24 GMT",
+          "content_type": "text/plain; charset=utf-8",
+          "body_sha256": "5a36d08b0939443f142caf9e0cee4f6635ecf431afc6edcc23cad7725346a0d4",
+          "bytes": 176,
+          "body": "# START YOAST BLOCK\n# ---------------------------\nUser-agent: *\nDisallow:\n\nSitemap: https://www.latentlabs.com/sitemap_index.xml\n# ---------------------------\n# END YOAST BLOCK",
+          "crawl_delay_seconds": 0,
+          "allowed_source": true
+        },
+        "feed_content_observation": {
+          "items_missing_body": 10,
+          "captured_item_count": 10,
+          "body_presence_not_guaranteed": true,
+          "fulltext_article_requests": 0
+        },
+        "runtime_replay": {
+          "slug": "latent-labs",
+          "url": "https://www.latentlabs.com/press-release/feed/",
+          "success": true,
+          "network_requests": 0,
+          "replayed_requests": 1,
+          "done": true,
+          "retrieved_total": 10,
+          "rejected_links": 1,
+          "matched_total": 5
+        },
+        "scope": "Publisher RSS title, date, canonical URL and feed-provided content only. No article fulltext was fetched. Current topical admission is measured separately; no event or relationship is approved.",
+        "collection_mode": "index_metadata",
+        "official_index_verified": true,
+        "collection_mode_review": {
+          "decision": "approved_index_metadata",
+          "index_url": "https://www.latentlabs.com/press-release/feed/",
+          "content_level": "index_metadata",
+          "fulltext_status": "not_fetched",
+          "reviewed_on": "2026-12-16",
+          "scope": "This feed includes titles without article bodies. Collect titles, verified URLs and stated dates only.",
+          "validated_index_sha256": "8fb4771e623900b65e9e237f3d81d093c154b58554278f2da29d62c19bdc351e"
+        }
+      }
+    },
+    {
+      "registry_key": "pathai-official-blog-rss",
+      "company_slug": "pathai",
+      "name": "PathAI official blog RSS",
+      "source_type": "rss",
+      "adapter": "rss",
+      "url": "https://www.pathai.com/blog/rss.xml",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "official_feed_verified": true,
+        "allowed_hosts": [
+          "www.pathai.com"
+        ],
+        "request_interval_seconds": 2,
+        "query_version": "industry-extended-rss-2026-12-v1",
+        "integration_status": "existing_rss_adapter",
+        "operational_status": "verified_feed_endpoint",
+        "company_identity": {
+          "canonical_slug": "pathai",
+          "official_website": "https://www.pathai.com/",
+          "evidence": {
+            "url": "https://www.pathai.com/blog",
+            "requested_url": "https://www.pathai.com/blog",
+            "resolved_url": "https://www.pathai.com/blog",
+            "observed_at": "2026-12-16T09:59:39.224953+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 09:59:39 GMT",
+            "body_sha256": "bbbfde24bf6bf0606339709857e18603c87b3a0dc22698ddf3d51fe6b9e2986d",
+            "bytes": 157701,
+            "body_path": "work/pair-live-2026-12-16/feeds/raw/fb539df244d66f0e2c98.body",
+            "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+          }
+        },
+        "provenance": {
+          "method": "official_column_feed_backlink",
+          "discovered_on": "https://www.pathai.com/blog",
+          "chain": [
+            {
+              "url": "https://www.pathai.com/blog",
+              "requested_url": "https://www.pathai.com/blog",
+              "resolved_url": "https://www.pathai.com/blog",
+              "observed_at": "2026-12-16T09:59:39.224953+00:00",
+              "http_status": 200,
+              "http_date": "Wed, 16 Dec 2026 09:59:39 GMT",
+              "body_sha256": "bbbfde24bf6bf0606339709857e18603c87b3a0dc22698ddf3d51fe6b9e2986d",
+              "bytes": 157701,
+              "body_path": "work/pair-live-2026-12-16/feeds/raw/fb539df244d66f0e2c98.body",
+              "page_url": "https://www.pathai.com/blog",
+              "href": "https://www.pathai.com/blog/rss.xml",
+              "target_url": "https://www.pathai.com/blog/rss.xml"
+            }
+          ],
+          "live_validated_at": "2026-12-16T10:00:19.283435+00:00"
+        },
+        "http_observation": {
+          "url": "https://www.pathai.com/blog/rss.xml",
+          "requested_url": "https://www.pathai.com/blog/rss.xml",
+          "resolved_url": "https://www.pathai.com/blog/rss.xml",
+          "observed_at": "2026-12-16T10:00:19.283435+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 10:00:20 GMT",
+          "content_type": "text/xml; charset=UTF-8",
+          "body_sha256": "407cdcbb5c919af88f1da521eb8a92be6df8b674b479972a42b704939039bce1",
+          "bytes": 25650,
+          "redirects": [],
+          "body_path": "work/pair-live-2026-12-16/feeds/raw/9cb0b23a3ce8753e47f3.body",
+          "format": "rss",
+          "item_count": 10,
+          "latest_article_published_at": "2026-11-05T14:00:00+00:00",
+          "latest_article_date_raw": "Thu, 05 Nov 2026 14:00:00 GMT",
+          "latest_article_url": "https://www.pathai.com/blog/more-signal-less-noise-aim-mash-ai-assist-as-a-solution-to-the-scoring-variability-problem-in-mash-clinical-trials-1",
+          "latest_article_title": "More Signal, Less Noise: AIM-MASH AI Assist as a solution to the scoring variability problem in MASH clinical trials"
+        },
+        "robots": {
+          "url": "https://www.pathai.com/robots.txt",
+          "requested_url": "https://www.pathai.com/robots.txt",
+          "resolved_url": "https://www.pathai.com/robots.txt",
+          "observed_at": "2026-12-16T09:59:37.217860+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:59:38 GMT",
+          "content_type": "text/plain; charset=utf-8",
+          "body_sha256": "4a59c77cbe2a13bc6eb0f0001958495843a49c71e0833baa1399cf31925e87be",
+          "bytes": 210,
+          "body": "User-agent: *\nDisallow: /_hcms/preview/\nDisallow: /hs/manage-preferences/\nDisallow: /hs/preferences-center/\nDisallow: /*?*hs_preview=*\nDisallow: /*?*hsCacheBuster=*\n\nSitemap: https://www.pathai.com/sitemap.xml\n",
+          "crawl_delay_seconds": 0,
+          "allowed_source": true
+        },
+        "feed_content_observation": {
+          "items_missing_body": 0,
+          "captured_item_count": 10,
+          "body_presence_not_guaranteed": false,
+          "fulltext_article_requests": 0
+        },
+        "runtime_replay": {
+          "slug": "pathai",
+          "url": "https://www.pathai.com/blog/rss.xml",
+          "success": true,
+          "network_requests": 0,
+          "replayed_requests": 1,
+          "done": true,
+          "retrieved_total": 10,
+          "rejected_links": 0,
+          "matched_total": 3
+        },
+        "scope": "Publisher RSS title, date, canonical URL and feed-provided content only. No article fulltext was fetched. Current topical admission is measured separately; no event or relationship is approved."
+      }
+    },
+    {
+      "registry_key": "pathai-official-news-rss",
+      "company_slug": "pathai",
+      "name": "PathAI official news RSS",
+      "source_type": "rss",
+      "adapter": "rss",
+      "url": "https://www.pathai.com/news/rss.xml",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "official_feed_verified": true,
+        "allowed_hosts": [
+          "www.pathai.com"
+        ],
+        "request_interval_seconds": 2,
+        "query_version": "industry-extended-rss-2026-12-v1",
+        "integration_status": "existing_rss_adapter",
+        "operational_status": "verified_feed_endpoint",
+        "company_identity": {
+          "canonical_slug": "pathai",
+          "official_website": "https://www.pathai.com/",
+          "evidence": {
+            "url": "https://www.pathai.com/news",
+            "requested_url": "https://www.pathai.com/news",
+            "resolved_url": "https://www.pathai.com/news",
+            "observed_at": "2026-12-16T09:59:41.230401+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 09:59:41 GMT",
+            "body_sha256": "5e0fb69f049640bd9914919c9e59a856a575f14c8d34938fefcf660035095e79",
+            "bytes": 185618,
+            "body_path": "work/pair-live-2026-12-16/feeds/raw/33a0e5bf6c69e284f995.body",
+            "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+          }
+        },
+        "provenance": {
+          "method": "official_column_feed_backlink",
+          "discovered_on": "https://www.pathai.com/news",
+          "chain": [
+            {
+              "url": "https://www.pathai.com/news",
+              "requested_url": "https://www.pathai.com/news",
+              "resolved_url": "https://www.pathai.com/news",
+              "observed_at": "2026-12-16T09:59:41.230401+00:00",
+              "http_status": 200,
+              "http_date": "Wed, 16 Dec 2026 09:59:41 GMT",
+              "body_sha256": "5e0fb69f049640bd9914919c9e59a856a575f14c8d34938fefcf660035095e79",
+              "bytes": 185618,
+              "body_path": "work/pair-live-2026-12-16/feeds/raw/33a0e5bf6c69e284f995.body",
+              "page_url": "https://www.pathai.com/news",
+              "href": "https://www.pathai.com/news/rss.xml",
+              "target_url": "https://www.pathai.com/news/rss.xml"
+            }
+          ],
+          "live_validated_at": "2026-12-16T10:00:21.284028+00:00"
+        },
+        "http_observation": {
+          "url": "https://www.pathai.com/news/rss.xml",
+          "requested_url": "https://www.pathai.com/news/rss.xml",
+          "resolved_url": "https://www.pathai.com/news/rss.xml",
+          "observed_at": "2026-12-16T10:00:21.284028+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 10:00:21 GMT",
+          "content_type": "text/xml; charset=UTF-8",
+          "body_sha256": "2243581a0aa49a578ee227f9896140d6142214efdf1e71bb584eebcbf5b1737d",
+          "bytes": 26441,
+          "redirects": [],
+          "body_path": "work/pair-live-2026-12-16/feeds/raw/fd1e15603fc2e85941b5.body",
+          "format": "rss",
+          "item_count": 10,
+          "latest_article_published_at": "2026-07-28T13:52:42+00:00",
+          "latest_article_date_raw": "Tue, 28 Jul 2026 13:52:42 GMT",
+          "latest_article_url": "https://www.pathai.com/news/pathai-advances-aisight-dx-with-the-v2.21-release-intelligent-dashboard-controls-enhanced-data-organization-enterprise-scale-configurability",
+          "latest_article_title": "PathAI Advances AISight® Dx with the v2.21 Release: Intelligent Dashboard Controls, Enhanced Data Organization, & Enterprise-Scale Configurability"
+        },
+        "robots": {
+          "url": "https://www.pathai.com/robots.txt",
+          "requested_url": "https://www.pathai.com/robots.txt",
+          "resolved_url": "https://www.pathai.com/robots.txt",
+          "observed_at": "2026-12-16T09:59:37.217860+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:59:38 GMT",
+          "content_type": "text/plain; charset=utf-8",
+          "body_sha256": "4a59c77cbe2a13bc6eb0f0001958495843a49c71e0833baa1399cf31925e87be",
+          "bytes": 210,
+          "body": "User-agent: *\nDisallow: /_hcms/preview/\nDisallow: /hs/manage-preferences/\nDisallow: /hs/preferences-center/\nDisallow: /*?*hs_preview=*\nDisallow: /*?*hsCacheBuster=*\n\nSitemap: https://www.pathai.com/sitemap.xml\n",
+          "crawl_delay_seconds": 0,
+          "allowed_source": true
+        },
+        "feed_content_observation": {
+          "items_missing_body": 0,
+          "captured_item_count": 10,
+          "body_presence_not_guaranteed": false,
+          "fulltext_article_requests": 0
+        },
+        "runtime_replay": {
+          "slug": "pathai",
+          "url": "https://www.pathai.com/news/rss.xml",
+          "success": true,
+          "network_requests": 0,
+          "replayed_requests": 1,
+          "done": true,
+          "retrieved_total": 10,
+          "rejected_links": 0,
+          "matched_total": 3
+        },
+        "scope": "Publisher RSS title, date, canonical URL and feed-provided content only. No article fulltext was fetched. Current topical admission is measured separately; no event or relationship is approved."
+      }
+    },
+    {
+      "registry_key": "pathai-official-publications-rss",
+      "company_slug": "pathai",
+      "name": "PathAI official publications RSS",
+      "source_type": "rss",
+      "adapter": "rss",
+      "url": "https://www.pathai.com/publications/rss.xml",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "official_feed_verified": true,
+        "allowed_hosts": [
+          "www.pathai.com"
+        ],
+        "request_interval_seconds": 2,
+        "query_version": "industry-extended-rss-2026-12-v1",
+        "integration_status": "existing_rss_adapter",
+        "operational_status": "verified_feed_endpoint",
+        "company_identity": {
+          "canonical_slug": "pathai",
+          "official_website": "https://www.pathai.com/",
+          "evidence": {
+            "url": "https://www.pathai.com/publications",
+            "requested_url": "https://www.pathai.com/publications",
+            "resolved_url": "https://www.pathai.com/publications",
+            "observed_at": "2026-12-16T09:59:43.239600+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 09:59:43 GMT",
+            "body_sha256": "bb13f533346e432822c1152c1f9739816a7f669194f183d4c887d4ed25d3be8a",
+            "bytes": 230080,
+            "body_path": "work/pair-live-2026-12-16/feeds/raw/a7772b51b52e33c7abfc.body",
+            "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+          }
+        },
+        "provenance": {
+          "method": "official_column_feed_backlink",
+          "discovered_on": "https://www.pathai.com/publications",
+          "chain": [
+            {
+              "url": "https://www.pathai.com/publications",
+              "requested_url": "https://www.pathai.com/publications",
+              "resolved_url": "https://www.pathai.com/publications",
+              "observed_at": "2026-12-16T09:59:43.239600+00:00",
+              "http_status": 200,
+              "http_date": "Wed, 16 Dec 2026 09:59:43 GMT",
+              "body_sha256": "bb13f533346e432822c1152c1f9739816a7f669194f183d4c887d4ed25d3be8a",
+              "bytes": 230080,
+              "body_path": "work/pair-live-2026-12-16/feeds/raw/a7772b51b52e33c7abfc.body",
+              "page_url": "https://www.pathai.com/publications",
+              "href": "https://www.pathai.com/publications/rss.xml",
+              "target_url": "https://www.pathai.com/publications/rss.xml"
+            }
+          ],
+          "live_validated_at": "2026-12-16T10:00:23.293681+00:00"
+        },
+        "http_observation": {
+          "url": "https://www.pathai.com/publications/rss.xml",
+          "requested_url": "https://www.pathai.com/publications/rss.xml",
+          "resolved_url": "https://www.pathai.com/publications/rss.xml",
+          "observed_at": "2026-12-16T10:00:23.293681+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 10:00:23 GMT",
+          "content_type": "text/xml; charset=UTF-8",
+          "body_sha256": "be863543e0775fdcd9f639c7c44b1ea8a9f5b222443668fa37194f2734eebd0b",
+          "bytes": 20410,
+          "redirects": [],
+          "body_path": "work/pair-live-2026-12-16/feeds/raw/1d1dc7b834a79caf4d18.body",
+          "format": "rss",
+          "item_count": 10,
+          "latest_article_published_at": "2026-11-05T14:00:00+00:00",
+          "latest_article_date_raw": "Thu, 05 Nov 2026 14:00:00 GMT",
+          "latest_article_url": "https://www.pathai.com/publications/multi-omics-define-distinct-fibrogenic-remodeling-endotypes-in-metabolic-dysfunction-associated-steatohepatitis",
+          "latest_article_title": "Multi-omics define distinct fibrogenic remodeling endotypes in metabolic dysfunction-associated steatohepatitis"
+        },
+        "robots": {
+          "url": "https://www.pathai.com/robots.txt",
+          "requested_url": "https://www.pathai.com/robots.txt",
+          "resolved_url": "https://www.pathai.com/robots.txt",
+          "observed_at": "2026-12-16T09:59:37.217860+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:59:38 GMT",
+          "content_type": "text/plain; charset=utf-8",
+          "body_sha256": "4a59c77cbe2a13bc6eb0f0001958495843a49c71e0833baa1399cf31925e87be",
+          "bytes": 210,
+          "body": "User-agent: *\nDisallow: /_hcms/preview/\nDisallow: /hs/manage-preferences/\nDisallow: /hs/preferences-center/\nDisallow: /*?*hs_preview=*\nDisallow: /*?*hsCacheBuster=*\n\nSitemap: https://www.pathai.com/sitemap.xml\n",
+          "crawl_delay_seconds": 0,
+          "allowed_source": true
+        },
+        "feed_content_observation": {
+          "items_missing_body": 0,
+          "captured_item_count": 10,
+          "body_presence_not_guaranteed": false,
+          "fulltext_article_requests": 0
+        },
+        "runtime_replay": {
+          "slug": "pathai",
+          "url": "https://www.pathai.com/publications/rss.xml",
+          "success": true,
+          "network_requests": 0,
+          "replayed_requests": 1,
+          "done": true,
+          "retrieved_total": 10,
+          "rejected_links": 0,
+          "matched_total": 1
+        },
+        "scope": "Publisher RSS title, date, canonical URL and feed-provided content only. No article fulltext was fetched. Current topical admission is measured separately; no event or relationship is approved."
+      }
+    },
+    {
+      "registry_key": "vertex-pharmaceuticals-official-news-rss",
+      "company_slug": "vertex-pharmaceuticals",
+      "name": "Vertex Pharmaceuticals official news RSS",
+      "source_type": "rss",
+      "adapter": "rss",
+      "url": "https://investors.vrtx.com/rss/news-releases.xml?items=15",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "official_feed_verified": true,
+        "allowed_hosts": [
+          "investors.vrtx.com"
+        ],
+        "request_interval_seconds": 2,
+        "query_version": "industry-extended-rss-2026-12-v1",
+        "integration_status": "existing_rss_adapter",
+        "operational_status": "verified_feed_endpoint",
+        "company_identity": {
+          "canonical_slug": "vertex-pharmaceuticals",
+          "official_website": "https://www.vrtx.com/",
+          "evidence": {
+            "url": "https://investors.vrtx.com/rss-news-feeds",
+            "requested_url": "https://investors.vrtx.com/rss-news-feeds",
+            "resolved_url": "https://investors.vrtx.com/rss-news-feeds",
+            "observed_at": "2026-12-16T10:03:38.880377+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 10:03:40 GMT",
+            "body_sha256": "b0409743cf214442d09066eb45c00fdea34d7bc96568ad842f0430455316ef67",
+            "bytes": 77818,
+            "body_path": "work/pair-live-2026-12-16/feeds/raw/e5b52f62f23ece6dcfc7.body",
+            "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+          }
+        },
+        "provenance": {
+          "method": "official_column_feed_backlink",
+          "discovered_on": "https://investors.vrtx.com/rss-news-feeds",
+          "chain": [
+            {
+              "url": "https://investors.vrtx.com/rss-news-feeds",
+              "requested_url": "https://investors.vrtx.com/rss-news-feeds",
+              "resolved_url": "https://investors.vrtx.com/rss-news-feeds",
+              "observed_at": "2026-12-16T10:03:38.880377+00:00",
+              "http_status": 200,
+              "http_date": "Wed, 16 Dec 2026 10:03:40 GMT",
+              "body_sha256": "b0409743cf214442d09066eb45c00fdea34d7bc96568ad842f0430455316ef67",
+              "bytes": 77818,
+              "body_path": "work/pair-live-2026-12-16/feeds/raw/e5b52f62f23ece6dcfc7.body",
+              "page_url": "https://investors.vrtx.com/rss-news-feeds",
+              "href": "/rss/news-releases.xml?items=15",
+              "target_url": "https://investors.vrtx.com/rss/news-releases.xml?items=15"
+            }
+          ],
+          "live_validated_at": "2026-12-16T10:04:41.024618+00:00"
+        },
+        "http_observation": {
+          "url": "https://investors.vrtx.com/rss/news-releases.xml?items=15",
+          "requested_url": "https://investors.vrtx.com/rss/news-releases.xml?items=15",
+          "resolved_url": "https://investors.vrtx.com/rss/news-releases.xml?items=15",
+          "observed_at": "2026-12-16T10:04:41.024618+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 10:04:41 GMT",
+          "content_type": "application/rss+xml; charset=utf-8",
+          "body_sha256": "dea2103b716de39e1f39aa5a27e77183a50841d0cef56ea8a7629937cbfca301",
+          "bytes": 8145,
+          "redirects": [],
+          "body_path": "work/pair-live-2026-12-16/feeds/raw/0be58dda1788c069dd8a.body",
+          "format": "rss",
+          "item_count": 10,
+          "latest_article_published_at": "2026-12-14T16:00:00-05:00",
+          "latest_article_date_raw": "Mon, 14 Dec 2026 16:00:00 -0500",
+          "latest_article_url": "https://investors.vrtx.com/news-releases/news-release-details/vertex-present-jp-morgan-2027-healthcare-conference-january-11",
+          "latest_article_title": "Vertex to Present at the J.P. Morgan 2027 Healthcare Conference on January 11"
+        },
+        "robots": {
+          "url": "https://investors.vrtx.com/robots.txt",
+          "requested_url": "https://investors.vrtx.com/robots.txt",
+          "resolved_url": "https://investors.vrtx.com/robots.txt",
+          "observed_at": "2026-12-16T10:04:39.018309+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 10:04:40 GMT",
+          "content_type": "text/plain; charset=utf-8",
+          "body_sha256": "3e5e1fda588b1d191a1f83325b131004b4ac8269dba8125b43567a89a6e3cb9f",
+          "bytes": 1684,
+          "body": "#\n# robots.txt\n#\n# This file is to prevent the crawling and indexing of certain parts\n# of your site by web crawlers and spiders run by sites like Yahoo!\n# and Google. By telling these \"robots\" where not to go on your site,\n# you save bandwidth and server resources.\n#\n# This file will be ignored unless it is at the root of your host:\n# Used:    http://example.com/robots.txt\n# Ignored: http://example.com/site/robots.txt\n#\n# For more information about the robots.txt standard, see:\n# http://www.robotstxt.org/robotstxt.html\n\nUser-agent: *\n# CSS, JS, Images\nAllow: /core/*.css$\nAllow: /core/*.css?\nAllow: /core/*.js$\nAllow: /core/*.js?\nAllow: /core/*.gif\nAllow: /core/*.jpg\nAllow: /core/*.jpeg\nAllow: /core/*.png\nAllow: /core/*.svg\nAllow: /profiles/*.css$\nAllow: /profiles/*.css?\nAllow: /profiles/*.js$\nAllow: /profiles/*.js?\nAllow: /profiles/*.gif\nAllow: /profiles/*.jpg\nAllow: /profiles/*.jpeg\nAllow: /profiles/*.png\nAllow: /profiles/*.svg\n# Directories\nDisallow: /core/\nDisallow: /profiles/\n# Files\nDisallow: /README.txt\nDisallow: /web.config\n# Paths (clean URLs)\nDisallow: /admin/\nDisallow: /comment/reply/\nDisallow: /filter/tips/\nDisallow: /search/\nDisallow: /user/register\nDisallow: /user/password\nDisallow: /user/login\nDisallow: /user/logout\n# Paths (no clean URLs)\nDisallow: /index.php/admin/\nDisallow: /index.php/comment/reply/\nDisallow: /index.php/filter/tips/\nDisallow: /index.php/search/\nDisallow: /index.php/user/password\nDisallow: /index.php/user/register\nDisallow: /index.php/user/login\nDisallow: /index.php/user/logout\n# Meta external agent\nUser-agent: facebookexternalhit\nDisallow: /\nUser-agent: facebookcatalog\nDisallow: /\nUser-agent: meta-externalagent\nDisallow: /",
+          "crawl_delay_seconds": 0,
+          "allowed_source": true
+        },
+        "feed_content_observation": {
+          "items_missing_body": 0,
+          "captured_item_count": 10,
+          "body_presence_not_guaranteed": false,
+          "fulltext_article_requests": 0
+        },
+        "runtime_replay": {
+          "slug": "vertex-pharmaceuticals",
+          "url": "https://investors.vrtx.com/rss/news-releases.xml?items=15",
+          "success": true,
+          "network_requests": 0,
+          "replayed_requests": 1,
+          "done": true,
+          "retrieved_total": 10,
+          "rejected_links": 0,
+          "matched_total": 0
+        },
+        "scope": "Publisher RSS title, date, canonical URL and feed-provided content only. No article fulltext was fetched. Current topical admission is measured separately; no event or relationship is approved."
+      }
+    },
+    {
+      "registry_key": "wuxi-biologics-official-rss",
+      "company_slug": "wuxi-biologics",
+      "name": "WuXi Biologics official RSS",
+      "source_type": "rss",
+      "adapter": "rss",
+      "url": "https://www.wuxibiologics.com/feed/",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "official_feed_verified": true,
+        "allowed_hosts": [
+          "www.wuxibiologics.com"
+        ],
+        "request_interval_seconds": 2,
+        "query_version": "industry-extended-rss-2026-12-v1",
+        "integration_status": "existing_rss_adapter",
+        "operational_status": "verified_feed_endpoint",
+        "company_identity": {
+          "canonical_slug": "wuxi-biologics",
+          "official_website": "https://www.wuxibiologics.com/",
+          "evidence": {
+            "url": "https://www.wuxibiologics.com/press-release/",
+            "requested_url": "https://www.wuxibiologics.com/press-release/",
+            "resolved_url": "https://www.wuxibiologics.com/press-release/",
+            "observed_at": "2026-12-16T10:00:03.743310+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 10:00:05 GMT",
+            "body_sha256": "b7afd51923c5fae96f328e43a7e76beb1fed069c331f3240378cb0d9161ab2f7",
+            "bytes": 603862,
+            "body_path": "work/pair-live-2026-12-16/feeds/raw/a7019a6f1a44046a8279.body",
+            "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+          }
+        },
+        "provenance": {
+          "method": "official_column_feed_backlink",
+          "discovered_on": "https://www.wuxibiologics.com/press-release/",
+          "chain": [
+            {
+              "url": "https://www.wuxibiologics.com/press-release/",
+              "requested_url": "https://www.wuxibiologics.com/press-release/",
+              "resolved_url": "https://www.wuxibiologics.com/press-release/",
+              "observed_at": "2026-12-16T10:00:03.743310+00:00",
+              "http_status": 200,
+              "http_date": "Wed, 16 Dec 2026 10:00:05 GMT",
+              "body_sha256": "b7afd51923c5fae96f328e43a7e76beb1fed069c331f3240378cb0d9161ab2f7",
+              "bytes": 603862,
+              "body_path": "work/pair-live-2026-12-16/feeds/raw/a7019a6f1a44046a8279.body",
+              "page_url": "https://www.wuxibiologics.com/press-release/",
+              "href": "https://www.wuxibiologics.com/feed/",
+              "target_url": "https://www.wuxibiologics.com/feed/"
+            }
+          ],
+          "live_validated_at": "2026-12-16T10:00:20.727767+00:00"
+        },
+        "http_observation": {
+          "url": "https://www.wuxibiologics.com/feed/",
+          "requested_url": "https://www.wuxibiologics.com/feed/",
+          "resolved_url": "https://www.wuxibiologics.com/feed/",
+          "observed_at": "2026-12-16T10:00:20.727767+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 10:00:22 GMT",
+          "content_type": "application/rss+xml; charset=UTF-8",
+          "body_sha256": "657421a61fa848e6812db388741dc0d4be87e94ef63e4008c2d1ca9761e7a043",
+          "bytes": 49649,
+          "redirects": [],
+          "body_path": "work/pair-live-2026-12-16/feeds/raw/a248b1c3a2cd38596051.body",
+          "format": "rss",
+          "item_count": 10,
+          "latest_article_published_at": "2026-12-15T20:56:19+00:00",
+          "latest_article_date_raw": "Tue, 15 Dec 2026 20:56:19 +0000",
+          "latest_article_url": "https://www.wuxibiologics.com/cro-services/resources/conferences/nextgen-biomed-2027/",
+          "latest_article_title": "NextGen BioMed 2027 | Conferences | WuXi Biologics"
+        },
+        "robots": {
+          "url": "https://www.wuxibiologics.com/robots.txt",
+          "requested_url": "https://www.wuxibiologics.com/robots.txt",
+          "resolved_url": "https://www.wuxibiologics.com/robots.txt",
+          "observed_at": "2026-12-16T09:59:59.731770+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 10:00:00 GMT",
+          "content_type": "text/plain",
+          "body_sha256": "3dc29560e8146c5e5d1ad769d518032bf6e067f610e7d8e31b0c61f0c396bbdf",
+          "bytes": 437,
+          "body": "User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no, use=reference\nAllow: /\n \nUser-agent: GPTBot\nDisallow: /\nUser-agent: Applebot-Extended\nDisallow: /\nUser-agent: ClaudeBot\nDisallow: /\n \nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: Claude-User\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\n \nSitemap: https://www.wuxibiologics.com/sitemap_index.xml\n",
+          "crawl_delay_seconds": 0,
+          "allowed_source": true
+        },
+        "feed_content_observation": {
+          "items_missing_body": 8,
+          "captured_item_count": 10,
+          "body_presence_not_guaranteed": true,
+          "fulltext_article_requests": 0
+        },
+        "runtime_replay": {
+          "slug": "wuxi-biologics",
+          "url": "https://www.wuxibiologics.com/feed/",
+          "success": true,
+          "network_requests": 0,
+          "replayed_requests": 1,
+          "done": true,
+          "retrieved_total": 10,
+          "rejected_links": 0,
+          "matched_total": 0
+        },
+        "scope": "Publisher RSS title, date, canonical URL and feed-provided content only. No article fulltext was fetched. Current topical admission is measured separately; no event or relationship is approved.",
+        "collection_mode": "index_metadata",
+        "official_index_verified": true,
+        "collection_mode_review": {
+          "decision": "approved_index_metadata",
+          "index_url": "https://www.wuxibiologics.com/feed/",
+          "content_level": "index_metadata",
+          "fulltext_status": "not_fetched",
+          "reviewed_on": "2026-12-16",
+          "scope": "This feed includes titles without article bodies. Collect titles, verified URLs and stated dates only.",
+          "validated_index_sha256": "657421a61fa848e6812db388741dc0d4be87e94ef63e4008c2d1ca9761e7a043"
+        }
+      }
+    },
+    {
+      "registry_key": "atomwise-official-blog-rss",
+      "company_slug": "atomwise",
+      "name": "Numerion Labs official blog RSS",
+      "source_type": "rss",
+      "adapter": "rss",
+      "url": "https://blog.numerionlabs.ai/rss.xml",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "official_feed_verified": true,
+        "allowed_hosts": [
+          "blog.numerionlabs.ai"
+        ],
+        "request_interval_seconds": 2,
+        "query_version": "industry-extended-rss-2026-12-v1",
+        "integration_status": "existing_rss_adapter",
+        "operational_status": "verified_feed_endpoint",
+        "company_identity": {
+          "canonical_slug": "atomwise",
+          "official_website": "https://numerionlabs.ai/",
+          "evidence": {
+            "url": "https://blog.numerionlabs.ai/",
+            "requested_url": "https://blog.numerionlabs.ai/",
+            "resolved_url": "https://blog.numerionlabs.ai/",
+            "observed_at": "2026-12-16T09:58:45.276746+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 09:58:45 GMT",
+            "body_sha256": "395289b016f15fb0f0271ee354c05515898ca7c08f4e253111e813d5e99c41b8",
+            "bytes": 18258,
+            "body_path": "work/pair-live-2026-12-16/feeds/raw/1b4bff24702f60084f22.body",
+            "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+          }
+        },
+        "provenance": {
+          "method": "official_column_feed_backlink",
+          "discovered_on": "https://blog.numerionlabs.ai/",
+          "chain": [
+            {
+              "url": "https://blog.numerionlabs.ai/",
+              "requested_url": "https://blog.numerionlabs.ai/",
+              "resolved_url": "https://blog.numerionlabs.ai/",
+              "observed_at": "2026-12-16T09:58:45.276746+00:00",
+              "http_status": 200,
+              "http_date": "Wed, 16 Dec 2026 09:58:45 GMT",
+              "body_sha256": "395289b016f15fb0f0271ee354c05515898ca7c08f4e253111e813d5e99c41b8",
+              "bytes": 18258,
+              "body_path": "work/pair-live-2026-12-16/feeds/raw/1b4bff24702f60084f22.body",
+              "page_url": "https://blog.numerionlabs.ai/",
+              "href": "https://blog.numerionlabs.ai/rss.xml",
+              "target_url": "https://blog.numerionlabs.ai/rss.xml"
+            }
+          ],
+          "live_validated_at": "2026-12-16T10:00:10.967839+00:00"
+        },
+        "http_observation": {
+          "url": "https://blog.numerionlabs.ai/rss.xml",
+          "requested_url": "https://blog.numerionlabs.ai/rss.xml",
+          "resolved_url": "https://blog.numerionlabs.ai/rss.xml",
+          "observed_at": "2026-12-16T10:00:10.967839+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 10:00:11 GMT",
+          "content_type": "text/xml; charset=UTF-8",
+          "body_sha256": "a4660c2b145fff5e187b8d0352e00003b6e07294c93e46422519471866c2e00e",
+          "bytes": 3308,
+          "redirects": [],
+          "body_path": "work/pair-live-2026-12-16/feeds/raw/248264ef612da4ae2211.body",
+          "format": "rss",
+          "item_count": 1,
+          "latest_article_published_at": "2025-10-29T11:45:00+00:00",
+          "latest_article_date_raw": "Wed, 29 Oct 2025 11:45:00 GMT",
+          "latest_article_url": "https://blog.numerionlabs.ai/screening-with-apex",
+          "latest_article_title": "Screening billions of compounds in seconds with APEX"
+        },
+        "robots": {
+          "url": "https://blog.numerionlabs.ai/robots.txt",
+          "requested_url": "https://blog.numerionlabs.ai/robots.txt",
+          "resolved_url": "https://blog.numerionlabs.ai/robots.txt",
+          "observed_at": "2026-12-16T09:58:43.274694+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:58:44 GMT",
+          "content_type": "text/plain; charset=utf-8",
+          "body_sha256": "0ef69c5b132cf25c1b6728821562b29534fa76b9accf6783a6ef814e1253b7cf",
+          "bytes": 245,
+          "body": "User-agent: *\n            Disallow: /sample-*\n            Disallow: /blog/sample-*\n          \nDisallow: /_hcms/preview/\nDisallow: /hs/manage-preferences/\nDisallow: /hs/preferences-center/\nDisallow: /*?*hs_preview=*\nDisallow: /*?*hsCacheBuster=*\n",
+          "crawl_delay_seconds": 0,
+          "allowed_source": true
+        },
+        "feed_content_observation": {
+          "items_missing_body": 0,
+          "captured_item_count": 1,
+          "body_presence_not_guaranteed": false,
+          "fulltext_article_requests": 0
+        },
+        "runtime_replay": {
+          "slug": "atomwise",
+          "url": "https://blog.numerionlabs.ai/rss.xml",
+          "success": true,
+          "network_requests": 0,
+          "replayed_requests": 1,
+          "done": true,
+          "retrieved_total": 1,
+          "rejected_links": 0,
+          "matched_total": 0
+        },
+        "scope": "Publisher RSS title, date, canonical URL and feed-provided content only. No article fulltext was fetched. Current topical admission is measured separately; no event or relationship is approved."
+      }
+    },
+    {
+      "registry_key": "atomwise-official-rss",
+      "company_slug": "atomwise",
+      "name": "Numerion Labs official RSS",
+      "source_type": "rss",
+      "adapter": "rss",
+      "url": "https://numerionlabs.ai/feed/",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "official_feed_verified": true,
+        "allowed_hosts": [
+          "numerionlabs.ai"
+        ],
+        "request_interval_seconds": 10.0,
+        "query_version": "industry-extended-rss-2026-12-v1",
+        "integration_status": "existing_rss_adapter",
+        "operational_status": "verified_feed_endpoint",
+        "company_identity": {
+          "canonical_slug": "atomwise",
+          "official_website": "https://numerionlabs.ai/",
+          "evidence": {
+            "requested_url": "https://numerionlabs.ai/news/",
+            "resolved_url": "https://numerionlabs.ai/news/",
+            "bytes": 318334,
+            "observed_at": "2026-12-16T09:17:45.301224+00:00",
+            "body_sha256": "0fa075fa4a5c832852ae229d96b85886d2a213d8c2d769ef36fefa7c54d71775",
+            "http_status": 200,
+            "url": "https://numerionlabs.ai/news/",
+            "cached_body_path": "work/unified-scan-2026-12-16/domestic/section-recheck-atomwise-newsroom.html",
+            "http_date": "Wed, 16 Dec 2026 09:17:44 GMT",
+            "metadata_enrichment_reference": "work/unified-scan-2026-12-16/recheck/checks/atomwise.json",
+            "summary": "Official company-domain column with an exact feed backlink; ownership observation only, not independent validation of publisher claims."
+          }
+        },
+        "provenance": {
+          "method": "official_column_feed_backlink",
+          "discovered_on": "https://numerionlabs.ai/news/",
+          "chain": [
+            {
+              "requested_url": "https://numerionlabs.ai/news/",
+              "resolved_url": "https://numerionlabs.ai/news/",
+              "bytes": 318334,
+              "observed_at": "2026-12-16T09:17:45.301224+00:00",
+              "body_sha256": "0fa075fa4a5c832852ae229d96b85886d2a213d8c2d769ef36fefa7c54d71775",
+              "http_status": 200,
+              "url": "https://numerionlabs.ai/news/",
+              "cached_body_path": "work/unified-scan-2026-12-16/domestic/section-recheck-atomwise-newsroom.html",
+              "http_date": "Wed, 16 Dec 2026 09:17:44 GMT",
+              "metadata_enrichment_reference": "work/unified-scan-2026-12-16/recheck/checks/atomwise.json",
+              "page_url": "https://numerionlabs.ai/news/",
+              "href": "https://numerionlabs.ai/feed/",
+              "target_url": "https://numerionlabs.ai/feed/"
+            }
+          ],
+          "live_validated_at": "2026-12-16T10:00:10.967961+00:00"
+        },
+        "http_observation": {
+          "url": "https://numerionlabs.ai/feed/",
+          "requested_url": "https://numerionlabs.ai/feed/",
+          "resolved_url": "https://numerionlabs.ai/feed/",
+          "observed_at": "2026-12-16T10:00:10.967961+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 10:00:11 GMT",
+          "content_type": "application/rss+xml; charset=UTF-8",
+          "body_sha256": "9f8143c149403ec030793ad2c92044380e95b2c9e9db446dadaeeb15c9d9bda5",
+          "bytes": 6211,
+          "redirects": [],
+          "body_path": "work/pair-live-2026-12-16/feeds/raw/fe5a65243b9fb459b2e9.body",
+          "format": "rss",
+          "item_count": 1,
+          "latest_article_published_at": "2025-11-12T21:26:15+00:00",
+          "latest_article_date_raw": "Wed, 12 Nov 2025 21:26:15 +0000",
+          "latest_article_url": "https://numerionlabs.ai/numerion-labs-publishes-breakthrough-ai-research-on-ultra-fast-screening-of-hyper-scalable-virtual-libraries-with-nvidia/",
+          "latest_article_title": "Numerion Labs Publishes Breakthrough AI Research on Ultra-Fast Screening of Hyper-Scalable Virtual Libraries with NVIDIA"
+        },
+        "robots": {
+          "url": "https://numerionlabs.ai/robots.txt",
+          "requested_url": "https://numerionlabs.ai/robots.txt",
+          "resolved_url": "https://numerionlabs.ai/robots.txt",
+          "observed_at": "2026-12-16T09:58:43.763939+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:58:44 GMT",
+          "content_type": "text/plain; charset=utf-8",
+          "body_sha256": "d2f7d8934f0a7465e81ce0ac1e754cad055c95dcb284be0be42a76be7de07f47",
+          "bytes": 311,
+          "body": "# This file is automatically added by Rank Math SEO plugin to help a website index better\n# More info: https://rankmath.com/?utm_source=Plugin&utm_medium=Robots&utm_campaign=WP\nUser-Agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nCrawl-delay: 10\n\nSitemap: https://numerionlabs.ai/sitemap_index.xml",
+          "crawl_delay_seconds": 10.0,
+          "allowed_source": true
+        },
+        "feed_content_observation": {
+          "items_missing_body": 0,
+          "captured_item_count": 1,
+          "body_presence_not_guaranteed": false,
+          "fulltext_article_requests": 0
+        },
+        "runtime_replay": {
+          "slug": "atomwise",
+          "url": "https://numerionlabs.ai/feed/",
+          "success": true,
+          "network_requests": 0,
+          "replayed_requests": 1,
+          "done": true,
+          "retrieved_total": 1,
+          "rejected_links": 0,
+          "matched_total": 1
+        },
+        "scope": "Publisher RSS title, date, canonical URL and feed-provided content only. No article fulltext was fetched. Current topical admission is measured separately; no event or relationship is approved."
+      }
+    }
+  ],
+  "event_candidates": []
+}

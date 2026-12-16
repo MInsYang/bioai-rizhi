@@ -159,3 +159,22 @@ def test_graph_predicate_precedes_limit_and_funding_links_use_only_public_events
         c.execute("UPDATE events SET review_status='rejected' WHERE id=%s", (eid,))
     assert client.get('/api/graph', params={'predicate': 'invests_in', 'days': 0}).json()['edges'] == []
     assert client.get('/api/records', params={'industry_event': 'funding', 'academic': 'false', 'days': 0, 'q': 'Graph fixture'}).json()['items'][0]['funding_event_ids'] == []
+
+
+def test_official_financing_titles_are_separate_and_never_substitute_collection_dates():
+    with connection() as c:
+        sid = uuid.uuid4()
+        c.execute("""INSERT INTO sources(id,name,source_type,url,poll_profile,verified,verification_status)
+        VALUES (%s,'Fixture','newsroom','https://example.test/news','P1',true,'verified')""", (sid,))
+        for title in ['Sample raises $20M for research','Sample raises full-year guidance by $20M']:
+            rid=uuid.uuid4()
+            c.execute("""INSERT INTO raw_items(id,source_id,title,canonical_url,content_text,content_hash,raw_payload)
+            VALUES (%s,%s,%s,%s,'',%s,%s)""",(rid,sid,title,'https://example.test/'+str(rid),rid.hex*2,
+                Jsonb(dict(format='official_index',content_level='index_metadata',fulltext_status='not_fetched'))))
+    params=dict(days=0,industry_event='funding_index',academic='false')
+    assert client.get('/api/records',params=params).status_code == 422
+    params['collection_mode']='index_metadata'
+    rows=client.get('/api/records',params=params).json()['items']
+    assert len(rows)==1 and not rows[0]['excerpt']
+    assert client.get('/api/records',params={**params,'days':30}).json()['total']==0
+    assert client.get('/api/records',params={'days':0,'industry_event':'funding'}).json()['total']==0

@@ -240,8 +240,8 @@ export async function apiRead(path, input, sql) {
      (SELECT count(*) FROM public_resources r WHERE ${isAcademicSQL()} AND (${relevantAcademic})
       AND jsonb_array_length(CASE WHEN jsonb_typeof(r.raw_payload->'classification'->'topic_ids')='array' THEN r.raw_payload->'classification'->'topic_ids' ELSE '[]'::jsonb END)>0) AS selected_academic_records,
      (SELECT count(*) FROM public_records) AS all_records,
-     (SELECT count(*) FROM sources WHERE verified AND enabled AND adapter<>'unsupported') AS connected_sources,
-     (SELECT count(*) FROM sources WHERE verified AND enabled AND config->>'cloud_runtime_enabled'='true' AND adapter IN ('europepmc','pubmed','biorxiv','crossref','rss','official_html')) AS cloud_connected_sources,
+     (SELECT count(*) FROM sources WHERE verified AND enabled AND adapter<>'unsupported' AND (adapter<>'youtube_websub' OR (config->>'lease_until')::timestamptz>now())) AS connected_sources,
+     (SELECT count(*) FROM sources WHERE verified AND enabled AND config->>'cloud_runtime_enabled'='true' AND adapter IN ('europepmc','pubmed','biorxiv','crossref','rss','official_html','youtube_websub') AND (adapter<>'youtube_websub' OR (config->>'lease_until')::timestamptz>now())) AS cloud_connected_sources,
      (SELECT count(*) FROM sources) AS sources,
      (SELECT max(last_success_at) FROM sources WHERE verified) AS last_success_at,
      (SELECT count(*) FROM relations r JOIN public_events e ON e.id=r.event_id) AS relations,
@@ -290,7 +290,7 @@ export async function apiRead(path, input, sql) {
     [row.alias_records, row.identity_links, row.sources, row.events, row.relations] = await Promise.all([
       sql.query('SELECT alias,alias_type,verification_status,valid_from,valid_to FROM company_aliases WHERE company_id=$1', [row.id]),
       sql.query('SELECT * FROM company_identity_links WHERE company_id=$1', [row.id]),
-      sql.query(`SELECT id,name,registry_key,source_type,url,platform,verified,verification_status,enabled,adapter,last_success_at,next_poll_at,consecutive_failures,config->>'collection_mode' AS collection_mode,config->>'integration_status' AS integration_status,COALESCE(config->>'cloud_runtime_enabled'='true',false) AS cloud_runtime_enabled FROM sources WHERE company_id=$1 AND (source_type<>'social' OR verified) ORDER BY source_type,url`, [row.id]),
+      sql.query(`SELECT id,name,registry_key,source_type,url,platform,verified,verification_status,enabled,adapter,last_success_at,next_poll_at,consecutive_failures,config->>'collection_mode' AS collection_mode,config->>'integration_status' AS integration_status,COALESCE(config->>'cloud_runtime_enabled'='true' AND (adapter<>'youtube_websub' OR (config->>'lease_until')::timestamptz>now()),false) AS cloud_runtime_enabled FROM sources WHERE company_id=$1 AND (source_type<>'social' OR verified) ORDER BY source_type,url`, [row.id]),
       sql.query("SELECT DISTINCT e.* FROM public_events e JOIN event_entities ee ON ee.event_id=e.id WHERE ee.entity_id=$1 AND ee.entity_type='company' AND e.review_status='approved' ORDER BY e.published_at DESC NULLS LAST LIMIT 100", [row.id]),
       sql.query("SELECT r.* FROM relations r JOIN public_events e ON e.id=r.event_id WHERE (r.subject_id=$1 OR r.object_id=$2) AND e.review_status='approved' AND EXISTS(SELECT 1 FROM event_evidence v WHERE v.event_id=e.id)", [row.id, row.id]),
     ]);
@@ -334,12 +334,12 @@ export async function apiRead(path, input, sql) {
     if (academic !== null) c.clauses.push(isAcademicSQL()+' IS '+(academic?'TRUE':'NOT TRUE'));
     const journalTier=journalConditions(params,c,academic);
     const industryEvent = params.get('industry_event') || '';
-    if (industryEvent && industryEvent !== 'funding') fail(422, 'Unknown industry_event');
+    if (industryEvent && !['funding','funding_index'].includes(industryEvent)) fail(422, 'Unknown industry_event');
     const q = params.get('q') || '';
     if (q) {
       const pattern = '%' + q + '%';
       let search = `r.title ILIKE ${c.p(pattern)} OR r.content_text ILIKE ${c.p(pattern)}`;
-      if (industryEvent === 'funding') search += ' OR ' + FUNDING_COMPANY_SEARCH_SQL.replaceAll('{query}', () => c.p(pattern));
+      if (industryEvent) search += ' OR ' + FUNDING_COMPANY_SEARCH_SQL.replaceAll('{query}', () => c.p(pattern));
       c.clauses.push('(' + search + ')');
     }
     if (params.get('company')) c.clauses.push(`r.company_slug=${c.p(params.get('company'))}`);
@@ -349,11 +349,27 @@ export async function apiRead(path, input, sql) {
     const directory = "r.raw_payload->>'content_level'='index_metadata'";
     if (collectionMode === 'index_metadata') c.clauses.push(directory);
     if (collectionMode === 'existing') c.clauses.push("r.raw_payload->>'content_level' IS DISTINCT FROM 'index_metadata'");
-    const directoryContext = params.get('company') === 'iambic-therapeutics'
-      || params.get('source') === 'iambic-official-newsroom' || collectionMode === 'index_metadata';
-    // Only the approved Iambic directory (or an explicit metadata query) widens
-    // the default scope. Other company/source searches keep their focused gate.
+    // Directory scope is granted to reviewed indexes. Do not infer it from a URL or slug prefix.
+    let directoryContext = collectionMode === 'index_metadata' || params.get('company') === 'iambic-therapeutics'
+      || params.get('source') === 'iambic-official-newsroom';
+    if (!directoryContext && (params.get('company') || params.get('source'))) {
+      const approved = await sql.query(`SELECT 1 AS approved_index FROM sources s JOIN companies c ON c.id=s.company_id
+        WHERE s.verified AND s.config->>'collection_mode'='index_metadata' AND s.config->>'official_index_verified'='true'
+        AND ($1::text IS NULL OR c.slug=$1) AND ($2::text IS NULL OR s.registry_key=$2) LIMIT 1`,
+        [params.get('company') || null,params.get('source') || null]);
+      directoryContext = approved[0]?.approved_index === 1;
+    }
+
     const focus = topicConditions(params, c, 'r.raw_payload', !directoryContext);
+    if (industryEvent === 'funding_index') {
+      if (collectionMode !== 'index_metadata') fail(422, 'Funding index requires index_metadata');
+      // Never build investment edges, cite as evidence or infer a publication date from a directory title.
+      c.clauses.push(`${isAcademicSQL()} IS NOT TRUE`, "r.raw_payload->>'format'='official_index'",
+        "r.raw_payload->>'fulltext_status'='not_fetched'", "btrim(COALESCE(r.content_text,''))=''",
+        `r.title ~* ${c.p(FUNDING_TITLE_PATTERN)}`, `r.title !~* ${c.p(FUNDING_NOISE_PATTERN)}`,
+        "r.title !~* 'raises? (full.year|revenue|earnings|profit)|guidance|筹划|拟融资|寻求融资|拟完成|seeks? funding|plans to raise'");
+      if(params.get('start')||params.get('end')||integer(params,'days',30,0,3660)>0)c.clauses.push('r.published_at IS NOT NULL');
+    }
     if (industryEvent === 'funding') {
       c.clauses.push(scopeEligibilitySQL('r.raw_payload'), `${isAcademicSQL()} IS NOT TRUE`,
         "r.raw_payload->>'content_level' IS DISTINCT FROM 'index_metadata'",
@@ -379,7 +395,7 @@ export async function apiRead(path, input, sql) {
   }
   if (path === '/api/sources') {
     const rows = await sql.query(`SELECT s.id,s.name,s.registry_key,s.source_type,s.url,s.verified,s.verification_status,s.enabled,s.adapter,s.last_success_at,s.next_poll_at,s.consecutive_failures,
-      c.slug AS company_slug,c.name_zh,c.name_en,p.ttl_hours,COALESCE(s.config->>'cloud_runtime_enabled'='true',false) AS cloud_runtime_enabled,
+      c.slug AS company_slug,c.name_zh,c.name_en,p.ttl_hours,COALESCE(s.config->>'cloud_runtime_enabled'='true' AND (s.adapter<>'youtube_websub' OR (s.config->>'lease_until')::timestamptz>now()),false) AS cloud_runtime_enabled,
       s.config->>'collection_mode' AS collection_mode,s.config->>'integration_status' AS integration_status,s.config->>'operational_status' AS operational_status,
       s.config->>'api_documentation' AS api_documentation,s.config->>'journal_policy_version' AS journal_policy_version,
       COALESCE(s.config->>'selected_journals_only'='true',false) AS selected_journals_only,

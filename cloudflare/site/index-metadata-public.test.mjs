@@ -44,7 +44,7 @@ test('research feed excludes metadata while company/source queries preserve thei
     const queries=[];
     const sql={query:async(text,args)=>{queries.push({text,args});return text.startsWith('SELECT count')?[{n:0}]:[];}};
     await apiRead('/api/records',params,sql);
-    const where=queries[0].text;
+    const where=queries.find(q=>q.text.startsWith('SELECT count')).text;
     if (expected==='research') {assert.match(where,/content_level' IS DISTINCT FROM 'index_metadata'/);assert.match(where,/in_scope/);}
     if (expected==='directory') {assert.doesNotMatch(where,/in_scope|relevant|content_level/);}
     if (expected==='metadata') {assert.match(where,/content_level'='index_metadata'/);assert.doesNotMatch(where,/in_scope/);}
@@ -135,4 +135,20 @@ test('MCP preserves the directory contract, source mode, provenance whitelist, a
   const status=await mcp('get_source_status',{language:'en'},async path=>path==='/api/topics'?{items:[]}:[{name:'Iambic',collection_mode:'index_metadata'},{name:'Historical'}]);
   assert.equal(status.data.items[0].collection_mode,'index_metadata');assert.equal(status.data.items[1].collection_mode,null);
   assert.match(status.data.status_note,/not full-text availability/);
+});
+
+test('additional verified indexes appear in the corresponding company and source views only', async () => {
+  for (const params of [{company:'abcellera'},{source:'section-abcellera-d27cf497cb'}]) {
+    const queries=[];
+    const sql={query:async(text,args)=>{
+      queries.push({text,args});
+      if(text.includes('AS approved_index'))return [{approved_index:1}];
+      return text.startsWith('SELECT count')?[{n:0}]:[];
+    }};
+    const data=await apiRead('/api/records',params,sql);
+    assert.equal(data.focused,false);
+    assert.match(queries[0].text,/s.verified AND .*official_index_verified/);
+    assert.deepEqual(queries[0].args,[params.company || null,params.source || null]);
+    assert.doesNotMatch(queries[1].text,/content_level|in_scope/);
+  }
 });

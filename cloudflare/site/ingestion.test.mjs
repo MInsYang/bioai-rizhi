@@ -383,3 +383,25 @@ test('PostgreSQL RPC leases, checkpoints, retries and hourly slots', {skip:proce
     await db.end();await admin.query('DROP DATABASE '+name+' WITH (FORCE)');await admin.end();
   }
 });
+
+test('RSS descriptions survive an empty media:content tag and a missing body never turns into an article',async()=>{
+  const s=source('rss');
+  s.config={...s.config,query_version:'industry-extended-rss-2026-12-v1',allowed_hosts:['www.xtalpi.com'],official_feed_verified:true};
+  const sql=mockSQL(s),m=msg();
+  const item=(id,desc)=>'<item><title>晶泰 AI 制药新药进展</title><link>https://www.xtalpi.com/news/'+id+'/</link><guid>'+id+'</guid><pubDate>Tue, 21 Apr 2026 16:29:22 +0000</pubDate><media:content url="https://www.xtalpi.com/photo.jpg"/>'+desc+'</item>';
+  const body='<rss xmlns:media="http://search.yahoo.com/mrss/"><channel>'+item('one','<description>AI 药物研发创新药候选药物</description>')+item('two','')+'</channel></rss>';
+  await consume({messages:[m]},envFor(body),sql);
+  const rows=JSON.parse(callOf(sql,'ingestion_finish').params[2]);
+  assert.equal(rows.length,1);assert.equal(rows[0].content_text,'AI 药物研发创新药候选药物');
+  assert.equal(rows[0].external_id,'one');
+});
+
+test('title-only industry RSS is stored as index metadata with no summary or body',async()=>{
+  const s=source('rss');s.config={...s.config,query_version:'industry-extended-rss-2026-12-v1',allowed_hosts:['www.xtalpi.com'],
+    official_feed_verified:true,official_index_verified:true,collection_mode:'index_metadata',collection_mode_review:{index_url:s.url}};
+  const sql=mockSQL(s);
+  await consume({messages:[msg()]},envFor('<rss><channel><item><title>Company notice</title><link>https://www.xtalpi.com/news/a/</link><pubDate>Tue, 21 Apr 2026 16:29:22 +0000</pubDate></item></channel></rss>'),sql);
+  const row=JSON.parse(callOf(sql,'ingestion_finish').params[2])[0];
+  assert.equal(row.content_text,'');assert.equal(row.raw_payload.fulltext_status,'not_fetched');
+  assert.equal(row.raw_payload.classification.input_scope,'title_only');assert.equal(row.raw_payload.content_level,'index_metadata');
+});

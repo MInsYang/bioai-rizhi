@@ -1,0 +1,2008 @@
+{
+  "metadata": {
+    "version": "profile-completion-2026-12-v1",
+    "profile_count": 34,
+    "website_correction_count": 2,
+    "website_check_count": 36,
+    "focus_refinement_count": 4,
+    "observed_at": "2026-12-16T10:03:13.953784+00:00",
+    "scope": "Short company-stated business descriptions and current official links. Search excerpts confirm official material, not successful direct crawler access. No articles, accounts, events or relations are approved."
+  },
+  "profiles": [
+    {
+      "slug": "10x-genomics",
+      "name_en": "10x Genomics",
+      "name_zh": "",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.10xgenomics.com/",
+        "focus": [
+          "单细胞组学",
+          "空间组学"
+        ]
+      },
+      "notes": "提供单细胞、空间及原位分析技术，以及配套仪器、试剂和软件，用于解析复杂生物系统。",
+      "focus": [
+        "单细胞组学",
+        "空间组学"
+      ],
+      "evidence_url": "https://www.10xgenomics.com/company",
+      "evidence_title": "Company | 10x Genomics",
+      "evidence_text": "single cell, spatial, and in situ technologies",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "6a494a0cb6bea16f51b5ad2aab4cc7bbce87f9ab92d6b9f8d4124d84502f4da5"
+    },
+    {
+      "slug": "abbvie",
+      "name_en": "AbbVie",
+      "name_zh": "艾伯维",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.abbvie.com/",
+        "focus": [
+          "免疫",
+          "肿瘤",
+          "神经科学"
+        ]
+      },
+      "notes": "研发和提供创新药物，主要研究方向包括免疫、肿瘤和神经科学等疾病领域。",
+      "focus": [
+        "免疫",
+        "肿瘤",
+        "神经科学"
+      ],
+      "evidence_url": "https://www.abbvie.com/science/areas-of-focus.html",
+      "evidence_title": "Areas of Focus | AbbVie",
+      "evidence_text": "immunology, oncology, neuroscience and beyond",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "df76a91fb7c191bfdb27d41976bb3879c83f6d2531656b201b327e86ac415b1d"
+    },
+    {
+      "slug": "acrobiosystems",
+      "name_en": "ACROBiosystems",
+      "name_zh": "百普赛斯",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.acrobiosystems.com/",
+        "focus": [
+          "重组蛋白",
+          "抗体",
+          "细胞基因治疗试剂"
+        ]
+      },
+      "notes": "提供重组蛋白、抗体、试剂盒及科研服务，支持生物药研发、生产和临床应用。",
+      "focus": [
+        "重组蛋白",
+        "抗体",
+        "细胞基因治疗试剂"
+      ],
+      "evidence_url": "https://www.acrobiosystems.com/about-us",
+      "evidence_title": "About Us | ACROBiosystems",
+      "evidence_text": "recombinant proteins, kits, antibodies, scientific services",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "1bc48c6b03389d323a3a9945e02ce72d97d3ce5ded28263128ebef90ab519333"
+    },
+    {
+      "slug": "akeso",
+      "name_en": "Akeso",
+      "name_zh": "康方生物",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.akesobio.com/",
+        "focus": [
+          "双特异抗体",
+          "肿瘤",
+          "免疫"
+        ]
+      },
+      "notes": "从事创新生物药研发和商业化，建设双抗、多抗及抗体偶联药物等技术平台。",
+      "focus": [
+        "双特异抗体",
+        "肿瘤",
+        "免疫"
+      ],
+      "evidence_url": "https://akesobio.com/cn/rd-and-science/rd-platform",
+      "evidence_title": "康方生物 | 技术平台",
+      "evidence_text": "双特异性抗体药物为基石的联合疗法研究",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "aed1cc0c4342d21a8a2875421cc2cdb77fe292e52f6d36d478105fce4f6d73de"
+    },
+    {
+      "slug": "astellas-pharma",
+      "name_en": "Astellas Pharma",
+      "name_zh": "安斯泰来",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.astellas.com/",
+        "focus": [
+          "肿瘤",
+          "泌尿",
+          "基因治疗"
+        ]
+      },
+      "notes": "研发和提供创新药物，产品覆盖肿瘤、眼科、泌尿、免疫和女性健康等领域。",
+      "focus": [
+        "肿瘤",
+        "眼科",
+        "泌尿",
+        "基因治疗"
+      ],
+      "evidence_url": "https://www.astellas.com/en/science/medicines-and-disease-areas",
+      "evidence_title": "Astellas Medicines, Products, and Therapeutic Areas",
+      "evidence_text": "oncology, ophthalmology, urology, immunology and women’s health",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "15ca206b5c9ad34a68204f61125bab131980b8e8a73ee450dbca40db9fb5d39b",
+      "supplementary_evidence": [
+        {
+          "evidence_url": "https://www.astellas.com/en/science/research-and-development/pipeline",
+          "evidence_text": "ASP2957 is a next-generation investigational AAV gene therapy.",
+          "observed_at": "2026-12-16T10:03:13.953784+00:00"
+        }
+      ]
+    },
+    {
+      "slug": "astrazeneca",
+      "name_en": "AstraZeneca",
+      "name_zh": "阿斯利康",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.astrazeneca.com/",
+        "focus": [
+          "肿瘤",
+          "心肾代谢",
+          "呼吸免疫"
+        ]
+      },
+      "notes": "从事药物发现、开发与商业化，重点覆盖肿瘤、心肾代谢、呼吸免疫及罕见病。",
+      "focus": [
+        "肿瘤",
+        "心肾代谢",
+        "呼吸免疫"
+      ],
+      "evidence_url": "https://www.astrazeneca.com/our-therapy-areas.html",
+      "evidence_title": "Our therapy areas | AstraZeneca",
+      "evidence_text": "Oncology; BioPharmaceuticals; Rare Disease",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "29570afd75ea7a45cade0aadfcc007c0895e0f19b964c8e5b1cb549b2236b4a2"
+    },
+    {
+      "slug": "bayer-pharmaceuticals",
+      "name_en": "Bayer Pharmaceuticals",
+      "name_zh": "拜耳制药",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.bayer.com/en/pharma",
+        "focus": [
+          "心血管",
+          "肿瘤",
+          "女性健康"
+        ]
+      },
+      "notes": "拜耳的制药业务研发处方药与创新疗法，重点涉及心血管、肿瘤和女性健康等领域。",
+      "focus": [
+        "心血管",
+        "肿瘤",
+        "女性健康"
+      ],
+      "evidence_url": "https://www.bayer.com/en/portfolio/pharmaceuticals",
+      "evidence_title": "Pharmaceuticals Division | Bayer",
+      "evidence_text": "cardiovascular diseases, oncology, women’s health, and rare conditions",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "a26b28e2cc4f8f165d22b2edcbbccf1fb94c85b703afb94ba813a451df9ff594"
+    },
+    {
+      "slug": "bgi-genomics",
+      "name_en": "BGI Genomics",
+      "name_zh": "华大基因",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.bgi.com/global/",
+        "focus": [
+          "基因组学",
+          "临床检测",
+          "科研服务"
+        ]
+      },
+      "notes": "依托测序和生物信息技术，提供临床分子诊断解决方案及高通量测序科研服务。",
+      "focus": [
+        "基因组学",
+        "临床检测",
+        "科研服务"
+      ],
+      "evidence_url": "https://www.bgi.com/global/company/about-bgi",
+      "evidence_title": "About BGI Genomics",
+      "evidence_text": "clinical molecular diagnostic solutions and high-throughput sequencing (NGS) research services",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "e0d9449b807c1cdbdbc3a989849c39bb12fbf65c3a80cb6536b6b7ccf039cabd"
+    },
+    {
+      "slug": "bighat-biosciences",
+      "name_en": "BigHat Biosciences",
+      "name_zh": "",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.bighatbio.com/",
+        "focus": [
+          "抗体设计",
+          "机器学习实验闭环"
+        ]
+      },
+      "notes": "结合机器学习、自动化实验和蛋白工程，开展抗体药物的发现、设计与优化。",
+      "focus": [
+        "抗体设计",
+        "机器学习实验闭环"
+      ],
+      "evidence_url": "https://www.bighatbio.com/platform",
+      "evidence_title": "Platform | BigHat Biosciences",
+      "evidence_text": "an ML-native technology stack and a unique, automated wet lab platform",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "7f6d5b2d75c6745224dd510dbe6d3d38e10d1a5a3f86b6049f249ee3adf2bace"
+    },
+    {
+      "slug": "biomap",
+      "name_en": "BioMap",
+      "name_zh": "百图生科",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.biomap.com/",
+        "focus": [
+          "生命科学基础模型",
+          "蛋白设计",
+          "多组学AI"
+        ]
+      },
+      "notes": "开发生命科学基础模型和 BioMap OS 平台，支持生物机制建模、蛋白设计与药物发现。",
+      "focus": [
+        "生命科学基础模型",
+        "蛋白设计",
+        "多组学AI"
+      ],
+      "evidence_url": "https://www.biomap.com/company",
+      "evidence_title": "BioMap | Company",
+      "evidence_text": "AI foundation models for life sciences",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "6224dcbd1731d3293fd1a38d31b6f90e7d57602885e9e2f9f83d1f61fa75e097"
+    },
+    {
+      "slug": "boehringer-ingelheim",
+      "name_en": "Boehringer Ingelheim",
+      "name_zh": "勃林格殷格翰",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.boehringer-ingelheim.com/",
+        "focus": [
+          "心肾代谢",
+          "呼吸",
+          "动物保健"
+        ]
+      },
+      "notes": "从事人用药物、动物保健及生物药合同生产，研发涉及心肾代谢、肿瘤和呼吸等领域。",
+      "focus": [
+        "心肾代谢",
+        "呼吸",
+        "动物保健"
+      ],
+      "evidence_url": "https://www.boehringer-ingelheim.com/careers/explore-our-company/who-are-we",
+      "evidence_title": "Who are we? | Boehringer Ingelheim",
+      "evidence_text": "human pharma, animal health, and biopharmaceutical contract manufacturing",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "79994de5fd39f285d30061c2f99ff32fd812e118f7594c37ec73c3daefb6680a"
+    },
+    {
+      "slug": "cspc-pharmaceutical-group",
+      "name_en": "CSPC Pharmaceutical Group",
+      "name_zh": "石药集团",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.e-cspc.com/",
+        "focus": [
+          "创新药",
+          "制剂",
+          "肿瘤与心血管"
+        ]
+      },
+      "notes": "开展创新药与制剂研发，涉及心脑血管、肿瘤、内分泌及神经精神系统疾病等领域。",
+      "focus": [
+        "创新药",
+        "制剂",
+        "肿瘤与心血管"
+      ],
+      "evidence_url": "https://www.e-cspc.com/about/group_4041.html",
+      "evidence_title": "石药集团 | 集团成员",
+      "evidence_text": "心脑血管、肿瘤、内分泌、神经和精神系统疾病创新药物开发",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "ad9d2bc8250f72ee9ca56a6910ed8f856837e4c486de22091c48244a22cd5c7c"
+    },
+    {
+      "slug": "daiichi-sankyo",
+      "name_en": "Daiichi Sankyo",
+      "name_zh": "第一三共",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.daiichisankyo.com/",
+        "focus": [
+          "ADC",
+          "肿瘤",
+          "心血管"
+        ]
+      },
+      "notes": "研发和提供创新药物，以抗体偶联药物等平台推进肿瘤治疗及其他疾病领域的研发。",
+      "focus": [
+        "ADC",
+        "肿瘤",
+        "心血管"
+      ],
+      "evidence_url": "https://www.daiichisankyo.com/files/news/pressrelease/pdf/202409/20240904_E.pdf",
+      "evidence_title": "Daiichi Sankyo | ADC portfolio",
+      "evidence_text": "two distinct ADC technology platforms discovered in-house by Daiichi Sankyo",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "861a01b2d86c94cd7e8306dacbdcb50855fe0ab47f227f9bb38b4fdfa3f0700d"
+    },
+    {
+      "slug": "dizal",
+      "name_en": "Dizal",
+      "name_zh": "迪哲医药",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.dizalpharma.com/",
+        "focus": [
+          "肿瘤精准治疗",
+          "小分子药物"
+        ]
+      },
+      "notes": "围绕转化科学和分子设计，开展肿瘤及血液疾病创新药物的发现、开发与商业化。",
+      "focus": [
+        "肿瘤精准治疗",
+        "小分子药物"
+      ],
+      "evidence_url": "https://www.dizalpharma.com/",
+      "evidence_title": "About Us | Dizal",
+      "evidence_text": "discovery, development and commercialization of differentiated therapeutics",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "f826e7ec0fdb0908530e1bb6c11f69db1c41fcd926015be69e9854856e966d12"
+    },
+    {
+      "slug": "elix",
+      "name_en": "Elix",
+      "name_zh": "",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.elix-inc.com/",
+        "focus": [
+          "AI药物发现",
+          "机器学习平台"
+        ]
+      },
+      "notes": "运用人工智能开展药物发现，提供分子设计、性质预测及合作研发等支持。",
+      "focus": [
+        "AI药物发现",
+        "机器学习平台"
+      ],
+      "evidence_url": "https://www.elix-inc.com/news/newsrelease/2322/",
+      "evidence_title": "Elix and University of Vienna Joint Research Agreement",
+      "evidence_text": "AI to molecular design and property prediction",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "e2a536cc10052df7d15d5401bad6706618f2e17cf3ab5715d27d88c5e7413f7c"
+    },
+    {
+      "slug": "genecast-biotechnology",
+      "name_en": "Genecast Biotechnology",
+      "name_zh": "臻和科技",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.genecast.com.cn/",
+        "focus": [
+          "肿瘤检测",
+          "精准医疗"
+        ]
+      },
+      "notes": "提供肿瘤分子诊断与检测产品及服务，覆盖用药指导、复发监测和早期筛查。",
+      "focus": [
+        "肿瘤检测",
+        "精准医疗"
+      ],
+      "evidence_url": "https://www.genecast.com.cn/about-us.html",
+      "evidence_title": "关于我们 | 臻和生物",
+      "evidence_text": "用药指导、预后预测及早期筛查三大核心应用场景",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "e0d4d83ac0fba66c882f459beef331563b03d99b1b65805ca51136d906dfba4e"
+    },
+    {
+      "slug": "genemind-biosciences",
+      "name_en": "GeneMind Biosciences",
+      "name_zh": "真迈生物",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.genemind.com/",
+        "focus": [
+          "测序仪",
+          "测序平台"
+        ]
+      },
+      "notes": "研发和制造基因测序仪及配套生命科学工具，提供不同通量的测序平台。",
+      "focus": [
+        "测序仪",
+        "测序平台"
+      ],
+      "evidence_url": "https://www.genemind.com/contact_complex.aspx?nid=7",
+      "evidence_title": "关于真迈 | GeneMind",
+      "evidence_text": "专注基因测序仪和生命组学仪器的技术创新",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "798467d66fd17a1995522e84806e53e177ced6dfa6e728bfa403426986dc7229"
+    },
+    {
+      "slug": "geneseeq",
+      "name_en": "Geneseeq",
+      "name_zh": "世和基因",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.geneseeq.com/",
+        "focus": [
+          "肿瘤基因检测",
+          "伴随诊断",
+          "MRD"
+        ]
+      },
+      "notes": "提供肿瘤基因检测与转化研究服务，业务涉及综合基因组分析、伴随诊断及微小残留病灶检测。",
+      "focus": [
+        "肿瘤基因检测",
+        "伴随诊断",
+        "MRD"
+      ],
+      "evidence_url": "https://na.geneseeq.com/wp-content/uploads/2026/11/Geneseeq-Trifold-Brochure.pdf",
+      "evidence_title": "About Geneseeq | Official Brochure",
+      "evidence_text": "companion diagnostic (CDx) solutions; minimal residual disease (MRD) detection",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "e7d720cad8473f3174224c6272a85763a054050e9aaa880a12e189673ca65f0c"
+    },
+    {
+      "slug": "genscript",
+      "name_en": "GenScript",
+      "name_zh": "金斯瑞",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.genscript.com/",
+        "focus": [
+          "基因合成",
+          "蛋白与抗体",
+          "细胞治疗服务"
+        ]
+      },
+      "notes": "提供基因、寡核苷酸和多肽合成，以及蛋白生产、抗体开发与相关生命科学产品和服务。",
+      "focus": [
+        "基因合成",
+        "蛋白与抗体",
+        "生命科学服务"
+      ],
+      "evidence_url": "https://www.genscript.com/our-business.html",
+      "evidence_title": "Our Business | GenScript",
+      "evidence_text": "DNA synthesis, oligonucleotide synthesis, peptide synthesis, protein production, antibody development",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "151390e77e63c0bb3db397bc57c3fc5da44ad47bbf73abc50236078d0ce4e851"
+    },
+    {
+      "slug": "immunai",
+      "name_en": "Immunai",
+      "name_zh": "",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.immunai.com/",
+        "focus": [
+          "免疫单细胞数据",
+          "AI药物发现"
+        ]
+      },
+      "notes": "结合单细胞多组学、临床前与临床数据及 AI，研究免疫系统并支持药物发现和开发。",
+      "focus": [
+        "免疫单细胞数据",
+        "AI药物发现"
+      ],
+      "evidence_url": "https://www.immunai.com/platform/",
+      "evidence_title": "Platform | Immunai",
+      "evidence_text": "single-cell multiomics, integrating vast preclinical and clinical data",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "5568532930f9e4be26c01c9530e365f8c0081819140cfa6357e575bb54a6ac2d"
+    },
+    {
+      "slug": "innovent-biologics",
+      "name_en": "Innovent Biologics",
+      "name_zh": "信达生物",
+      "before": {
+        "notes": "",
+        "official_website": "https://en.innoventbio.com/",
+        "focus": [
+          "抗体药物",
+          "肿瘤",
+          "代谢"
+        ]
+      },
+      "notes": "开发和生产创新生物药，研发覆盖靶点发现至临床研究，重点涉及肿瘤和代谢疾病。",
+      "focus": [
+        "抗体药物",
+        "肿瘤",
+        "代谢"
+      ],
+      "evidence_url": "https://www.innoventbio.com/about",
+      "evidence_title": "公司简介 | 信达生物",
+      "evidence_text": "覆盖肿瘤、代谢疾病等多个疾病领域",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "b779b37ed4616eed90acaa6a6eb49b889fa57f4255e47156ae1f032ecdf4375b"
+    },
+    {
+      "slug": "johnson-johnson-innovative-medicine",
+      "name_en": "Johnson & Johnson Innovative Medicine",
+      "name_zh": "强生创新制药",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.jnj.com/innovativemedicine",
+        "focus": [
+          "肿瘤",
+          "免疫",
+          "神经科学"
+        ]
+      },
+      "notes": "强生的创新制药业务，研发和提供肿瘤、免疫、神经科学及心血管等领域的药物。",
+      "focus": [
+        "肿瘤",
+        "免疫",
+        "神经科学"
+      ],
+      "evidence_url": "https://www.jnj.com/innovativemedicine/",
+      "evidence_title": "Johnson & Johnson Innovative Medicine",
+      "evidence_text": "Oncology; Immunology; Neuroscience; Cardiovascular",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "be87f8a73aad212194b210fc8f0920c3830528cf58affa9a09d9f9f27e6be89d"
+    },
+    {
+      "slug": "kelun-biotech",
+      "name_en": "Kelun-Biotech",
+      "name_zh": "科伦博泰",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.kelun-biotech.com/",
+        "focus": [
+          "ADC",
+          "创新药"
+        ]
+      },
+      "notes": "从事创新药研发、生产和商业化，围绕 OptiDC 平台开展抗体偶联药物等研发。",
+      "focus": [
+        "ADC",
+        "创新药"
+      ],
+      "evidence_url": "https://en.kelun-biotech.com/aboutUs.aspx?mid=98",
+      "evidence_title": "About Us | Kelun-Biotech",
+      "evidence_text": "integrated ADC and novel DC platform, OptiDC",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "1b312e9f5a36932ceef97df66fd66a65c4f85bce6145cf2ab80eafd51372cc5e"
+    },
+    {
+      "slug": "mobidrop",
+      "name_en": "MobiDrop",
+      "name_zh": "墨卓生物",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.mobidrop.com/",
+        "focus": [
+          "单细胞微流控",
+          "单细胞测序"
+        ]
+      },
+      "notes": "提供单细胞仪器、微流控芯片、试剂及生物信息分析，建设面向 AI 研究的生命数据生产体系。",
+      "focus": [
+        "单细胞微流控",
+        "单细胞测序",
+        "生命数据生产"
+      ],
+      "evidence_url": "https://www.mobidrop.com/zh/about/",
+      "evidence_title": "关于墨卓生物",
+      "evidence_text": "单细胞仪器、微流控芯片、生化试剂、生物信息分析及自动化实验平台",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "7597b06f6f1f8a3bb74f2b83792af6c70c3a126539460861ea7d6137876ac51a"
+    },
+    {
+      "slug": "moleculemind",
+      "name_en": "MoleculeMind",
+      "name_zh": "分子之心",
+      "before": {
+        "notes": "",
+        "official_website": "https://moleculemind.com/",
+        "focus": [
+          "蛋白质基础模型",
+          "分子设计"
+        ]
+      },
+      "notes": "通过 MoleculeOS AI 平台开展蛋白质从头设计和结构优化，涉及抗体、多肽、酶及工业蛋白。",
+      "focus": [
+        "蛋白质基础模型",
+        "分子设计"
+      ],
+      "evidence_url": "https://www.moleculemind.com/",
+      "evidence_title": "MoleculeMind",
+      "evidence_text": "From antibodies, peptides and enzymes to industrial proteins",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "1bafe51bf75cf4ee57b46589b051df5d2f9be610d5bdb50707d74769ff7fdddc"
+    },
+    {
+      "slug": "natera",
+      "name_en": "Natera",
+      "name_zh": "",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.natera.com/",
+        "focus": [
+          "无创产前检测",
+          "MRD",
+          "移植检测"
+        ]
+      },
+      "notes": "以游离 DNA 检测技术开展遗传检测，业务覆盖生育健康、肿瘤检测及移植等器官健康领域。",
+      "focus": [
+        "无创产前检测",
+        "MRD",
+        "移植检测"
+      ],
+      "evidence_url": "https://investor.natera.com/overview/",
+      "evidence_title": "Natera | Investor Relations",
+      "evidence_text": "cell-free DNA (cfDNA) testing; women’s health, oncology, and organ health",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "ea33759fca154e3d6f115a4fd260d2c00389a69fb10a62b0c3714b1106c8ebab"
+    },
+    {
+      "slug": "pacbio",
+      "name_en": "PacBio",
+      "name_zh": "",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.pacb.com/",
+        "focus": [
+          "长读长测序",
+          "HiFi测序"
+        ]
+      },
+      "notes": "开发基因测序系统，以单分子实时 HiFi 长读长测序支持基因组、转录组和表观遗传研究。",
+      "focus": [
+        "长读长测序",
+        "HiFi测序"
+      ],
+      "evidence_url": "https://www.pacb.com/technology/hifi-sequencing/how-it-works/",
+      "evidence_title": "How HiFi sequencing works | PacBio",
+      "evidence_text": "single-molecule, real-time sequencing technology (SMRT)",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "0f64d6222186d1f262546fcbac338445f3d6b4ab60fbf9e802f1c1beb1613986"
+    },
+    {
+      "slug": "pfizer",
+      "name_en": "Pfizer",
+      "name_zh": "辉瑞",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.pfizer.com/",
+        "focus": [
+          "疫苗",
+          "肿瘤",
+          "创新药"
+        ]
+      },
+      "notes": "从事创新药物和疫苗研发，研究方向包括肿瘤、炎症免疫、疫苗与内科疾病。",
+      "focus": [
+        "疫苗",
+        "肿瘤",
+        "创新药"
+      ],
+      "evidence_url": "https://www.pfizer.com/science",
+      "evidence_title": "Our Science | Pfizer",
+      "evidence_text": "Internal Medicine; Inflammation & Immunology; Vaccines; Oncology",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "aa1e8d5abd417a82c2f1d089b24052fc52b3d15f531f9b5bd0e7285b49baff0d"
+    },
+    {
+      "slug": "regeneron",
+      "name_en": "Regeneron",
+      "name_zh": "再生元",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.regeneron.com/",
+        "focus": [
+          "抗体药物",
+          "遗传学",
+          "眼科"
+        ]
+      },
+      "notes": "研发和商业化创新药物，运用抗体技术与人类遗传学研究眼科、炎症和肿瘤等疾病。",
+      "focus": [
+        "抗体药物",
+        "遗传学",
+        "眼科"
+      ],
+      "evidence_url": "https://www.regeneron.com/about/our-company",
+      "evidence_title": "About Regeneron | Our Company",
+      "evidence_text": "fully human antibodies; Regeneron Genetics Center",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "c35103711ef527f07600a09b1204de2f4f9a39323459b9bd1079150e2e487fc4"
+    },
+    {
+      "slug": "relation-therapeutics",
+      "name_en": "Relation Therapeutics",
+      "name_zh": "",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.relationrx.com/",
+        "focus": [
+          "单细胞数据",
+          "疾病生物学",
+          "药物发现"
+        ]
+      },
+      "notes": "结合人类遗传学、单细胞及扰动数据和 AI 模型，研究疾病机制并开展靶点与药物发现。",
+      "focus": [
+        "单细胞数据",
+        "疾病生物学",
+        "药物发现"
+      ],
+      "evidence_url": "https://www.relationrx.com/platform",
+      "evidence_title": "Our Platform | Relation",
+      "evidence_text": "Models trained on single-cell and perturbation screens",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "fce850678de61408e660758bc34d6299889ac69729b743afe816bdcb06f2f583"
+    },
+    {
+      "slug": "tempus-ai",
+      "name_en": "Tempus AI",
+      "name_zh": "",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.tempus.com/",
+        "focus": [
+          "临床数据",
+          "精准医疗",
+          "生成式AI"
+        ]
+      },
+      "notes": "结合临床和分子数据应用 AI，提供精准医疗相关诊断、临床决策和药物研发支持。",
+      "focus": [
+        "临床数据",
+        "精准医疗",
+        "生成式AI"
+      ],
+      "evidence_url": "https://investors.tempus.com/overview/",
+      "evidence_title": "Tempus AI | Company Overview",
+      "evidence_text": "clinical and molecular data; artificial intelligence, including generative AI",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "77446f540ca23ba8283f8273ca681f53eee9d7d2ebce57c49d0dc4de55d8ea36"
+    },
+    {
+      "slug": "terray-therapeutics",
+      "name_en": "Terray Therapeutics",
+      "name_zh": "",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.terraytx.com/",
+        "focus": [
+          "实验数据平台",
+          "AI小分子发现"
+        ]
+      },
+      "notes": "结合大规模化学实验数据与 AI，开展小分子药物发现，并提供合作研发和模型许可。",
+      "focus": [
+        "实验数据平台",
+        "AI小分子发现"
+      ],
+      "evidence_url": "https://www.terraytx.ai/about/",
+      "evidence_title": "About | Terray Therapeutics",
+      "evidence_text": "internal pipeline, partnerships with leading drug researchers, and licensing",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "b68ceb851ea919ad1643f88325acce90cd74d1e25d610f54520dc3d63823aaa4"
+    },
+    {
+      "slug": "vertex-pharmaceuticals",
+      "name_en": "Vertex Pharmaceuticals",
+      "name_zh": "福泰制药",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.vrtx.com/",
+        "focus": [
+          "罕见病",
+          "基因编辑",
+          "囊性纤维化"
+        ]
+      },
+      "notes": "研发严重疾病治疗药物，涵盖囊性纤维化，并推进细胞治疗和基因编辑等治疗方式。",
+      "focus": [
+        "罕见病",
+        "基因编辑",
+        "囊性纤维化"
+      ],
+      "evidence_url": "https://investors.vrtx.com/static-files/100fa78b-e5de-468f-b97f-d7b00dc70a7d",
+      "evidence_title": "Vertex Pharmaceuticals | 2024 Form 10-K (2025-02-13)",
+      "evidence_text": "cystic fibrosis; CRISPR/Cas9 gene-edited cell therapy",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "603ecc79191c553f9dab6d8c2cb84e7f7681e657ba64cfd4c0fb9d378a57ed2b"
+    },
+    {
+      "slug": "zelixir-biotech",
+      "name_en": "Zelixir Biotech",
+      "name_zh": "智峪生科",
+      "before": {
+        "notes": "",
+        "official_website": "https://www.zelixir.com/",
+        "focus": [
+          "AI蛋白设计",
+          "药物发现"
+        ]
+      },
+      "notes": "结合 AI 计算、实验验证和合成生物学，开展生物基原料的研发、生产及产业合作。",
+      "focus": [
+        "AI蛋白设计",
+        "合成生物学",
+        "生物基原料"
+      ],
+      "evidence_url": "https://www.zelixir.com/",
+      "evidence_title": "智峪生科",
+      "evidence_text": "算研产一体化生物智造",
+      "evidence_method": "official_search_excerpt",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "text_sha256": "9b7cc0cb115f9ab80128630363a61fbcda098fe0a93cf9504f73c3873b197eb2"
+    }
+  ],
+  "website_corrections": [
+    {
+      "slug": "terray-therapeutics",
+      "name_en": "Terray Therapeutics",
+      "before": "https://www.terraytx.com/",
+      "after": "https://www.terraytx.ai/",
+      "evidence_url": "https://www.terraytx.ai/careers/",
+      "evidence_text": "官方 Careers 页面同时列明 @terraytx.com 和 @terraytx.ai 为公司合法招聘通信域名，新官网 About 与首页明确标识 Terray Therapeutics。",
+      "evidence_method": "official_page_read",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00"
+    },
+    {
+      "slug": "tahoe-therapeutics",
+      "name_en": "Tahoe Therapeutics",
+      "before": "https://www.tahoebio.ai/",
+      "after": "https://www.tahoelabs.ai/",
+      "evidence_url": "https://www.tahoelabs.ai/",
+      "evidence_text": "旧官网在 web 工具打开时重定向至新站；本机打开不带 www 的旧域名也重定向至新站 HTTP 200，页面保留 Tahoe Therapeutics 公告及 tahoebio.ai 联系方式。",
+      "evidence_method": "official_redirect",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00"
+    }
+  ],
+  "website_checks": [
+    {
+      "slug": "10x-genomics",
+      "official_website": "https://www.10xgenomics.com/",
+      "fetch_status": "robots_unavailable",
+      "fetch_observation": {
+        "slug": "10x-genomics",
+        "official_website": "https://www.10xgenomics.com/",
+        "previous_result": "抓取规则暂不可读",
+        "observed_at": "2026-12-16T09:56:00.247709+00:00",
+        "robots": {
+          "final_url": "https://www.10xgenomics.com/robots.txt",
+          "status": 429,
+          "mime": "text/html; charset=utf-8",
+          "bytes": 25201,
+          "body_sha256": "c51fdbdbb1c22b32d2df1316ad03ec5e1b22e84ed0c99e3782edd5410fdb0803",
+          "observed_at": "2026-12-16T09:56:00.602913+00:00"
+        },
+        "result": "robots_unavailable"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.10xgenomics.com/company",
+      "evidence_title": "Company | 10x Genomics",
+      "evidence_text": "single cell, spatial, and in situ technologies",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.10xgenomics.com/"
+    },
+    {
+      "slug": "abbvie",
+      "official_website": "https://www.abbvie.com/",
+      "fetch_status": "http_error",
+      "fetch_observation": {
+        "slug": "abbvie",
+        "official_website": "https://www.abbvie.com/",
+        "previous_result": "首页访问异常",
+        "observed_at": "2026-12-16T09:56:00.248253+00:00",
+        "robots": {
+          "final_url": "https://www.abbvie.com/robots.txt",
+          "status": 200,
+          "mime": "text/plain; charset=utf-8",
+          "bytes": 1723,
+          "body_sha256": "1361af4e0db66814f8e7db628a77f71798398ab513ffd13ff43b1bf69b8a5cdc",
+          "observed_at": "2026-12-16T09:56:01.923787+00:00"
+        },
+        "homepage": {
+          "final_url": "https://www.abbvie.com/",
+          "status": 403,
+          "mime": "text/html; charset=UTF-8",
+          "bytes": 4545,
+          "body_sha256": "3a6d139a7521864691a99798e4589270ecf69e614a74705665e4310ecf068ca0",
+          "observed_at": "2026-12-16T09:56:03.567238+00:00"
+        },
+        "result": "http_error"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.abbvie.com/science/areas-of-focus.html",
+      "evidence_title": "Areas of Focus | AbbVie",
+      "evidence_text": "immunology, oncology, neuroscience and beyond",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.abbvie.com/"
+    },
+    {
+      "slug": "acrobiosystems",
+      "official_website": "https://www.acrobiosystems.com/",
+      "fetch_status": "identity_review",
+      "fetch_observation": {
+        "slug": "acrobiosystems",
+        "official_website": "https://www.acrobiosystems.com/",
+        "previous_result": "正文或归属待核",
+        "observed_at": "2026-12-16T09:56:00.248440+00:00",
+        "robots": {
+          "final_url": "https://www.acrobiosystems.com/robots.txt",
+          "status": 200,
+          "mime": "text/plain; charset=utf-8",
+          "bytes": 1027,
+          "body_sha256": "650d628f90f3313aca96374385242e90e6804b64bd31883483f76c3065460489",
+          "observed_at": "2026-12-16T09:56:01.976528+00:00"
+        },
+        "homepage": {
+          "final_url": "https://www.acrobiosystems.com/",
+          "status": 200,
+          "mime": "text/html",
+          "bytes": 101257,
+          "body_sha256": "b858d0a4b60d727b523ffd4f523099d5d4174b7149868eb7947f3f0fb3578ca1",
+          "observed_at": "2026-12-16T09:56:05.445986+00:00",
+          "title": "",
+          "visible_chars": 28127,
+          "matched_names": []
+        },
+        "result": "identity_review"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.acrobiosystems.com/about-us",
+      "evidence_title": "About Us | ACROBiosystems",
+      "evidence_text": "recombinant proteins, kits, antibodies, scientific services",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.acrobiosystems.com/"
+    },
+    {
+      "slug": "akeso",
+      "official_website": "https://www.akesobio.com/",
+      "fetch_status": "robots_disallowed",
+      "fetch_observation": {
+        "slug": "akeso",
+        "official_website": "https://www.akesobio.com/",
+        "previous_result": "遵守访问限制",
+        "observed_at": "2026-12-16T09:56:00.248581+00:00",
+        "robots": {
+          "final_url": "https://www.akesobio.com/robots.txt",
+          "status": 200,
+          "mime": "text/plain",
+          "bytes": 324,
+          "body_sha256": "055651b80a54fc19ad437fa4436e73ec7d71f2c971958120cf4a32f6dca9b0f9",
+          "observed_at": "2026-12-16T09:56:01.792124+00:00"
+        },
+        "result": "robots_disallowed"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://akesobio.com/cn/rd-and-science/rd-platform",
+      "evidence_title": "康方生物 | 技术平台",
+      "evidence_text": "双特异性抗体药物为基石的联合疗法研究",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.akesobio.com/"
+    },
+    {
+      "slug": "astellas-pharma",
+      "official_website": "https://www.astellas.com/",
+      "fetch_status": "transport_error",
+      "fetch_observation": {
+        "slug": "astellas-pharma",
+        "official_website": "https://www.astellas.com/",
+        "previous_result": "首页访问异常",
+        "observed_at": "2026-12-16T09:56:00.248633+00:00",
+        "robots": {
+          "final_url": "https://www.astellas.com/robots.txt",
+          "status": 200,
+          "mime": "text/plain;charset=iso-8859-1",
+          "bytes": 362,
+          "body_sha256": "83696e8ee216e8c99f3b6cf123b33ed62dae05300d771eedb71dd678b36b41d1",
+          "observed_at": "2026-12-16T09:56:00.775782+00:00"
+        },
+        "result": "transport_error",
+        "error": "Only public HTTPS URLs without credentials are allowed"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.astellas.com/en/science/medicines-and-disease-areas",
+      "evidence_title": "Astellas Medicines, Products, and Therapeutic Areas",
+      "evidence_text": "oncology, ophthalmology, urology, immunology and women’s health",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.astellas.com/"
+    },
+    {
+      "slug": "astrazeneca",
+      "official_website": "https://www.astrazeneca.com/",
+      "fetch_status": "robots_unavailable",
+      "fetch_observation": {
+        "slug": "astrazeneca",
+        "official_website": "https://www.astrazeneca.com/",
+        "previous_result": "抓取规则暂不可读",
+        "observed_at": "2026-12-16T09:56:00.248695+00:00",
+        "robots": {
+          "final_url": "https://www.astrazeneca.com/robots.txt",
+          "status": 403,
+          "mime": "text/html",
+          "bytes": 919,
+          "body_sha256": "8d643fa6a33358b54dc8c0f6543ba2309168485949b85fdb35d4e5817d3940eb",
+          "observed_at": "2026-12-16T09:56:00.530174+00:00"
+        },
+        "result": "robots_unavailable"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.astrazeneca.com/our-therapy-areas.html",
+      "evidence_title": "Our therapy areas | AstraZeneca",
+      "evidence_text": "Oncology; BioPharmaceuticals; Rare Disease",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.astrazeneca.com/"
+    },
+    {
+      "slug": "bayer-pharmaceuticals",
+      "official_website": "https://www.bayer.com/en/pharma",
+      "fetch_status": "robots_unavailable",
+      "fetch_observation": {
+        "slug": "bayer-pharmaceuticals",
+        "official_website": "https://www.bayer.com/en/pharma",
+        "previous_result": "抓取规则暂不可读",
+        "observed_at": "2026-12-16T09:56:00.249244+00:00",
+        "robots": {
+          "final_url": "https://www.bayer.com/robots.txt",
+          "status": 403,
+          "mime": "text/html",
+          "bytes": 9669,
+          "body_sha256": "176e5ff5a21eb84100421abbb4757d6826ac7f64c846180d4a1ff93bf24a1022",
+          "observed_at": "2026-12-16T09:56:02.451497+00:00"
+        },
+        "result": "robots_unavailable"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.bayer.com/en/portfolio/pharmaceuticals",
+      "evidence_title": "Pharmaceuticals Division | Bayer",
+      "evidence_text": "cardiovascular diseases, oncology, women’s health, and rare conditions",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.bayer.com/en/pharma"
+    },
+    {
+      "slug": "beone-medicines",
+      "official_website": "https://beonemedicines.com/",
+      "fetch_status": "http_error",
+      "fetch_observation": {
+        "slug": "beone-medicines",
+        "official_website": "https://beonemedicines.com/",
+        "previous_result": "首页访问异常",
+        "observed_at": "2026-12-16T09:56:00.249408+00:00",
+        "robots": {
+          "final_url": "https://beonemedicines.com/robots.txt",
+          "status": 200,
+          "mime": "text/plain; charset=utf-8",
+          "bytes": 176,
+          "body_sha256": "8cc14d96f19af0f7697153474e7b837e9e6eac1da3b1fb2813a5cd921bd26fda",
+          "observed_at": "2026-12-16T09:56:02.121362+00:00"
+        },
+        "homepage": {
+          "final_url": "https://beonemedicines.com/",
+          "status": 403,
+          "mime": "text/html",
+          "bytes": 103,
+          "body_sha256": "f261423d1da97890ff6bfccd31ff4ee0b74f69351cf75095fbe791cb16cbf5bd",
+          "observed_at": "2026-12-16T09:56:03.907050+00:00"
+        },
+        "result": "http_error"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://beonemedicines.com/about/history/",
+      "evidence_title": "Our History | BeOne Medicines",
+      "evidence_text": "Company history identifies oncology business and 2025 name transformation.",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://beonemedicines.com/"
+    },
+    {
+      "slug": "bgi-genomics",
+      "official_website": "https://www.bgi.com/global/",
+      "fetch_status": "robots_disallowed",
+      "fetch_observation": {
+        "slug": "bgi-genomics",
+        "official_website": "https://www.bgi.com/global/",
+        "previous_result": "遵守访问限制",
+        "observed_at": "2026-12-16T09:56:00.546682+00:00",
+        "robots": {
+          "final_url": "https://www.bgi.com/robots.txt",
+          "status": 200,
+          "mime": "text/plain",
+          "bytes": 838,
+          "body_sha256": "e208d23b595828e77ea6ffa4c00465b0e8378da97cc37d28dcba19d250263ef5",
+          "observed_at": "2026-12-16T09:56:00.912848+00:00"
+        },
+        "result": "robots_disallowed"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.bgi.com/global/company/about-bgi",
+      "evidence_title": "About BGI Genomics",
+      "evidence_text": "clinical molecular diagnostic solutions and high-throughput sequencing (NGS) research services",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.bgi.com/global/"
+    },
+    {
+      "slug": "biomap",
+      "official_website": "https://www.biomap.com/",
+      "fetch_status": "dynamic_shell",
+      "fetch_observation": {
+        "slug": "biomap",
+        "official_website": "https://www.biomap.com/",
+        "previous_result": "正文或归属待核",
+        "observed_at": "2026-12-16T09:56:00.603564+00:00",
+        "robots": {
+          "final_url": "https://www.biomap.com/robots.txt",
+          "status": 200,
+          "mime": "text/html",
+          "bytes": 1307,
+          "body_sha256": "0bb8fc5b4852f2bc1993267630484fc46317a6ee613bb45f11b24c4de7d357f1",
+          "observed_at": "2026-12-16T09:56:00.923081+00:00"
+        },
+        "homepage": {
+          "final_url": "https://www.biomap.com/",
+          "status": 200,
+          "mime": "text/html",
+          "bytes": 1307,
+          "body_sha256": "0bb8fc5b4852f2bc1993267630484fc46317a6ee613bb45f11b24c4de7d357f1",
+          "observed_at": "2026-12-16T09:56:02.140238+00:00",
+          "title": "BioMap",
+          "visible_chars": 6,
+          "matched_names": [
+            "BioMap"
+          ]
+        },
+        "result": "dynamic_shell"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.biomap.com/company",
+      "evidence_title": "BioMap | Company",
+      "evidence_text": "AI foundation models for life sciences",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.biomap.com/"
+    },
+    {
+      "slug": "boehringer-ingelheim",
+      "official_website": "https://www.boehringer-ingelheim.com/",
+      "fetch_status": "robots_unavailable",
+      "fetch_observation": {
+        "slug": "boehringer-ingelheim",
+        "official_website": "https://www.boehringer-ingelheim.com/",
+        "previous_result": "抓取规则暂不可读",
+        "observed_at": "2026-12-16T09:56:00.914127+00:00",
+        "robots": {
+          "final_url": "https://www.boehringer-ingelheim.com/robots.txt",
+          "status": 403,
+          "mime": "text/html",
+          "bytes": 950,
+          "body_sha256": "b048cfec69c5a497279f6b27fc94420b7bc256b7c4c19b340fe318710eacf417",
+          "observed_at": "2026-12-16T09:56:01.783240+00:00"
+        },
+        "result": "robots_unavailable"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.boehringer-ingelheim.com/careers/explore-our-company/who-are-we",
+      "evidence_title": "Who are we? | Boehringer Ingelheim",
+      "evidence_text": "human pharma, animal health, and biopharmaceutical contract manufacturing",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.boehringer-ingelheim.com/"
+    },
+    {
+      "slug": "cspc-pharmaceutical-group",
+      "official_website": "https://www.e-cspc.com/",
+      "fetch_status": "dynamic_shell",
+      "fetch_observation": {
+        "slug": "cspc-pharmaceutical-group",
+        "official_website": "https://www.e-cspc.com/",
+        "previous_result": "正文或归属待核",
+        "observed_at": "2026-12-16T09:56:01.788899+00:00",
+        "robots": {
+          "final_url": "https://www.e-cspc.com/robots.txt",
+          "status": 200,
+          "mime": "text/plain;charset=UTF-8",
+          "bytes": 94,
+          "body_sha256": "c75fcc3b1cd6489383403f60d8549ad4fdbe6e2f48490287150481c7e6332b42",
+          "observed_at": "2026-12-16T09:56:01.874352+00:00"
+        },
+        "homepage": {
+          "final_url": "https://www.e-cspc.com/",
+          "status": 200,
+          "mime": "",
+          "bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "observed_at": "2026-12-16T09:56:02.945323+00:00",
+          "title": "",
+          "visible_chars": 0,
+          "matched_names": []
+        },
+        "result": "dynamic_shell"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.e-cspc.com/about/group_4041.html",
+      "evidence_title": "石药集团 | 集团成员",
+      "evidence_text": "心脑血管、肿瘤、内分泌、神经和精神系统疾病创新药物开发",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.e-cspc.com/"
+    },
+    {
+      "slug": "dizal",
+      "official_website": "https://www.dizalpharma.com/",
+      "fetch_status": "dynamic_shell",
+      "fetch_observation": {
+        "slug": "dizal",
+        "official_website": "https://www.dizalpharma.com/",
+        "previous_result": "正文或归属待核",
+        "observed_at": "2026-12-16T09:56:01.795074+00:00",
+        "robots": {
+          "final_url": "https://www.dizalpharma.com/robots.txt",
+          "status": 404,
+          "mime": "",
+          "bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "observed_at": "2026-12-16T09:56:02.027174+00:00"
+        },
+        "homepage": {
+          "final_url": "https://www.dizalpharma.com/",
+          "status": 200,
+          "mime": "text/html",
+          "bytes": 1501,
+          "body_sha256": "62ffdff7e0e52bff4dbfacdc73a1f9a1f60feca2fb08268645f1fbcafa3a5038",
+          "observed_at": "2026-12-16T09:56:03.194823+00:00",
+          "title": "Dizal Pharma",
+          "visible_chars": 12,
+          "matched_names": [
+            "Dizal",
+            "迪哲医药"
+          ]
+        },
+        "result": "dynamic_shell"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.dizalpharma.com/",
+      "evidence_title": "About Us | Dizal",
+      "evidence_text": "discovery, development and commercialization of differentiated therapeutics",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.dizalpharma.com/"
+    },
+    {
+      "slug": "elix",
+      "official_website": "https://www.elix-inc.com/",
+      "fetch_status": "transport_error",
+      "fetch_observation": {
+        "slug": "elix",
+        "official_website": "https://www.elix-inc.com/",
+        "previous_result": "抓取规则暂不可读",
+        "observed_at": "2026-12-16T09:56:02.026322+00:00",
+        "result": "transport_error",
+        "error": "HTTPS fetch failed: curl: (28) Failed to connect to www.elix-inc.com port 443 after 8003 ms: Timeout was reached\n"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.elix-inc.com/news/newsrelease/2322/",
+      "evidence_title": "Elix and University of Vienna Joint Research Agreement",
+      "evidence_text": "AI to molecular design and property prediction",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.elix-inc.com/"
+    },
+    {
+      "slug": "genbio-ai",
+      "official_website": "https://genbio.ai/",
+      "fetch_status": "http_error",
+      "fetch_observation": {
+        "slug": "genbio-ai",
+        "official_website": "https://genbio.ai/",
+        "previous_result": "已核实官网材料，复抓异常",
+        "observed_at": "2026-12-16T09:56:02.150916+00:00",
+        "robots": {
+          "final_url": "https://genbio.ai/robots.txt",
+          "status": 200,
+          "mime": "text/plain; charset=utf-8",
+          "bytes": 2907,
+          "body_sha256": "4b98229bc0b63bc87c71734a6c1b8cbb19ba5f50c7e7e231afc93f5b6acfa222",
+          "observed_at": "2026-12-16T09:56:04.991915+00:00"
+        },
+        "homepage": {
+          "final_url": "https://genbio.ai/",
+          "status": 403,
+          "mime": "text/html; charset=UTF-8",
+          "bytes": 5271,
+          "body_sha256": "d966635da9f05723d681fbdf73f3c6ace1cbc14e62ea69001b21c48eea94fb64",
+          "observed_at": "2026-12-16T09:56:06.739202+00:00"
+        },
+        "result": "http_error"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://genbio.ai/aido-multiscale-foundation-models/",
+      "evidence_title": "AIDO | GenBio AI",
+      "evidence_text": "At GenBio AI, we are developing an AI-Driven Digital Organism (AIDO).",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://genbio.ai/"
+    },
+    {
+      "slug": "genecast-biotechnology",
+      "official_website": "https://www.genecast.com.cn/",
+      "fetch_status": "crawl_delay_exceeds_probe",
+      "fetch_observation": {
+        "slug": "genecast-biotechnology",
+        "official_website": "https://www.genecast.com.cn/",
+        "previous_result": "遵守访问限制",
+        "observed_at": "2026-12-16T09:56:02.453015+00:00",
+        "robots": {
+          "final_url": "https://www.genecast.com.cn/robots.txt",
+          "status": 200,
+          "mime": "text/plain",
+          "bytes": 122,
+          "body_sha256": "ac4f441e1785ca49361b7b06322b619984d5937b48f7538d56c97024a0d9694c",
+          "observed_at": "2026-12-16T09:56:02.735355+00:00"
+        },
+        "result": "crawl_delay_exceeds_probe"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.genecast.com.cn/about-us.html",
+      "evidence_title": "关于我们 | 臻和生物",
+      "evidence_text": "用药指导、预后预测及早期筛查三大核心应用场景",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.genecast.com.cn/"
+    },
+    {
+      "slug": "genemind-biosciences",
+      "official_website": "https://www.genemind.com/",
+      "fetch_status": "identity_confirmed",
+      "fetch_observation": {
+        "slug": "genemind-biosciences",
+        "official_website": "https://www.genemind.com/",
+        "previous_result": "正文或归属待核",
+        "observed_at": "2026-12-16T09:56:02.737721+00:00",
+        "robots": {
+          "final_url": "https://www.genemind.com/robots.txt",
+          "status": 200,
+          "mime": "text/txt",
+          "bytes": 242,
+          "body_sha256": "e83bb6b665b268aaa3188965a1e28b4bbfc563c804e5792a13ae234dfcc03e40",
+          "observed_at": "2026-12-16T09:56:03.052163+00:00"
+        },
+        "homepage": {
+          "final_url": "https://www.genemind.com/",
+          "status": 200,
+          "mime": "text/html;charset=utf-8",
+          "bytes": 36537,
+          "body_sha256": "6bc597fb448b7ca96e471df3d81a067c665822625a32a0ccba7a815c38bd9dfc",
+          "observed_at": "2026-12-16T09:56:04.312201+00:00",
+          "title": "深圳市真迈生物科技股份有限公司",
+          "visible_chars": 1307,
+          "matched_names": [
+            "真迈生物",
+            "GeneMind"
+          ]
+        },
+        "result": "identity_confirmed"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.genemind.com/contact_complex.aspx?nid=7",
+      "evidence_title": "关于真迈 | GeneMind",
+      "evidence_text": "专注基因测序仪和生命组学仪器的技术创新",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.genemind.com/"
+    },
+    {
+      "slug": "geneseeq",
+      "official_website": "https://www.geneseeq.com/",
+      "fetch_status": "transport_error",
+      "fetch_observation": {
+        "slug": "geneseeq",
+        "official_website": "https://www.geneseeq.com/",
+        "previous_result": "正文或归属待核",
+        "observed_at": "2026-12-16T09:56:02.946672+00:00",
+        "robots": {
+          "final_url": "https://zh.geneseeq.com/robots.txt",
+          "status": 200,
+          "mime": "text/plain;charset=UTF-8",
+          "bytes": 1033,
+          "body_sha256": "100af63c5ce94d9d0fba7fdcdf0708b6e26f1bb676c511c7c6e85c7426dc2ac1",
+          "observed_at": "2026-12-16T09:56:03.534641+00:00"
+        },
+        "result": "transport_error",
+        "error": "HTTPS fetch failed: curl: (23) Failed reading the chunked-encoded stream\n"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://na.geneseeq.com/wp-content/uploads/2026/11/Geneseeq-Trifold-Brochure.pdf",
+      "evidence_title": "About Geneseeq | Official Brochure",
+      "evidence_text": "companion diagnostic (CDx) solutions; minimal residual disease (MRD) detection",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.geneseeq.com/"
+    },
+    {
+      "slug": "genscript",
+      "official_website": "https://www.genscript.com/",
+      "fetch_status": "robots_unavailable",
+      "fetch_observation": {
+        "slug": "genscript",
+        "official_website": "https://www.genscript.com/",
+        "previous_result": "抓取规则暂不可读",
+        "observed_at": "2026-12-16T09:56:03.196934+00:00",
+        "robots": {
+          "final_url": "https://www.genscript.com/robots.txt",
+          "status": 403,
+          "mime": "text/html",
+          "bytes": 919,
+          "body_sha256": "9a2c5909ca89e8652c50371f6d1c43619d7352808db0ec8ce029e63cf799522c",
+          "observed_at": "2026-12-16T09:56:03.647337+00:00"
+        },
+        "result": "robots_unavailable"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.genscript.com/our-business.html",
+      "evidence_title": "Our Business | GenScript",
+      "evidence_text": "DNA synthesis, oligonucleotide synthesis, peptide synthesis, protein production, antibody development",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.genscript.com/"
+    },
+    {
+      "slug": "innovent-biologics",
+      "official_website": "https://en.innoventbio.com/",
+      "fetch_status": "dynamic_shell",
+      "fetch_observation": {
+        "slug": "innovent-biologics",
+        "official_website": "https://en.innoventbio.com/",
+        "previous_result": "正文或归属待核",
+        "observed_at": "2026-12-16T09:56:03.568766+00:00",
+        "robots": {
+          "final_url": "https://en.innoventbio.com/robots.txt",
+          "status": 404,
+          "mime": "text/html; charset=utf-8",
+          "bytes": 149,
+          "body_sha256": "76349265e5506d1eba164f3909bd48be1be581943493355b3aad7ddc8ad908b7",
+          "observed_at": "2026-12-16T09:56:04.334835+00:00"
+        },
+        "homepage": {
+          "final_url": "https://en.innoventbio.com/",
+          "status": 200,
+          "mime": "text/html; charset=UTF-8",
+          "bytes": 2519,
+          "body_sha256": "457baf6c3ae7db4f810a0e40b41a15c80725283be976bd546089d419fcbb37bf",
+          "observed_at": "2026-12-16T09:56:06.083444+00:00",
+          "title": "innovent",
+          "visible_chars": 19,
+          "matched_names": []
+        },
+        "result": "dynamic_shell"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.innoventbio.com/about",
+      "evidence_title": "公司简介 | 信达生物",
+      "evidence_text": "覆盖肿瘤、代谢疾病等多个疾病领域",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://en.innoventbio.com/"
+    },
+    {
+      "slug": "johnson-johnson-innovative-medicine",
+      "official_website": "https://www.jnj.com/innovativemedicine",
+      "fetch_status": "identity_review",
+      "fetch_observation": {
+        "slug": "johnson-johnson-innovative-medicine",
+        "official_website": "https://www.jnj.com/innovativemedicine",
+        "previous_result": "正文或归属待核",
+        "observed_at": "2026-12-16T09:56:03.648503+00:00",
+        "robots": {
+          "final_url": "https://www.jnj.com/robots.txt",
+          "status": 200,
+          "mime": "text/html",
+          "bytes": 555,
+          "body_sha256": "0071d28a2c158a6827b6d259ac1e456a070c489e1469d35385c7980a9eda4075",
+          "observed_at": "2026-12-16T09:56:04.705032+00:00"
+        },
+        "homepage": {
+          "final_url": "https://www.jnj.com/innovativemedicine",
+          "status": 200,
+          "mime": "text/html",
+          "bytes": 555,
+          "body_sha256": "4567f2674755470adfcfcb72ac6d6b55cfe48865b8836c9217c313c7141b77e8",
+          "observed_at": "2026-12-16T09:56:06.273429+00:00",
+          "title": "Site Maintenance",
+          "visible_chars": 154,
+          "matched_names": []
+        },
+        "result": "identity_review"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.jnj.com/innovativemedicine/",
+      "evidence_title": "Johnson & Johnson Innovative Medicine",
+      "evidence_text": "Oncology; Immunology; Neuroscience; Cardiovascular",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.jnj.com/innovativemedicine"
+    },
+    {
+      "slug": "k2-oncology",
+      "official_website": "https://k2oncology.cn/",
+      "fetch_status": "identity_confirmed",
+      "fetch_observation": {
+        "slug": "k2-oncology",
+        "official_website": "https://k2oncology.cn/",
+        "previous_result": "已核实官网材料，复抓异常",
+        "observed_at": "2026-12-16T09:56:03.909408+00:00",
+        "robots": {
+          "final_url": "https://k2oncology.cn/robots.txt",
+          "status": 200,
+          "mime": "text/plain; charset=utf-8",
+          "bytes": 111,
+          "body_sha256": "93db29aff8ec75af2052e8862944d8b4cbfa5fec85e44d7589d3de15eb3c8252",
+          "observed_at": "2026-12-16T09:56:04.145951+00:00"
+        },
+        "homepage": {
+          "final_url": "https://k2oncology.cn/",
+          "status": 200,
+          "mime": "text/html; charset=UTF-8",
+          "bytes": 269057,
+          "body_sha256": "899d7df01cc709a7de401142fc53cf5f04c8d0375dca146da0e45aea5a459ba4",
+          "observed_at": "2026-12-16T09:56:06.301715+00:00",
+          "title": "北京科途医学科技有限公司 — 类器官技术 | 肿瘤个体化精准医学 | 肿瘤功能性检测 - 类器官领导者",
+          "visible_chars": 3914,
+          "matched_names": [
+            "K2 Oncology",
+            "科途医学",
+            "北京科途医学科技有限公司"
+          ]
+        },
+        "result": "identity_confirmed"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://k2oncology.cn/",
+      "evidence_title": "科途医学",
+      "evidence_text": "北京科途医学科技有限公司；类器官培养及建模服务",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://k2oncology.cn/"
+    },
+    {
+      "slug": "kelun-biotech",
+      "official_website": "https://www.kelun-biotech.com/",
+      "fetch_status": "robots_unavailable",
+      "fetch_observation": {
+        "slug": "kelun-biotech",
+        "official_website": "https://www.kelun-biotech.com/",
+        "previous_result": "抓取规则暂不可读",
+        "observed_at": "2026-12-16T09:56:04.335149+00:00",
+        "robots": {
+          "final_url": "https://www.kelun-biotech.com/robots.txt",
+          "status": 500,
+          "mime": "text/html",
+          "bytes": 0,
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "observed_at": "2026-12-16T09:56:04.756214+00:00"
+        },
+        "result": "robots_unavailable"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://en.kelun-biotech.com/aboutUs.aspx?mid=98",
+      "evidence_title": "About Us | Kelun-Biotech",
+      "evidence_text": "integrated ADC and novel DC platform, OptiDC",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.kelun-biotech.com/"
+    },
+    {
+      "slug": "mobidrop",
+      "official_website": "https://www.mobidrop.com/",
+      "fetch_status": "dynamic_shell",
+      "fetch_observation": {
+        "slug": "mobidrop",
+        "official_website": "https://www.mobidrop.com/",
+        "previous_result": "正文或归属待核",
+        "observed_at": "2026-12-16T09:56:04.758125+00:00",
+        "robots": {
+          "final_url": "https://www.mobidrop.com/robots.txt",
+          "status": 200,
+          "mime": "text/plain",
+          "bytes": 24,
+          "body_sha256": "e1f21c9aa28d50ca112ed357f34b67c550597effd4d42fd55b4e27300dd8f9c1",
+          "observed_at": "2026-12-16T09:56:05.009302+00:00"
+        },
+        "homepage": {
+          "final_url": "https://www.mobidrop.com/",
+          "status": 200,
+          "mime": "text/html",
+          "bytes": 3400,
+          "body_sha256": "8169a5482152abf9a31754bcd7a6677ec7981d3e6ba0b13a4684b10dae44eee1",
+          "observed_at": "2026-12-16T09:56:06.761329+00:00",
+          "title": "墨卓生物 - 单细胞多组学数据生产基础设施",
+          "visible_chars": 21,
+          "matched_names": [
+            "墨卓生物"
+          ]
+        },
+        "result": "dynamic_shell"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.mobidrop.com/zh/about/",
+      "evidence_title": "关于墨卓生物",
+      "evidence_text": "单细胞仪器、微流控芯片、生化试剂、生物信息分析及自动化实验平台",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.mobidrop.com/"
+    },
+    {
+      "slug": "moleculemind",
+      "official_website": "https://moleculemind.com/",
+      "fetch_status": "dynamic_shell",
+      "fetch_observation": {
+        "slug": "moleculemind",
+        "official_website": "https://moleculemind.com/",
+        "previous_result": "正文或归属待核",
+        "observed_at": "2026-12-16T09:56:05.448638+00:00",
+        "robots": {
+          "final_url": "https://moleculemind.com/robots.txt",
+          "status": 200,
+          "mime": "text/html",
+          "bytes": 476,
+          "body_sha256": "bcc881e1d85e0a51d68432cfe5a0b656ad4a5fa43e2293a2e55f1eca6aa90729",
+          "observed_at": "2026-12-16T09:56:05.568440+00:00"
+        },
+        "homepage": {
+          "final_url": "https://moleculemind.com/",
+          "status": 200,
+          "mime": "text/html",
+          "bytes": 476,
+          "body_sha256": "bcc881e1d85e0a51d68432cfe5a0b656ad4a5fa43e2293a2e55f1eca6aa90729",
+          "observed_at": "2026-12-16T09:56:06.634717+00:00",
+          "title": "MoleculeMind",
+          "visible_chars": 12,
+          "matched_names": [
+            "MoleculeMind"
+          ]
+        },
+        "result": "dynamic_shell"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.moleculemind.com/",
+      "evidence_title": "MoleculeMind",
+      "evidence_text": "From antibodies, peptides and enzymes to industrial proteins",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://moleculemind.com/"
+    },
+    {
+      "slug": "natera",
+      "official_website": "https://www.natera.com/",
+      "fetch_status": "robots_unavailable",
+      "fetch_observation": {
+        "slug": "natera",
+        "official_website": "https://www.natera.com/",
+        "previous_result": "抓取规则暂不可读",
+        "observed_at": "2026-12-16T09:56:06.024807+00:00",
+        "robots": {
+          "final_url": "https://www.natera.com/robots.txt",
+          "status": 403,
+          "mime": "text/html",
+          "bytes": 919,
+          "body_sha256": "5cd352167b17ade4088454a7881186a55e5748849c38686665e34afd6b8f90f7",
+          "observed_at": "2026-12-16T09:56:06.552638+00:00"
+        },
+        "result": "robots_unavailable"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://investor.natera.com/overview/",
+      "evidence_title": "Natera | Investor Relations",
+      "evidence_text": "cell-free DNA (cfDNA) testing; women’s health, oncology, and organ health",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.natera.com/"
+    },
+    {
+      "slug": "nvidia",
+      "official_website": "https://www.nvidia.com/",
+      "fetch_status": "identity_confirmed",
+      "fetch_observation": {
+        "slug": "nvidia",
+        "official_website": "https://www.nvidia.com/",
+        "previous_result": "正文或归属待核",
+        "observed_at": "2026-12-16T09:56:06.085207+00:00",
+        "robots": {
+          "final_url": "https://www.nvidia.com/robots.txt",
+          "status": 200,
+          "mime": "text/plain; charset=UTF-8",
+          "bytes": 3725,
+          "body_sha256": "5069f0e6713ea599a59d48d5fb160ac859af14dcce9ec2a87fb9f554fe0f7125",
+          "observed_at": "2026-12-16T09:56:06.894235+00:00"
+        },
+        "homepage": {
+          "final_url": "https://www.nvidia.cn/",
+          "status": 200,
+          "mime": "text/html; charset=UTF-8",
+          "bytes": 729490,
+          "body_sha256": "68e01e30dccbdaa20e5bd5621ac7ede5e28aebe4485b0855bdbd3fb5c021f7d6",
+          "observed_at": "2026-12-16T09:56:08.774800+00:00",
+          "title": "人工智能计算领域的领导者 | NVIDIA",
+          "visible_chars": 19550,
+          "matched_names": [
+            "NVIDIA"
+          ]
+        },
+        "result": "identity_confirmed"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.nvidia.com/",
+      "evidence_title": "NVIDIA",
+      "evidence_text": "人工智能计算领域的领导者 | NVIDIA",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.nvidia.com/"
+    },
+    {
+      "slug": "pacbio",
+      "official_website": "https://www.pacb.com/",
+      "fetch_status": "transport_error",
+      "fetch_observation": {
+        "slug": "pacbio",
+        "official_website": "https://www.pacb.com/",
+        "previous_result": "首页访问异常",
+        "observed_at": "2026-12-16T09:56:06.275075+00:00",
+        "robots": {
+          "final_url": "https://www.pacb.com/robots.txt",
+          "status": 200,
+          "mime": "text/plain",
+          "bytes": 74,
+          "body_sha256": "a4a19045118cb7ec381d74289b5c9856ca6a701482b033d0dd2245591887a5fb",
+          "observed_at": "2026-12-16T09:56:14.151543+00:00"
+        },
+        "result": "transport_error",
+        "error": "HTTPS fetch failed: curl: (28) SSL connection timeout\n"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.pacb.com/technology/hifi-sequencing/how-it-works/",
+      "evidence_title": "How HiFi sequencing works | PacBio",
+      "evidence_text": "single-molecule, real-time sequencing technology (SMRT)",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.pacb.com/"
+    },
+    {
+      "slug": "pfizer",
+      "official_website": "https://www.pfizer.com/",
+      "fetch_status": "http_error",
+      "fetch_observation": {
+        "slug": "pfizer",
+        "official_website": "https://www.pfizer.com/",
+        "previous_result": "首页访问异常",
+        "observed_at": "2026-12-16T09:56:06.334296+00:00",
+        "robots": {
+          "final_url": "https://www.pfizer.com/robots.txt",
+          "status": 200,
+          "mime": "text/plain; charset=UTF-8",
+          "bytes": 1764,
+          "body_sha256": "bd8ad0bb0d547eec7466879755410c282296e64b3fe2547c85155c6a7aa54447",
+          "observed_at": "2026-12-16T09:56:07.220257+00:00"
+        },
+        "homepage": {
+          "final_url": "https://www.pfizer.com/",
+          "status": 403,
+          "mime": "text/html; charset=UTF-8",
+          "bytes": 5285,
+          "body_sha256": "4d6e2c7695c58b74c282b60a252278ddb2195d39e255941440df4a3e9e1a54b6",
+          "observed_at": "2026-12-16T09:56:08.882165+00:00"
+        },
+        "result": "http_error"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.pfizer.com/science",
+      "evidence_title": "Our Science | Pfizer",
+      "evidence_text": "Internal Medicine; Inflammation & Immunology; Vaccines; Oncology",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.pfizer.com/"
+    },
+    {
+      "slug": "quanterix",
+      "official_website": "https://www.quanterix.com/",
+      "fetch_status": "transport_error",
+      "fetch_observation": {
+        "slug": "quanterix",
+        "official_website": "https://www.quanterix.com/",
+        "previous_result": "抓取规则暂不可读",
+        "observed_at": "2026-12-16T09:56:06.553459+00:00",
+        "result": "transport_error",
+        "error": "HTTPS fetch failed: curl: (28) Failed to connect to www.quanterix.com port 443 after 8001 ms: Timeout was reached\n"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.quanterix.com/about-us/",
+      "evidence_title": "About Us | Quanterix",
+      "evidence_text": "We Are Quanterix; ultra-sensitive protein detection and high-plex spatial biology.",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.quanterix.com/"
+    },
+    {
+      "slug": "regeneron",
+      "official_website": "https://www.regeneron.com/",
+      "fetch_status": "http_error",
+      "fetch_observation": {
+        "slug": "regeneron",
+        "official_website": "https://www.regeneron.com/",
+        "previous_result": "首页访问异常",
+        "observed_at": "2026-12-16T09:56:06.636466+00:00",
+        "robots": {
+          "final_url": "https://www.regeneron.com/robots.txt",
+          "status": 200,
+          "mime": "text/plain",
+          "bytes": 3270,
+          "body_sha256": "f8e506f33c0e06c4efe6ceefbfac7d2a98cd6f0ad7fd5a72308f99d21109f96c",
+          "observed_at": "2026-12-16T09:56:08.130863+00:00"
+        },
+        "homepage": {
+          "final_url": "https://www.regeneron.com/",
+          "status": 403,
+          "mime": "text/html; charset=UTF-8",
+          "bytes": 4548,
+          "body_sha256": "072cf8bc304e25d3fc2c65a67c02207618c14e0b221cf583086d18c9b4761056",
+          "observed_at": "2026-12-16T09:56:09.811831+00:00"
+        },
+        "result": "http_error"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.regeneron.com/about/our-company",
+      "evidence_title": "About Regeneron | Our Company",
+      "evidence_text": "fully human antibodies; Regeneron Genetics Center",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.regeneron.com/"
+    },
+    {
+      "slug": "tahoe-therapeutics",
+      "official_website": "https://www.tahoebio.ai/",
+      "fetch_status": "transport_error",
+      "fetch_observation": {
+        "slug": "tahoe-therapeutics",
+        "official_website": "https://www.tahoebio.ai/",
+        "previous_result": "抓取规则暂不可读",
+        "observed_at": "2026-12-16T09:56:06.740129+00:00",
+        "result": "transport_error",
+        "error": "HTTPS fetch failed: curl: (28) SSL connection timeout\n"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.tahoelabs.ai/",
+      "evidence_title": "Tahoe | Accelerating Biological Superintelligence",
+      "evidence_text": "Tahoe Therapeutics historical announcements; perturbative single-cell data.",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.tahoelabs.ai/"
+    },
+    {
+      "slug": "tempus-ai",
+      "official_website": "https://www.tempus.com/",
+      "fetch_status": "robots_unavailable",
+      "fetch_observation": {
+        "slug": "tempus-ai",
+        "official_website": "https://www.tempus.com/",
+        "previous_result": "抓取规则暂不可读",
+        "observed_at": "2026-12-16T09:56:06.762533+00:00",
+        "robots": {
+          "final_url": "https://www.tempus.com/robots.txt",
+          "status": 403,
+          "mime": "text/plain; charset=utf-8",
+          "bytes": 59,
+          "body_sha256": "3e3c1de70b78baefaedd3e4d95e3095a31ce67670c91ec66b978443317760d25",
+          "observed_at": "2026-12-16T09:56:07.578571+00:00"
+        },
+        "result": "robots_unavailable"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://investors.tempus.com/overview/",
+      "evidence_title": "Tempus AI | Company Overview",
+      "evidence_text": "clinical and molecular data; artificial intelligence, including generative AI",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.tempus.com/"
+    },
+    {
+      "slug": "terray-therapeutics",
+      "official_website": "https://www.terraytx.com/",
+      "fetch_status": "transport_error",
+      "fetch_observation": {
+        "slug": "terray-therapeutics",
+        "official_website": "https://www.terraytx.com/",
+        "previous_result": "抓取规则暂不可读",
+        "observed_at": "2026-12-16T09:56:07.579696+00:00",
+        "result": "transport_error",
+        "error": "HTTPS fetch failed: curl: (28) SSL connection timeout\n"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.terraytx.ai/about/",
+      "evidence_title": "About | Terray Therapeutics",
+      "evidence_text": "internal pipeline, partnerships with leading drug researchers, and licensing",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.terraytx.ai/"
+    },
+    {
+      "slug": "vertex-pharmaceuticals",
+      "official_website": "https://www.vrtx.com/",
+      "fetch_status": "robots_unavailable",
+      "fetch_observation": {
+        "slug": "vertex-pharmaceuticals",
+        "official_website": "https://www.vrtx.com/",
+        "previous_result": "抓取规则暂不可读",
+        "observed_at": "2026-12-16T09:56:08.847264+00:00",
+        "robots": {
+          "final_url": "https://www.vrtx.com/robots.txt",
+          "status": 403,
+          "mime": "text/html",
+          "bytes": 378,
+          "body_sha256": "f1bfb9db6b939eff8ccc3ffcf62d92e75f614d0461af1a77021429af0ec5f965",
+          "observed_at": "2026-12-16T09:56:10.563821+00:00"
+        },
+        "result": "robots_unavailable"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://investors.vrtx.com/static-files/100fa78b-e5de-468f-b97f-d7b00dc70a7d",
+      "evidence_title": "Vertex Pharmaceuticals | 2024 Form 10-K (2025-02-13)",
+      "evidence_text": "cystic fibrosis; CRISPR/Cas9 gene-edited cell therapy",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.vrtx.com/"
+    },
+    {
+      "slug": "zelixir-biotech",
+      "official_website": "https://www.zelixir.com/",
+      "fetch_status": "dynamic_shell",
+      "fetch_observation": {
+        "slug": "zelixir-biotech",
+        "official_website": "https://www.zelixir.com/",
+        "previous_result": "正文或归属待核",
+        "observed_at": "2026-12-16T09:56:08.882834+00:00",
+        "robots": {
+          "final_url": "https://www.zelixir.com/robots.txt",
+          "status": 200,
+          "mime": "text/html",
+          "bytes": 663,
+          "body_sha256": "aefcebb839795fd03c7261d2877ceb0cba7e4699071375573bd662573dcf4a5c",
+          "observed_at": "2026-12-16T09:56:10.073756+00:00"
+        },
+        "homepage": {
+          "final_url": "https://www.zelixir.com/",
+          "status": 200,
+          "mime": "text/html",
+          "bytes": 663,
+          "body_sha256": "aefcebb839795fd03c7261d2877ceb0cba7e4699071375573bd662573dcf4a5c",
+          "observed_at": "2026-12-16T09:56:11.888604+00:00",
+          "title": "智峪生科",
+          "visible_chars": 4,
+          "matched_names": [
+            "智峪生科"
+          ]
+        },
+        "result": "dynamic_shell"
+      },
+      "identity_status": "official_material_supported",
+      "evidence_url": "https://www.zelixir.com/",
+      "evidence_title": "智峪生科",
+      "evidence_text": "算研产一体化生物智造",
+      "observed_at": "2026-12-16T10:03:13.953784+00:00",
+      "canonical_website": "https://www.zelixir.com/"
+    }
+  ]
+}

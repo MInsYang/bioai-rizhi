@@ -88,7 +88,8 @@ def overview():
          (SELECT count(*) FROM companies WHERE status='active' AND include_in_company_wall) AS companies,
          (SELECT count(*) FROM public_events) AS events,
          (SELECT count(*) FROM public_records) AS records,
-         (SELECT count(*) FROM sources WHERE verified AND enabled AND adapter<>'unsupported') AS connected_sources,
+         (SELECT count(*) FROM sources WHERE verified AND enabled AND adapter<>'unsupported' AND (adapter<>'youtube_websub' OR (config->>'lease_until')::timestamptz>now())) AS connected_sources,
+         (SELECT count(*) FROM sources WHERE verified AND enabled AND config->>'cloud_runtime_enabled'='true' AND adapter<>'unsupported' AND (adapter<>'youtube_websub' OR (config->>'lease_until')::timestamptz>now())) AS cloud_connected_sources,
          (SELECT count(*) FROM sources) AS sources,
          (SELECT max(last_success_at) FROM sources WHERE verified) AS last_success_at,
          (SELECT count(*) FROM relations r JOIN public_events e ON e.id=r.event_id) AS relations''').fetchone()
@@ -138,7 +139,15 @@ def records(q: str='', academic: bool|None=None, company: str='', source: str=''
     clauses,args=dates(days,start,end,effective_time)
     if academic is not None:
         clauses.append(ACADEMIC_SQL+' IS '+('TRUE' if academic else 'NOT TRUE'))
-    if industry_event not in ('', 'funding'): raise HTTPException(422, 'Unknown industry_event')
+    if industry_event not in ('', 'funding', 'funding_index'): raise HTTPException(422, 'Unknown industry_event')
+    if industry_event == 'funding_index':
+        if collection_mode != 'index_metadata': raise HTTPException(422, 'Funding index requires index_metadata')
+        clauses += [ACADEMIC_SQL+' IS NOT TRUE', "r.raw_payload->>'format'='official_index'",
+                    "r.raw_payload->>'fulltext_status'='not_fetched'", "btrim(COALESCE(r.content_text,''))=''",
+                    'r.title ~* %s','r.title !~* %s',
+                    "r.title !~* 'raises? (full.year|revenue|earnings|profit)|guidance|筹划|拟融资|寻求融资|拟完成|seeks? funding|plans to raise'"]
+        args += [FUNDING_TITLE_PATTERN,FUNDING_NOISE_PATTERN]
+        if start or end or days: clauses.append('r.published_at IS NOT NULL')
     if industry_event == 'funding':
         clauses += [ACADEMIC_SQL+' IS NOT TRUE', "r.raw_payload->>'content_level' IS DISTINCT FROM 'index_metadata'",
                     "r.raw_payload->'classification'->>'in_scope' IS DISTINCT FROM 'false'",
@@ -150,7 +159,7 @@ def records(q: str='', academic: bool|None=None, company: str='', source: str=''
         pattern = '%'+q+'%'
         search = 'r.title ILIKE %s OR r.content_text ILIKE %s'
         args += [pattern]*2
-        if industry_event == 'funding':
+        if industry_event:
             search += ' OR ' + FUNDING_COMPANY_SEARCH_SQL.format(query='%s')
             args += [pattern]*3
         clauses.append('('+search+')')
@@ -183,6 +192,8 @@ def record_detail(record_id: uuid.UUID):
 def source_coverage():
     with connection() as c:
         return c.execute('''SELECT s.id,s.name,s.registry_key,s.source_type,s.url,s.verified,s.verification_status,s.enabled,s.adapter,s.config->>'collection_mode' AS collection_mode,
+         s.config->>'integration_status' AS integration_status, COALESCE(s.config->>'cloud_runtime_enabled'='true' AND
+         (s.adapter<>'youtube_websub' OR (s.config->>'lease_until')::timestamptz>now()),false) AS cloud_runtime_enabled,
          s.last_success_at,s.next_poll_at,s.consecutive_failures,c.slug AS company_slug,c.name_zh,c.name_en,p.ttl_hours,
          (SELECT count(*) FROM raw_items r WHERE r.source_id=s.id) AS raw_count
          FROM sources s LEFT JOIN companies c ON c.id=s.company_id JOIN polling_profiles p ON p.id=s.poll_profile

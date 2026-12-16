@@ -131,7 +131,7 @@
       : "";
   }
   const isDirectory = r => r.content_level === 'index_metadata';
-  const recordDate = r => isDirectory(r) && r.provenance?.publication_date_raw ? r.provenance.publication_date_raw : date(r.published_at);
+  const recordDate = r => isDirectory(r) && r.provenance?.publication_date_raw ? r.provenance.publication_date_raw : isDirectory(r) && !r.published_at ? tr("未注明发布日期") : date(r.published_at);
   function directoryNotice(r) {
     return `<aside class="note-banner" data-content-level="index_metadata"><strong>${tr("官方目录信息，正文未采集")}</strong><p>${tr("仅收录官方列表中的标题、发布日期与原始链接；未采集摘要或正文。")}</p><p>${tr("目录来源")}：${anchor(r.provenance?.index_url, tr("官方新闻目录"))} · ${esc(tr("目录获取时间：{date}", {date:r.provenance?.index_fetched_at || tr("未知")}))}</p></aside>`;
   }
@@ -502,10 +502,26 @@
       ${stage ? `<span>${esc(tr(stage))}</span>` : ""}${amount ? `<strong>${esc(amount)}</strong>` : ""}</span>
     </button>`;
   }
+  function fundingRoundCard(item) {
+    const e = item.edge, recipient = item.recipient || e.title;
+    const names = item.investorNodes?.length ? item.investorNodes.map(node=>({name:l.companyName(node),slug:node.slug})) : item.investors.map(name=>({name}));
+    const nameTag = person => `<li>${person.slug ? `<a href="#company/${esc(encodeURIComponent(person.slug))}">${esc(person.name)}</a>` : esc(person.name)}</li>`;
+    const combined = item.amountBasis?.startsWith("combined"), cumulative = item.amountBasis === "cumulative_not_round";
+    const note = combined ? tr("合并披露，未拆分各轮金额与投资方；此处只展示一次。") : cumulative ? tr("累计融资额不计作单轮金额，系列内轮次尚未拆分。") : "";
+    return `<article class="fund-round" data-funding-round="${esc(e.event_id)}">
+      <div class="fund-round-meta"><span>${tr(combined ? "合并披露" : "已核验融资")}</span><time>${date(e.display_date)}</time></div>
+      <h3><button data-event="${esc(e.event_id)}">${esc(recipient)}</button></h3>
+      <p class="fund-round-terms">${item.stage ? `<span>${esc(tr(item.stage))}</span>` : ""}${item.amount ? `<strong>${esc(item.amount)}</strong>` : `<span>${tr(cumulative ? "单轮金额未披露" : "金额未披露")}</span>`}</p>
+      ${names.length ? `<div class="fund-syndicate"><span>${tr(item.matchingOnly ? "匹配投资方 {count}" : "具名投资方 {count}",{count:names.length})}</span><ul>${names.slice(0,4).map(nameTag).join("")}</ul>${names.length > 4 ? `<details><summary>${tr("展开其余投资方（{count}）",{count:names.length-4})}</summary><ul>${names.slice(4).map(nameTag).join("")}</ul></details>` : ""}</div>` : `<p class="fund-round-note">${tr(item.graphAvailable === false ? "投资关系暂未载入，可查看事件证据。" : item.event?.details?.unresolved_investors?.length ? "投资方未具名；保留已核验融资事件。" : "暂无具名投资关系，可查看已核验事件。")}</p>`}
+      ${note ? `<p class="fund-round-note">${note}</p>` : ""}${item.matchingOnly && item.recipient ? `<a class="fund-all-parties" href="#hot/finance?q=${esc(encodeURIComponent(item.recipient))}">${tr("查看该公司的全部融资")}</a>` : ""}
+      ${item.note ? `<details class="fund-basis"><summary>${tr("披露口径")}</summary><p data-source-original>${esc(item.note)}</p></details>` : ""}
+      <button class="fund-round-evidence" data-event="${esc(e.event_id)}"><span data-source-original>${esc(e.title)}</span><small>${tr("证据：{count}",{count:e.evidence_count || 0})} · ${tr("查看证据 ↗")}</small></button>
+    </article>`;
+  }
   function financePanel(entry) {
     const { source: r, data, sources, events } = entry;
     const drawing = data && flowDrawing(data, `data-record="${esc(r.id)}"`, false);
-    return `<div class="fund-head"><span class="fund-kind">${r.source_type === "funding_clip" ? tr("报道摘录 · 待核验") : tr("公告提取 · 待核验")}</span><time>${date(r.published_at || r.fetched_at)}</time></div>
+    return `<div class="fund-head"><span class="fund-kind">${events.size ? tr("原文披露 · 已关联核验事件") : r.source_type === "funding_clip" ? tr("报道摘录 · 待核验") : tr("公告提取 · 待核验")}</span><time>${date(r.published_at || r.fetched_at)}</time></div>
       <h2 data-source-original><button data-record="${esc(r.id)}">${esc(r.title)}</button></h2>
       ${drawing || `<p class="fund-missing">${tr("摘录未明确投资方，可查看原文。")}</p>`}
       ${drawing ? `<p class="fund-rule">${data.combined ? tr("两轮合并披露。虚线仅标示报道列出的股东，未披露各轮金额或各家出资额。") : tr("虚线仅标出原文明确提及的部分投资方。金额为本轮总额，单家出资额可能未披露。")}</p>
@@ -516,13 +532,32 @@
   }
   async function financing(n) {
     const s = financeFilters;
-    content.innerHTML = `<div class="funding-desk">${heading("Hot 关系图", "RELATIONSHIP ATLAS", tr("查找投资方、被投公司和轮次，点击连线查看原文。"))}${hotTabs(true)}
-      ${filters(s,true)}<div id="fund-stream" aria-busy="true"><p class="loading">${tr("正在读取融资动态…")}</p></div>
-      <section id="fund-approved" aria-busy="true"></section></div>`;
+    content.innerHTML = `<div class="funding-desk">${heading("Hot 关系图", "RELATIONSHIP ATLAS", tr("查找投资方、被投公司和轮次，按组查看原文与证据。"))}${hotTabs(true)}
+      ${filters(s,true)}<section id="fund-approved" aria-busy="true"><p class="loading">${tr("正在读取融资动态…")}</p></section>
+      <details class="fund-source-drawer" open><summary>${tr("原文披露与待核条目")}</summary><div id="fund-stream" aria-busy="true"><p class="loading">${tr("正在读取融资动态…")}</p></div></details>
+      <details class="fund-source-drawer" id="fund-index"><summary>${tr("官网融资线索 · 仅标题")}</summary>
+        <p class="fund-rule">${tr("按官网标题筛选，尚未核验正文。这里的条目不计入融资事件和投资关系。")}</p>
+        <div id="fund-index-results"></div>
+      </details></div>`;
     wireFilters(s);
     const p = eventParams(s);
     p.delete("region"); p.delete("event_type");
     const failed = () => `<p class="fund-failed">${tr("暂时无法读取此栏。")} <button data-refresh-edition>${tr("重试")}</button></p>`;
+    const index = $("#fund-index");
+    let indexStarted = false;
+    index.ontoggle = async () => {
+      if (!index.open || indexStarted || n!==epoch) return;
+      indexStarted=true;
+      const target=$("#fund-index-results");
+      target.innerHTML = `<p class="loading">${tr("正在读取融资动态…")}</p>`;
+      try {
+        const rows=await api("/api/records?"+p+"&academic=false&collection_mode=index_metadata&industry_event=funding_index&limit=100");
+        if(n!==epoch)return;
+        target.innerHTML = rows.items.length ? `<p class="fund-rule">${tr("显示 {shown} 条，共 {count} 条",{shown:rows.items.length,count:rows.total})}</p>`+
+          rows.items.map(r=>`<article class="record" data-content-level="index_metadata"><div class="record-meta"><span>${esc(r.source_name)}</span><time>${esc(r.provenance?.publication_date_raw || (r.published_at ? date(r.published_at) : tr("未注明发布日期")))}</time></div><h3 data-source-original>${anchor(r.canonical_url,r.title)}</h3></article>`).join("")
+          : `<p class="fund-missing">${tr("没有匹配的官网融资线索。")}</p>`;
+      } catch { if(n===epoch){target.innerHTML=failed();indexStarted=false;} }
+    };
     const approved = Promise.allSettled([
       api("/api/graph?" + p + "&predicate=invests_in"),
       api("/api/events?" + p + "&event_type=funding&limit=200"),
@@ -567,16 +602,13 @@
     const [graph, events] = await approved;
     if (n !== epoch) return;
     const outlet = $("#fund-approved");
-    const investments = graph.value ? window.BioAIFinance.investments(graph.value,l.companyName) : [];
-    const linked = new Set(investments.map(item=>item.edge.event_id));
-    const other = (events.value?.items || []).filter(e=>!linked.has(e.id));
+    const items = window.BioAIFinance.rounds(graph.value || {nodes:[],edges:[]},events.value?.items || [],l.companyName)
+      .map(item=>({...item,graphAvailable:!!graph.value,matchingOnly:!!s.q}));
     outlet.removeAttribute("aria-busy");
-    outlet.innerHTML = `<div class="fund-head"><h2>${tr("已核验的投融资")}</h2></div>
+    outlet.innerHTML = `<div class="fund-head"><h2>${tr("已核验的投融资")}</h2><span>${tr("披露 {count} 组 · 投资关系 {relations} 条",{count:items.length,relations:graph.value?.edges.length || 0})}</span></div>
       ${!graph.value || !events.value ? failed() : ""}
-      ${investments.map(item=>`<article class="fund-confirmed">${flowDrawing({...item, stage:item.edge.stage, amount:item.edge.amount},`data-event="${esc(item.edge.event_id)}"`,true)}
-        <button class="fund-event" data-event="${esc(item.edge.event_id)}"><b>${esc(item.edge.title)}</b><span>${date(item.edge.display_date)} · ${tr("证据：{count}",{count:item.edge.evidence_count})}</span></button></article>`).join("")}
-      ${other.map(e=>`<button class="fund-event" data-event="${esc(e.id)}"><b>${esc(e.title)}</b><span>${date(e.display_date)} · ${tr("证据：{count}",{count:e.evidence_count})}</span></button>`).join("")}
-      ${!investments.length && graph.value ? `<p class="fund-rule">${tr("当前范围内暂无已核验的投资连线。融资事件可单独查阅。")}</p>` : ""}
+      <div class="fund-rounds">${items.map(fundingRoundCard).join("")}</div>
+      ${!items.length && graph.value ? `<p class="fund-rule">${tr("当前范围内暂无已核验的投资连线。融资事件可单独查阅。")}</p>` : ""}
       ${graph.value?.edges.length === 300 || events.value?.total > 200 ? `<p class="fund-rule">${tr("最多显示最近 300 条投资关系和 200 条融资事件，可缩小时间范围。")}</p>` : ""}`;
     await stream;
   }
@@ -585,7 +617,7 @@
       heading(
         tr("Hot 关系图"),
         "RELATIONSHIP ATLAS",
-        tr("查看合作、授权与投资关系，点击连线查阅证据。"),
+        tr("查看合作、授权与投资关系，按事件浏览名单与证据。"),
       ) +
       hotTabs(false) + filters(hotFilters) +
       `<div id="results" class="loading">${tr("正在读取关系…")}</div>`;
@@ -602,26 +634,48 @@
       );
       return;
     }
-    const nodes = new Map(
-      d.nodes.map((v, i) => [
-        v.id,
-        {
-          ...v,
-          x: 280 + 210 * Math.cos((2 * Math.PI * i) / d.nodes.length),
-          y: 210 + 155 * Math.sin((2 * Math.PI * i) / d.nodes.length),
-        },
-      ]),
-    );
-    $("#results").innerHTML =
-      `<p class="source-state">${tr("公司：{companies} · 关系：{relations}", {companies: d.nodes.length, relations: d.edges.length})}${d.edges.length === 300 ? tr(" · 最多展示最近 300 条") : ""} ${tr("· 点击关系查看证据")}</p><div class="graph-layout"><svg class="network" viewBox="0 0 560 420" role="img" aria-label="${tr("公司合作关系图，所有关系也列在右侧")}"><defs><marker id="arrow" viewBox="0 0 10 10" refX="28" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="edge-arrow" d="M0 0L10 5L0 10"/></marker></defs>${d.edges
-        .map((e) => {
-          const a = nodes.get(e.subject_id),
-            b = nodes.get(e.object_id);
-          return `<line class="edge-hit" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" data-event="${e.event_id}"/><line class="edge${e.predicate === "invests_in" ? " equity" : ""}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" data-event="${e.event_id}" marker-end="url(#arrow)"/>`;
-        })
-        .join(
-          "",
-        )}${[...nodes.values()].map((c) => `<a href="#company/${c.slug}"><circle class="node-hit" cx="${c.x}" cy="${c.y}" r="34"/><circle cx="${c.x}" cy="${c.y}" r="20"/><text x="${c.x}" y="${c.y + 36}" text-anchor="middle">${esc(l.companyName(c))}</text></a>`).join("")}</svg><div>${d.edges.map((e) => `<button class="edge-card" data-event="${e.event_id}">${esc(l.companyName(nodes.get(e.subject_id)))} <span style="color:var(--muted)">→ ${esc(l.label(predicates[e.predicate] || e.predicate))} →</span> ${esc(l.companyName(nodes.get(e.object_id)))}<small>${date(e.display_date)} · ${tr("证据：{count}", {count: e.evidence_count})}</small></button>`).join("")}</div></div>`;
+    const model = window.BioAIFinance, s = hotFilters;
+    s.graphView ||= "groups"; s.relationKind ||= "";
+    function paint() {
+      const graph = model.graphSlice(d,"",s.relationKind), groups = model.relationshipGroups(graph);
+      const investments = model.investments(graph,l.companyName);
+      const nodes = new Map(graph.nodes.map(node=>[node.id,node]));
+      const party = id => { const node=nodes.get(id),name=esc(l.companyName(node)); return node.slug ? `<a href="#company/${esc(encodeURIComponent(node.slug))}">${name}</a>` : name; };
+      const groupCards = groups.map(group=> {
+        const funded = investments.filter(item=>item.edge.event_id===group.id);
+        if (funded.length === 1 && group.edges.every(e=>e.predicate === "invests_in")) return fundingRoundCard({...funded[0],matchingOnly:!!s.q});
+        const pair = edge => `<li><span>${party(edge.subject_id)}</span><small>${esc(l.label(predicates[edge.predicate] || edge.predicate))}</small><span>${party(edge.object_id)}</span></li>`;
+        return `<article class="atlas-event"><button class="atlas-event-title" data-event="${esc(group.id)}"><b>${esc(group.title)}</b><small>${date(group.date)} · ${tr("证据：{count}",{count:group.edges[0].evidence_count})}</small></button><ul class="atlas-pairs">${group.edges.slice(0,4).map(pair).join("")}</ul>${group.edges.length > 4 ? `<details><summary>${tr("展开其余 {count} 条关系",{count:group.edges.length-4})}</summary><ul class="atlas-pairs">${group.edges.slice(4).map(pair).join("")}</ul></details>` : ""}</article>`;
+      }).join("");
+      let diagram = "";
+      if (s.graphView === "graph" && groups.length) {
+        const allReadable = graph.nodes.length <= 10 && graph.edges.length <= 30;
+        const keys = groups.map(g=>g.id);
+        if (!keys.includes(s.eventFocus) && !(allReadable && s.eventFocus === "")) s.eventFocus = allReadable ? "" : keys[0];
+        const selected = model.graphSlice(graph,s.eventFocus || "");
+        let drawing = `<p class="fund-rule">${tr("本组参与方较多，可在下方展开完整名单与证据。")}</p>`;
+        if (selected.nodes.length <= 10 && selected.edges.length <= 30) {
+          const positioned = new Map(selected.nodes.map((node,i)=>[node.id,{...node,x:400+280*Math.cos(2*Math.PI*i/selected.nodes.length),y:260+180*Math.sin(2*Math.PI*i/selected.nodes.length)}]));
+          drawing = `<svg class="network atlas-network" viewBox="0 0 800 540" role="img" aria-label="${tr("当前分组关系图，完整名单列在下方")}"><defs><marker id="atlas-arrow" viewBox="0 0 10 10" refX="28" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="edge-arrow" d="M0 0L10 5L0 10"/></marker></defs>${selected.edges.map(edge=> {
+            const from=positioned.get(edge.subject_id),to=positioned.get(edge.object_id);
+            return `<line class="edge-hit" x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" data-event="${esc(edge.event_id)}"/><line class="edge${edge.predicate === "invests_in" ? " equity" : ""}" x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" data-event="${esc(edge.event_id)}" marker-end="url(#atlas-arrow)"/>`;
+          }).join("")}${[...positioned.values()].map(node=> {
+            const label=l.companyName(node),chars=Array.from(label),first=chars.slice(0,20).join(""),second=chars.slice(20,40).join("")+(chars.length>40?"…":"");
+            return `<a href="#company/${esc(encodeURIComponent(node.slug))}" aria-label="${esc(label)}"><title>${esc(label)}</title><circle class="node-hit" cx="${node.x}" cy="${node.y}" r="34"/><circle cx="${node.x}" cy="${node.y}" r="20"/><text x="${node.x}" y="${node.y+36}" text-anchor="middle">${esc(first)}${second?`<tspan x="${node.x}" dy="16">${esc(second)}</tspan>`:""}</text></a>`;
+          }).join("")}</svg>`;
+        }
+        diagram = `<section class="atlas-stage"><label>${tr("选择图中事件")}<select id="atlas-event">${allReadable ? `<option value="" ${s.eventFocus ? "" : "selected"}>${tr("全部当前关系")}</option>` : ""}${groups.map(g=>`<option value="${esc(g.id)}" ${s.eventFocus===g.id?"selected":""}>${esc(g.title)}</option>`).join("")}</select></label>${drawing}</section>`;
+      }
+      const outlet = $("#results");
+      outlet.innerHTML = `<div class="atlas-controls"><div class="atlas-kinds" role="group" aria-label="${tr("筛选关系类型")}">${[["",tr("全部关系")],["invests_in",tr("投资")],["other",tr("合作与其他")]].map(([key,label])=>`<button data-atlas-kind="${key}" aria-pressed="${s.relationKind===key}">${label}</button>`).join("")}</div><div class="atlas-views" role="group" aria-label="${tr("展示方式")}">${[["groups",tr("按事件分组")],["graph",tr("查看分组图")]].map(([key,label])=>`<button data-atlas-view="${key}" aria-pressed="${s.graphView===key}">${label}</button>`).join("")}</div></div>
+        <p class="source-state" aria-live="polite">${tr("参与方 {companies} 个 · 事件 {events} 组 · 关系 {relations} 条",{companies:graph.nodes.length,events:groups.length,relations:graph.edges.length})}${d.edges.length === 300 ? tr(" · 最多展示最近 300 条") : ""}</p>
+        ${diagram}<div class="atlas-groups">${groupCards || `<p class="fund-rule">${tr("当前筛选没有关系，可切换其他类型。")}</p>`}</div>`;
+      outlet.querySelectorAll("[data-atlas-kind]").forEach(button=>button.onclick=()=> { s.relationKind=button.dataset.atlasKind; s.eventFocus=""; paint(); outlet.querySelector(`[data-atlas-kind="${s.relationKind}"]`)?.focus({preventScroll:true}); });
+      outlet.querySelectorAll("[data-atlas-view]").forEach(button=>button.onclick=()=> { s.graphView=button.dataset.atlasView; paint(); outlet.querySelector(`[data-atlas-view="${s.graphView}"]`)?.focus({preventScroll:true}); });
+      const chooser = outlet.querySelector("#atlas-event");
+      if (chooser) chooser.onchange=()=> { s.eventFocus=chooser.value; paint(); outlet.querySelector("#atlas-event")?.focus({preventScroll:true}); };
+    }
+    paint();
   }
   async function academic(n) {
     const [policy, registeredSources] = await Promise.all([api("/api/journals"), api("/api/sources")]);
@@ -702,7 +756,7 @@
         "SOURCE REGISTRY",
         tr("从官网身份与原文出处确认消息来源。来源归属验证、抓取成功和事件复核是三个独立步骤。"),
       ) +
-      `<div class="note-banner">${tr("自动更新计划：已接入主题来源每小时检查；使用页面时每 5 分钟检查更新（闲置 2 分钟后暂停）；每日 08:00（北京时间）汇总前 24 小时新入库原文。是否已运行以下方实际调度时间为准。")}</div><div class="filters"><input type="search" id="source-q" placeholder="${tr("搜索公司、来源或网址")}" aria-label="${tr("搜索来源")}"><select id="source-state" aria-label="${tr("来源状态")}"><option value="all">${tr("全部来源")}</option><option value="connected">${tr("已接入自动采集")}</option><option value="pending">${tr("待验证")}</option><option value="unsupported">${tr("适配未接入")}</option><option value="failed">${tr("连续失败 ≥ 3 次")}</option></select></div><p class="source-state">${tr("最近成功采集：")}${date(o.last_success_at, true)} ${tr("· 最近成功调度：")}${date(o.scheduler_last_dispatch_at, true)}${o.scheduler_latest_run?.status === "failed" ? tr(" · 最近调度失败，正在等待恢复") : ""}</p><div id="source-list"></div>`;
+      `<div class="note-banner">${tr("更新频率以各来源为准。新闻与学术来源按小时检查，部分官网栏目每 6 小时检查，视频频道由平台推送。每日 08:00（北京时间）汇总过去 24 小时的新收录。")}</div><div class="filters"><input type="search" id="source-q" placeholder="${tr("搜索公司、来源或网址")}" aria-label="${tr("搜索来源")}"><select id="source-state" aria-label="${tr("来源状态")}"><option value="all">${tr("全部来源")}</option><option value="connected">${tr("已接入自动采集")}</option><option value="pending">${tr("待验证")}</option><option value="unsupported">${tr("适配未接入")}</option><option value="failed">${tr("连续失败 ≥ 3 次")}</option></select></div><p class="source-state">${tr("最近成功采集：")}${date(o.last_success_at, true)} ${tr("· 最近成功调度：")}${date(o.scheduler_last_dispatch_at, true)}${o.scheduler_latest_run?.status === "failed" ? tr(" · 最近调度失败，正在等待恢复") : ""}</p><div id="source-list"></div>`;
     const redraw = () => {
       const q = $("#source-q").value.toLowerCase(),
         s = $("#source-state").value;
@@ -725,7 +779,7 @@
             (s === "failed" && r.consecutive_failures >= 3),
         );
       $("#source-list").innerHTML =
-        `<p class="academic-count">${tr("来源：{count}", {count: filtered.length})}</p><div class="table-wrap"><table><thead><tr><th>${tr("来源 / 公司")}</th><th>${tr("归属与接入")}</th><th>${tr("最近成功")}</th><th>${tr("收录记录")}</th></tr></thead><tbody>${filtered.map((s) => `<tr><td class="url">${anchor(s.url, s.name)}${s.company_slug ? `<br><a class="text-link" href="#company/${s.company_slug}">${esc(l.companyName(s))}</a>` : ""}</td><td><span class="pill ${s.verified ? "green" : ""}">${s.verified ? (s.source_type === "funding_clip" ? tr("出处已核对") : tr("归属已验证")) : s.verification_status === "rejected" ? tr("验证已拒绝") : tr("待验证")}</span><br><small>${s.source_type === "funding_clip" ? tr("单篇收录 · 不自动抓取") : `${s.adapter === "unsupported" ? tr("采集适配未接入") : s.enabled && s.cloud_runtime_enabled ? tr("已接入自动采集") : tr("待接入自动更新")} · ${s.ttl_hours} h`}${s.collection_mode === "index_metadata" ? `<br>${tr("官方目录采集；不采集正文")}` : ""}${s.registry_key === "biorxiv" ? tr(" · 直连暂不可用，可从 Europe PMC 查找预印本") : ""}</small></td><td>${s.last_success_at ? date(s.last_success_at, true) : tr("尚无记录")}<br><small>${tr("连续失败：{count}", {count: s.consecutive_failures})}</small></td><td>${s.raw_count}${s.registry_key ? `<br><a href="#source/${esc(encodeURIComponent(s.registry_key))}">${tr("浏览已收录条目")}</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`;
+        `<p class="academic-count">${tr("来源：{count}", {count: filtered.length})}</p><div class="table-wrap"><table><thead><tr><th>${tr("来源 / 公司")}</th><th>${tr("归属与接入")}</th><th>${tr("最近成功")}</th><th>${tr("收录记录")}</th></tr></thead><tbody>${filtered.map((s) => `<tr><td class="url">${anchor(s.url, s.name)}${s.company_slug ? `<br><a class="text-link" href="#company/${s.company_slug}">${esc(l.companyName(s))}</a>` : ""}</td><td><span class="pill ${s.verified ? "green" : ""}">${s.verified ? (s.source_type === "funding_clip" ? tr("出处已核对") : tr("归属已验证")) : s.verification_status === "rejected" ? tr("验证已拒绝") : tr("待验证")}</span><br><small>${s.source_type === "funding_clip" ? tr("单篇收录 · 不自动抓取") : `${s.adapter === "youtube_websub" && s.enabled ? (s.cloud_runtime_enabled ? tr("已订阅频道推送") : tr("等待平台确认")) : s.source_type === "social" && s.adapter === "unsupported" ? tr("官网已列出 · 暂无帖子读取权限") : s.integration_status === "needs_review" ? tr("已暂停 · 待复核") : s.adapter === "unsupported" ? tr("采集适配未接入") : s.enabled && s.cloud_runtime_enabled ? tr("已接入自动采集") : tr("待接入自动更新")}${s.enabled && s.cloud_runtime_enabled && s.adapter !== "youtube_websub" ? ` · ${s.ttl_hours} h` : ""}`}${s.collection_mode === "index_metadata" ? `<br>${tr("官方目录采集；不采集正文")}` : ""}${s.registry_key === "biorxiv" ? tr(" · 直连暂不可用，可从 Europe PMC 查找预印本") : ""}</small></td><td>${s.last_success_at ? date(s.last_success_at, true) : s.adapter === "youtube_websub" && s.cloud_runtime_enabled ? tr("尚未收到推送") : tr("尚无记录")}<br><small>${tr("连续失败：{count}", {count: s.consecutive_failures})}</small></td><td>${s.raw_count}${s.registry_key ? `<br><a href="#source/${esc(encodeURIComponent(s.registry_key))}">${tr("浏览已收录条目")}</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`;
     };
     $("#source-q").oninput = redraw;
     $("#source-state").onchange = redraw;

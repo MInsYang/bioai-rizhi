@@ -1,0 +1,382 @@
+{
+  "metadata": {
+    "version": "biogeometry-funding-2026-12-v1",
+    "reviewed_at": "2026-12-16T10:40:35.033504+00:00",
+    "inventory_count": 2,
+    "source_count": 2,
+    "entity_count": 12,
+    "event_count": 2,
+    "relation_count": 12,
+    "policy": "Explicit current-round investment clauses only. Date is official publication date. No per-investor cheque amounts inferred. Existing names and verified aliases reused; missing entities stay outside company wall."
+  },
+  "entities": [
+    {
+      "slug": "biogeometry",
+      "name_en": "BioGeometry",
+      "name_zh": "百奥几何",
+      "entity_kind": "operating_company",
+      "evidence_names": [
+        "百奥几何"
+      ]
+    },
+    {
+      "slug": "shanghai-biopharma-innovation-transformation-fund",
+      "name_en": "上海生物医药创新转化基金",
+      "name_zh": "上海生物医药创新转化基金",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "上海生物医药创新转化基金"
+      ]
+    },
+    {
+      "slug": "gk-investment",
+      "name_en": "国科投资",
+      "name_zh": "国科投资",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "国科投资"
+      ]
+    },
+    {
+      "slug": "fortune-capital",
+      "name_en": "达晨财智",
+      "name_zh": "达晨财智",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "达晨财智"
+      ]
+    },
+    {
+      "slug": "xinglian-capital",
+      "name_en": "星连资本",
+      "name_zh": "星连资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "星连资本"
+      ]
+    },
+    {
+      "slug": "gaorong-capital",
+      "name_en": "高榕资本",
+      "name_zh": "高榕资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "高榕资本"
+      ]
+    },
+    {
+      "slug": "index-ai-industry-innovation-fund",
+      "name_en": "指数人工智能产业创新基金",
+      "name_zh": "指数人工智能产业创新基金",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "指数人工智能产业创新基金"
+      ]
+    },
+    {
+      "slug": "china-life-capital",
+      "name_en": "国寿资本",
+      "name_zh": "国寿资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "国寿资本"
+      ]
+    },
+    {
+      "slug": "shanghai-biopharma-fund",
+      "name_en": "上海生物医药基金",
+      "name_zh": "上海生物医药基金",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "上海生物医药基金"
+      ]
+    },
+    {
+      "slug": "cdb-kechuang",
+      "name_en": "国开科创",
+      "name_zh": "国开科创",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "国开科创"
+      ]
+    },
+    {
+      "slug": "rayli-investment",
+      "name_en": "瑞力投资",
+      "name_zh": "瑞力投资",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "瑞力投资"
+      ]
+    },
+    {
+      "slug": "guofang-ventures",
+      "name_en": "国方创投",
+      "name_zh": "国方创投",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "国方创投"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "key": "biogeometry-20260626",
+      "company_slug": "biogeometry",
+      "registry_key": "biogeometry-official-rss",
+      "publisher": "百奥几何官网",
+      "source_type": "rss",
+      "url": "https://www.biogeom.com/zh/2026/06/26/%e7%99%be%e5%a5%a5%e5%87%a0%e4%bd%95%e5%ae%8c%e6%88%90%e6%96%b0%e4%b8%80%e8%bd%ae%e6%95%b0%e4%ba%bf%e5%85%83%e6%88%98%e7%95%a5%e8%9e%8d%e8%b5%84%ef%bc%8c%e4%bb%a5%e5%be%ae%e8%a7%82%e4%b8%96/",
+      "title": "百奥几何完成新一轮数亿元战略融资，以“微观世界模型”构筑Bio AI底层基础设施",
+      "published_at": "2026-06-26T13:40:39+00:00",
+      "published_on": "2026-06-26",
+      "date_precision": "exact",
+      "observed_at": "2026-12-16T10:40:35.033504+00:00",
+      "http_date": "Wed, 16 Dec 2026 10:40:35 GMT",
+      "http_status": 200,
+      "body_sha256": "4b27f852f073f47a915f5587824637966b92720e415e7967b83457488adc1c47",
+      "excerpt_spans": [
+        "近日， 百奥几何（BioGeometry） 正式完成新一轮数亿元战略融资。本轮融资由 上海生物医药创新转化基金、国科投资、达晨财智、星连资本 联合领投，高榕资本、指数人工智能产业创新基金跟投，指数资本担任独家财务顾问。"
+      ],
+      "excerpt": "近日， 百奥几何（BioGeometry） 正式完成新一轮数亿元战略融资。本轮融资由 上海生物医药创新转化基金、国科投资、达晨财智、星连资本 联合领投，高榕资本、指数人工智能产业创新基金跟投，指数资本担任独家财务顾问。",
+      "investor_facts": [
+        "上海生物医药创新转化基金",
+        "国科投资",
+        "达晨财智",
+        "星连资本",
+        "高榕资本",
+        "指数人工智能产业创新基金"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 362,
+          "normalized_end": 434,
+          "context_sha256": "8c66492b44282dc779d7a1e59aaaa3cf8e3b65b24ec780aa06e2d16b8f0b447c",
+          "investor_names": [
+            "上海生物医药创新转化基金",
+            "国科投资",
+            "达晨财智",
+            "星连资本",
+            "高榕资本",
+            "指数人工智能产业创新基金"
+          ],
+          "relationship_basis": "explicit completed current-round investment clause; financial adviser and unnamed industry investors excluded"
+        }
+      ],
+      "feed_discovery": {
+        "feed_url": "https://www.biogeom.com/zh/feed/",
+        "feed_body_sha256": "a0cf9fa354edd39d05265c7513824322c5c0ab58f044af341d15b41fb4b444d0",
+        "published_at_basis": "official RSS pubDate confirmed by official dated article URL"
+      }
+    },
+    {
+      "key": "biogeometry-20261028",
+      "company_slug": "biogeometry",
+      "registry_key": "biogeometry-official-rss",
+      "publisher": "百奥几何官网",
+      "source_type": "rss",
+      "url": "https://www.biogeom.com/zh/2026/10/28/%e7%99%be%e5%a5%a5%e5%87%a0%e4%bd%95%e5%ae%8c%e6%88%901%e4%ba%bf%e7%be%8e%e5%85%83a%e8%bd%ae%e7%b3%bb%e5%88%97%e8%9e%8d%e8%b5%84%ef%bc%8c%e4%bb%a5%e8%87%aa%e8%bf%9b%e5%8c%96%e5%be%ae%e8%a7%82%e4%b8%96/",
+      "title": "百奥几何完成1亿美元A轮系列融资，以自进化微观世界模型迈向生命科学超级智能",
+      "published_at": "2026-10-28T00:00:00+00:00",
+      "published_on": "2026-10-28",
+      "date_precision": "exact",
+      "observed_at": "2026-12-16T10:40:24.677867+00:00",
+      "http_date": "Wed, 16 Dec 2026 10:40:24 GMT",
+      "http_status": 200,
+      "body_sha256": "a63d1ea4c610e0bc93a483a4a14faa3926fd5b238ba91600554cb9a8053df3b9",
+      "excerpt_spans": [
+        "近日，AI Native生物制药公司百奥几何（BioGeometry）宣布完成A+轮融资。至此， 公司A轮系列融资超1亿美元 。本轮融资由国寿资本领投，老股东上海生物医药基金再度加码。国开科创、瑞力投资、国方创投及头部生物医药产业方等多家机构跟投，老股东达晨财智持续加注，指数资本继续担任独家财务顾问。"
+      ],
+      "excerpt": "近日，AI Native生物制药公司百奥几何（BioGeometry）宣布完成A+轮融资。至此， 公司A轮系列融资超1亿美元 。本轮融资由国寿资本领投，老股东上海生物医药基金再度加码。国开科创、瑞力投资、国方创投及头部生物医药产业方等多家机构跟投，老股东达晨财智持续加注，指数资本继续担任独家财务顾问。",
+      "investor_facts": [
+        "国寿资本",
+        "上海生物医药基金",
+        "国开科创",
+        "瑞力投资",
+        "国方创投",
+        "达晨财智"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 388,
+          "normalized_end": 475,
+          "context_sha256": "0da3d879ed8132d8e380def6d021394e0de5ff878ea2bd67cb7a093d5a77b3ea",
+          "investor_names": [
+            "国寿资本",
+            "上海生物医药基金",
+            "国开科创",
+            "瑞力投资",
+            "国方创投",
+            "达晨财智"
+          ],
+          "relationship_basis": "explicit completed current-round investment clause; financial adviser and unnamed industry investors excluded"
+        }
+      ],
+      "feed_discovery": {
+        "feed_url": "https://www.biogeom.com/zh/feed/",
+        "feed_body_sha256": "a0cf9fa354edd39d05265c7513824322c5c0ab58f044af341d15b41fb4b444d0",
+        "published_at_basis": "official RSS pubDate confirmed by official dated article URL"
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "key": "biogeometry-2026-06-strategic",
+      "recipient_slug": "biogeometry",
+      "title": "百奥几何完成数亿元战略融资",
+      "stage": "战略融资",
+      "amount": "数亿元人民币",
+      "amount_basis": "round",
+      "published_at": "2026-06-26T13:40:39+00:00",
+      "date_basis": "publication_date_not_completion_date",
+      "source_keys": [
+        "biogeometry-20260626"
+      ],
+      "investors": [
+        {
+          "entity_slug": "shanghai-biopharma-innovation-transformation-fund",
+          "evidence_name": "上海生物医药创新转化基金",
+          "source_keys": [
+            "biogeometry-20260626"
+          ],
+          "role": "co_lead"
+        },
+        {
+          "entity_slug": "gk-investment",
+          "evidence_name": "国科投资",
+          "source_keys": [
+            "biogeometry-20260626"
+          ],
+          "role": "co_lead"
+        },
+        {
+          "entity_slug": "fortune-capital",
+          "evidence_name": "达晨财智",
+          "source_keys": [
+            "biogeometry-20260626"
+          ],
+          "role": "co_lead"
+        },
+        {
+          "entity_slug": "xinglian-capital",
+          "evidence_name": "星连资本",
+          "source_keys": [
+            "biogeometry-20260626"
+          ],
+          "role": "co_lead"
+        },
+        {
+          "entity_slug": "gaorong-capital",
+          "evidence_name": "高榕资本",
+          "source_keys": [
+            "biogeometry-20260626"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "index-ai-industry-innovation-fund",
+          "evidence_name": "指数人工智能产业创新基金",
+          "source_keys": [
+            "biogeometry-20260626"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": "六月原文明示新一轮数亿元战略融资；四家联合领投及两家跟投。指数人工智能产业创新基金为具名投资方，指数资本仅为独家财务顾问，二者不混同。六月与十月各轮金额不重复相加。",
+      "confirmation_urls": []
+    },
+    {
+      "key": "biogeometry-2026-10-a-plus",
+      "recipient_slug": "biogeometry",
+      "title": "百奥几何完成A+轮融资（A轮系列累计超1亿美元）",
+      "stage": "A+轮",
+      "amount": "",
+      "amount_basis": "cumulative_not_round",
+      "published_at": "2026-10-28T00:00:00+00:00",
+      "date_basis": "publication_date_not_completion_date",
+      "source_keys": [
+        "biogeometry-20261028"
+      ],
+      "investors": [
+        {
+          "entity_slug": "china-life-capital",
+          "evidence_name": "国寿资本",
+          "source_keys": [
+            "biogeometry-20261028"
+          ],
+          "role": "lead"
+        },
+        {
+          "entity_slug": "shanghai-biopharma-fund",
+          "evidence_name": "上海生物医药基金",
+          "source_keys": [
+            "biogeometry-20261028"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "cdb-kechuang",
+          "evidence_name": "国开科创",
+          "source_keys": [
+            "biogeometry-20261028"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "rayli-investment",
+          "evidence_name": "瑞力投资",
+          "source_keys": [
+            "biogeometry-20261028"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "guofang-ventures",
+          "evidence_name": "国方创投",
+          "source_keys": [
+            "biogeometry-20261028"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "fortune-capital",
+          "evidence_name": "达晨财智",
+          "source_keys": [
+            "biogeometry-20261028"
+          ],
+          "role": "follow_on"
+        }
+      ],
+      "review_note": "十月正文明确为A+轮；标题及正文所述超1亿美元为A轮系列累计口径，本轮金额未披露，不与六月战略轮重复累加。头部生物医药产业方未具名，不创造投资关系；指数资本仅为财务顾问。上海生物医药基金按本轮披露名称保留，不据简称自动等同六月上海生物医药创新转化基金或其管理人。",
+      "confirmation_urls": [
+        "https://www.36kr.com/newsflashes/4044897626346377",
+        "https://www.thecapital.com.cn/news/detail/125394"
+      ],
+      "cumulative_amount": "超1亿美元（A轮系列累计）",
+      "unresolved_investors": [
+        "未具名头部生物医药产业方"
+      ],
+      "identity_boundary_urls": [
+        "https://www.siicshc.com/views/about/"
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "company_slug": "biogeometry",
+      "title": "百奥几何完成新一轮数亿元战略融资，以“微观世界模型”构筑Bio AI底层基础设施",
+      "url": "https://www.biogeom.com/zh/2026/06/26/%e7%99%be%e5%a5%a5%e5%87%a0%e4%bd%95%e5%ae%8c%e6%88%90%e6%96%b0%e4%b8%80%e8%bd%ae%e6%95%b0%e4%ba%bf%e5%85%83%e6%88%98%e7%95%a5%e8%9e%8d%e8%b5%84%ef%bc%8c%e4%bb%a5%e5%be%ae%e8%a7%82%e4%b8%96/",
+      "published_at": "2026-06-26T13:40:39+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "biogeometry-2026-06-strategic"
+    },
+    {
+      "company_slug": "biogeometry",
+      "title": "百奥几何完成1亿美元A轮系列融资，以自进化微观世界模型迈向生命科学超级智能",
+      "url": "https://www.biogeom.com/zh/2026/10/28/%e7%99%be%e5%a5%a5%e5%87%a0%e4%bd%95%e5%ae%8c%e6%88%901%e4%ba%bf%e7%be%8e%e5%85%83a%e8%bd%ae%e7%b3%bb%e5%88%97%e8%9e%8d%e8%b5%84%ef%bc%8c%e4%bb%a5%e8%87%aa%e8%bf%9b%e5%8c%96%e5%be%ae%e8%a7%82%e4%b8%96/",
+      "published_at": "2026-10-28T00:00:00+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "biogeometry-2026-10-a-plus"
+    }
+  ]
+}

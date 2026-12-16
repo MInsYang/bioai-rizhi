@@ -3,6 +3,7 @@ import {classify, FOCUSED_QUERY, PUBMED_QUERY, QUERY_VERSION} from './topics.js'
 import {SELECTED_JOURNALS,selectJournal} from './journals.js';
 import {classifyIndustry} from './industry.js';
 import {officialHTML} from './official-html.js';
+import {sectionIndex,SECTION_QUERY_VERSION} from './section-index.js';
 
 const MAX_BYTES=1_500_000;
 const API_HOSTS={europepmc:['www.ebi.ac.uk'],pubmed:['eutils.ncbi.nlm.nih.gov'],biorxiv:['api.biorxiv.org'],crossref:['api.crossref.org']};
@@ -34,7 +35,7 @@ async function request(value,hosts,env,headers={},options={}) {
   for (let redirects=0;redirects<4;redirects++) {
     let response;
     try {
-      response=await (env.FETCH||globalThis.fetch)(url.href,{method,...(requestBody===undefined?{}:{body:requestBody}),redirect:'manual',headers:{'User-Agent':'BioAIRegistry/3.0 public-news-metadata',...headers},signal:AbortSignal.timeout(15000)});
+      response=await (env.FETCH||globalThis.fetch)(url.href,{method,...(requestBody===undefined?{}:{body:requestBody}),redirect:'manual',headers:{'User-Agent':'BioAIRegistry/3.0 public-news-metadata',...headers},signal:AbortSignal.timeout(['www.ebi.ac.uk','www.geneplus.cn'].includes(url.hostname)?35000:15000)});
     } catch (error) { throw new IngestionError('Official source transport failed: '+transportCode(error),{permanent:false}); }
     if ([301,302,303,307,308].includes(response.status)) {
       if(options.allow_redirects===false)throw new IngestionError('Official fixed index redirect was refused',{permanent:true,http_status:response.status});
@@ -107,7 +108,11 @@ function pubmedDate(value) {
 
 async function record(source,fields,payload,state,response) {
   const indexMetadata=payload.content_level==='index_metadata';
-  if(indexMetadata && (source.registry_key!=='iambic-official-newsroom' || source.config.collection_mode!=='index_metadata' ||
+  const approvedDirectory=source.registry_key==='iambic-official-newsroom' ||
+    (source.adapter==='official_html' && source.config.query_version==='section-index-2026-12-v1' && source.registry_key?.startsWith('section-')) ||
+    (source.adapter==='rss' && source.config.query_version==='industry-extended-rss-2026-12-v1' &&
+     source.config.collection_mode_review?.index_url===source.url && source.config.official_feed_verified===true);
+  if(indexMetadata && (!approvedDirectory || source.config.collection_mode!=='index_metadata' ||
       source.config.official_index_verified!==true || payload.format!=='official_index' || payload.fulltext_status!=='not_fetched' || fields.content_text!=='')) {
     throw new IngestionError('Official index metadata record violates its approved empty-body contract',{permanent:true});
   }
@@ -324,6 +329,13 @@ async function rss(source,state,env) {
   const headers={};if(source.etag)headers['If-None-Match']=source.etag;if(source.last_modified)headers['If-Modified-Since']=source.last_modified;
   const response=await request(source.url,hosts,env,headers);
   if(response.status===304)return {done:true,state:counts(state,response,0,0),records:[],response};
+  const metadata=source.config.collection_mode==='index_metadata';
+  if(metadata && (source.config.official_index_verified!==true || source.config.collection_mode_review?.index_url!==source.url)) {
+    throw new IngestionError('Unverified RSS directory mode',{permanent:true});
+  }
+  const indexFields=metadata ? {format:'official_index',content_level:'index_metadata',fulltext_status:'not_fetched',
+    index_url:response.url,index_fetched_at:new Date(env.NOW?.()??Date.now()).toISOString(),
+    index_content_hash:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(response.body))),b=>b.toString(16).padStart(2,'0')).join('')} : null;
   const doc=xml(response.body),feed=doc.rss?.channel||doc.feed||doc.RDF;
   if(!feed)throw new IngestionError('Company source is not RSS/Atom');
   const items=asArray(feed.item||feed.entry);
@@ -338,13 +350,21 @@ async function rss(source,state,env) {
     let url;try{url=safeURL(new URL(href,response.url).href,hosts);}catch{rejected++;continue;}
     for(const key of [...url.searchParams.keys()])if(/^utm_|^(fbclid|gclid)$/.test(key))url.searchParams.delete(key);
     url.hash='';
+    const published=scalar(item.pubDate||item.published||item.updated);
+    // media:content is often an image with attributes but no text. Skip it before selecting description.
+    const text=[item.encoded,item.content,item.description,item.summary].flatMap(asArray)
+      .map(part=>plain(scalar(part))).find(value=>value && value!==title)||'';
+    if(source.config.query_version==='industry-extended-rss-2026-12-v1' && (!iso(published)||(!metadata&&(!text||text===title)))){rejected++;continue;}
     const row=await record(source,{external_id:scalar(item.guid||item.id)||url.href,canonical_url:url.href,title,
-      content_text:plain(scalar(item.encoded||item.content||item.description||item.summary))||title,
+      content_text:metadata?'':text||title,
       published_at:iso(scalar(item.pubDate||item.published||item.updated))},
+      metadata?{...indexFields,publication_date_raw:published,publication_date_precision:'timestamp',source_company_id:source.company_id||null}:
       {raw_xml:fragments[i]||null,format:doc.feed?'atom':'rss',date_raw:scalar(item.pubDate||item.published||item.updated),source_company_id:source.company_id||null},state,response);
     if(row)records.push(row);
   }
-  return {done:true,state:{...counts(state,response,items.length,records.length),rejected_links:rejected},records,response};
+  if(source.config.query_version==='industry-extended-rss-2026-12-v1' && (!items.length || items.length===rejected))throw new IngestionError('No usable entries in the approved feed');
+  return {done:true,state:{...counts(state,response,items.length,records.length),rejected_links:rejected,
+    ...(metadata?{collection_mode:'index_metadata',card_count:records.length,excluded_pdf_count:0}:{})},records,response};
 }
 
 export async function dispatch(sql,queue,scheduledAt=Date.now(),triggerKind='cron') {
@@ -389,7 +409,7 @@ export async function consume(batch,env,sql) {
       }
       const state=initialState(source,checkpoint,env.NOW?.()||Date.now());
       const adapter={europepmc:europePMC,pubmed,biorxiv:bioRxiv,crossref,rss,
-        official_html:(s,st,e)=>officialHTML(s,st,e,{request,record})}[source.adapter];
+        official_html:(s,st,e)=>(s.config.query_version===SECTION_QUERY_VERSION?sectionIndex:officialHTML)(s,st,e,{request,record})}[source.adapter];
       if(!adapter)throw new IngestionError('Unsupported cloud adapter',{permanent:true});
       const page=await adapter(source,state,env);
       const metrics={http_status:page.response.status,duration_ms:Date.now()-started,bytes_fetched:page.response.bytes,

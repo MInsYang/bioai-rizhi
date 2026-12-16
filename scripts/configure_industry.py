@@ -67,6 +67,12 @@ def load_manifest(path=DEFAULT_MANIFEST):
     required(metadata['polling_profile'] == {'id':'P0','ttl_hours':1}, 'Hourly P0 profile required')
     seed = json.loads((ROOT / 'docs/bootstrap/bioai_company_registry_v1.json').read_text())
     identities = {c['id']: {'official_website':c['website']} for c in seed['companies']}
+    extended = metadata['version'] == 'industry-extended-rss-2026-12-v1'
+    if extended:
+        from scripts.import_directory_sweep import load_manifest as directory_manifest
+        for revision in directory_manifest()['corrections']:
+            if revision['slug'] in identities:
+                identities[revision['slug']] = revision['after']
     for company in companies:
         required(re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', company['slug']), 'Invalid new company slug')
         required(company['slug'] not in identities and normalize(company['name_en']), 'New identity conflicts with the original seed')
@@ -88,7 +94,10 @@ def load_manifest(path=DEFAULT_MANIFEST):
         mode = config.get('collection_mode', 'fulltext')
         required(mode in ('fulltext', 'index_metadata'), 'Unsupported industry collection mode')
         if mode == 'index_metadata':
-            required(source['adapter'] == 'official_html' and source['registry_key'] == 'iambic-official-newsroom'
+            feed_index = (extended and source['adapter'] == 'rss' and config.get('official_index_verified') is True
+                    and config.get('feed_content_observation', {}).get('items_missing_body', 0) > 0
+                    and config.get('collection_mode_review', {}).get('validated_index_sha256') == config.get('http_observation', {}).get('body_sha256'))
+            required(feed_index or source['adapter'] == 'official_html' and source['registry_key'] == 'iambic-official-newsroom'
                      and source['url'] == 'https://www.iambic.ai/news'
                      and config.get('official_index_verified') is True
                      and set(config.get('allowed_hosts', [])) == {'www.iambic.ai', 'ir.iambic.ai'}
@@ -105,7 +114,7 @@ def load_manifest(path=DEFAULT_MANIFEST):
         required(config.get('content_domain') == 'industry' and config.get('official_industry_source') is True
                  and config.get('cloud_runtime_enabled') is True, 'Official industry activation contract required')
         required(type(config.get('ai_biopharma_identity_verified')) is bool, 'Explicit industry company-scope flag required')
-        required(config.get('query_version') == ('official-index-2026-11-v1' if mode == 'index_metadata' else metadata['version']),
+        required(config.get('query_version') == ('official-index-2026-11-v1' if mode == 'index_metadata' and source['adapter']=='official_html' else metadata['version']),
                  'Industry query version mismatch')
         required(identity['canonical_slug'] == source['company_slug']
                  and canonical(identity['official_website']) == canonical(identities[source['company_slug']]['official_website']),

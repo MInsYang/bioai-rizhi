@@ -1,0 +1,2833 @@
+{
+  "metadata": {
+    "version": "funding-relations-2026-12-v1",
+    "reviewed_at": "2026-12-16T10:01:44.188538+00:00",
+    "review_method": "agent_assisted_source_fact_review",
+    "scope": "20 historical public funding records; deduplicated disclosure groups; directed investment only from explicit source statements",
+    "source_count": 16,
+    "event_count": 15,
+    "relation_count": 99,
+    "entity_count": 94,
+    "inventory_count": 20,
+    "date_contract": "Publication timestamps are preserved; occurred_at stays null when exact completion date is undisclosed.",
+    "identity_contract": "Graph-only entities have include_in_company_wall=false. Fund arms, managers, subsidiaries, individual investors and generic shareholders are not silently merged.",
+    "amount_contract": "Original currency and approximate expressions; no conversion or totals. Combined/cumulative disclosures are labelled, never assigned per round.",
+    "publication_contract": "Approved events require exact stored excerpts and currently verified existing sources. No source is enabled, verified or reinstated by this importer.",
+    "quotation_contract": "Public verbatim prose: at most 25 English words or 180 Chinese characters per source; investor names are structured facts. Explicit participant-clause offsets and SHA-256 digests reproduce the source review without republishing complete clauses."
+  },
+  "inventory": [
+    {
+      "company_slug": "vitaura",
+      "title": "百曜科技获近2亿元新融资，华控基金等参投",
+      "url": "https://finance.sina.com.cn/jjxw/2026-12-14/doc-inkeaxam4658504.shtml",
+      "published_at": "2026-12-14 08:56:00+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "vitaura-2026-12-combined"
+    },
+    {
+      "company_slug": "xtalpi",
+      "title": "默达生物完成超8000万元A2轮融资，核心管线MP-5342将推进IND申报与临床启动",
+      "url": "https://www.xtalpi.com/%e9%bb%98%e8%be%be%e7%94%9f%e7%89%a9%e5%ae%8c%e6%88%90%e8%b6%858000%e4%b8%87%e5%85%83a2%e8%bd%ae%e8%9e%8d%e8%b5%84/",
+      "published_at": "2026-12-09 02:31:49+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "meta-2026-12-a2"
+    },
+    {
+      "company_slug": "xtalpi",
+      "title": "一年融三轮！晶泰孵化企业耀速科技再获数千万战略投资",
+      "url": "https://www.xtalpi.com/%e4%b8%80%e5%b9%b4%e8%9e%8d%e4%b8%89%e8%bd%ae%ef%bc%81%e6%99%b6%e6%b3%b0%e5%ad%b5%e5%8c%96%e4%bc%81%e4%b8%9a%e8%80%80%e9%80%9f%e7%a7%91%e6%8a%80%e5%86%8d%e8%8e%b7%e6%95%b0%e5%8d%83%e4%b8%87%e6%88%98/",
+      "published_at": "2026-11-18 07:18:00+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "xellar-2026-11-strategic"
+    },
+    {
+      "company_slug": "isomorphic-labs",
+      "title": "Isomorphic Labs announces Series C investment round",
+      "url": "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round",
+      "published_at": "2026-11-17 00:00:00+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "isomorphic-2026-11-c"
+    },
+    {
+      "company_slug": "xtalpi",
+      "title": "刷新中国虚拟细胞单笔融资纪录 无界进化完成超亿元Pre-A轮融资",
+      "url": "https://www.xtalpi.com/%e6%97%a0%e7%95%8c%e8%bf%9b%e5%8c%96%e5%ae%8c%e6%88%90%e8%b6%85%e4%ba%bf%e5%85%83pre-a%e8%bd%ae%e8%9e%8d%e8%b5%84/",
+      "published_at": "2026-11-16 06:08:42+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "infevo-2026-11-pre-a"
+    },
+    {
+      "company_slug": "iambic-therapeutics",
+      "title": "Iambic Announces Pricing of Initial Public Offering",
+      "url": "https://www.iambic.ai/post/iambic-announces-pricing-of-initial-public-offering",
+      "published_at": "2026-10-14 00:00:00+00:00",
+      "disposition": "ipo_not_investor_evidence",
+      "reason": "IPO定价公告列主承销商，不是具名股权投资者名单。"
+    },
+    {
+      "company_slug": "vitaura",
+      "title": "百曜科技获数千万战略投资，加速AI虚拟细胞产业落地",
+      "url": "https://www.vitaura.cn/news/3.html",
+      "published_at": "2026-09-20 00:00:00+00:00",
+      "disposition": "no_investor_body",
+      "reason": "9月20日官网历史页仅有标题和日期，没有具名投资方正文；与6月、12月关系独立保留待核。"
+    },
+    {
+      "company_slug": "chai-discovery",
+      "title": "Series C Announcing our $400M fundraise",
+      "url": "https://www.chaidiscovery.com/news/series-c",
+      "published_at": "2026-07-14 00:00:00+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "chai-2026-07-c"
+    },
+    {
+      "company_slug": "mindrank",
+      "title": "「德睿智药」获5200万美元B轮融资，AI设计的减肥药已进入3期临床｜36氪首发",
+      "url": "https://eu.36kr.com/zh/p/3885479689465858",
+      "published_at": "2026-07-08 00:00:00+00:00",
+      "disposition": "investors_undisclosed",
+      "reason": "投资者仅称头部人民币和美元基金，凯乘资本是财务顾问，不得创建其投资关系。"
+    },
+    {
+      "company_slug": "moleculemind",
+      "title": "AI蛋白质设计平台公司「分子之心」完成A轮系列融资",
+      "url": "https://finance.sina.com.cn/jjxw/2026-06-17/doc-inicsmhw5731276.shtml",
+      "published_at": "2026-06-17 00:00:00+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "moleculemind-2026-06-a-series"
+    },
+    {
+      "company_slug": "vitaura",
+      "title": "百曜科技完成数千万元新一轮融资",
+      "url": "https://www.ncsti.gov.cn/kjdt/scyq/zgckxc/zgcdt/202606/t20260610_249349.html",
+      "published_at": "2026-06-10 02:32:15+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "vitaura-2026-06-undisclosed"
+    },
+    {
+      "company_slug": "isomorphic-labs",
+      "title": "Isomorphic Labs secures $2.1 Billion funding to scale its AI drug design engine",
+      "url": "https://www.isomorphiclabs.com/press/isomorphic-labs-funding",
+      "published_at": "2026-05-12 00:00:00+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "isomorphic-2026-05-b"
+    },
+    {
+      "company_slug": "isomorphic-labs",
+      "title": "Isomorphic Labs announces Series B investment round",
+      "url": "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-b-investment-round",
+      "published_at": "2026-05-12 00:00:00+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "isomorphic-2026-05-b"
+    },
+    {
+      "company_slug": "generate-biomedicines",
+      "title": "Generate Biomedicines, Inc. Announces Pricing of Initial Public Offering",
+      "url": "https://generatebiomedicines.com/news-releases/generate-biomedicines-inc-announces-pricing-of-initial-public-offering/",
+      "published_at": "2026-02-26 23:11:00+00:00",
+      "disposition": "origin_forbidden_no_bypass",
+      "reason": "本次原页HTTP 403；不重试绕过，标题为IPO定价，不能按承销商推断投资。"
+    },
+    {
+      "company_slug": "chai-discovery",
+      "title": "Series B Announcing our $130M fundraise",
+      "url": "https://www.chaidiscovery.com/news/series-b",
+      "published_at": "2025-12-15 00:00:00+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "chai-2025-12-b"
+    },
+    {
+      "company_slug": "profluent",
+      "title": "Profluent Raises $106M to Scale Frontier AI Models for Programmable Biology",
+      "url": "https://bio.bakarlabs.org/profluent-raises-106m-to-scale-frontier-ai-models-for-programmable-biology/",
+      "published_at": "2025-11-19 00:00:00+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "profluent-2025-11-undisclosed"
+    },
+    {
+      "company_slug": "lila-sciences",
+      "title": "Announcing Lila’s $350M Series A and Incredible Partners on Our Mission",
+      "url": "https://www.lila.ai/news/announcing-the-close-of-our-series-a",
+      "published_at": "2025-10-10 00:00:00+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "lila-2025-10-a"
+    },
+    {
+      "company_slug": "isomorphic-labs",
+      "title": "Isomorphic Labs announces $600m external investment round",
+      "url": "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-600m-external-investment-round",
+      "published_at": "2025-03-31 00:00:00+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "isomorphic-2025-03-first-external"
+    },
+    {
+      "company_slug": "insilico-medicine",
+      "title": "Insilico Medicine Secures $110 Million Series E Financing to Advance AI-Driven Drug Discovery Innovation",
+      "url": "https://www.prnewswire.com/news-releases/insilico-medicine-secures-110-million-series-e-financing-to-advance-ai-driven-drug-discovery-innovation-302401040.html",
+      "published_at": "2025-03-13 13:00:00+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "insilico-2025-03-e"
+    },
+    {
+      "company_slug": "cradle",
+      "title": "Cradle raises $73M Series B to Put AI-Powered Protein Engineering in Every Lab",
+      "url": "https://www.cradle.bio/blog/series-b",
+      "published_at": "2024-11-26 00:00:00+00:00",
+      "disposition": "reviewed_group",
+      "round_key": "cradle-2024-11-b"
+    }
+  ],
+  "entities": [
+    {
+      "slug": "huakong-fund",
+      "name_en": "华控基金",
+      "name_zh": "华控基金",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "华控基金"
+      ]
+    },
+    {
+      "slug": "kangjun-capital",
+      "name_en": "康君资本",
+      "name_zh": "康君资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "康君资本"
+      ]
+    },
+    {
+      "slug": "01vc",
+      "name_en": "零一创投",
+      "name_zh": "零一创投",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "零一创投"
+      ]
+    },
+    {
+      "slug": "kaitai-capital",
+      "name_en": "凯泰资本",
+      "name_zh": "凯泰资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "凯泰资本"
+      ]
+    },
+    {
+      "slug": "qiji-investment",
+      "name_en": "齐济投资",
+      "name_zh": "齐济投资",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "齐济投资"
+      ]
+    },
+    {
+      "slug": "guoxin-venture-capital-fund",
+      "name_en": "国新创投基金",
+      "name_zh": "国新创投基金",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "国新创投基金"
+      ]
+    },
+    {
+      "slug": "dalton-venture",
+      "name_en": "道彤资本",
+      "name_zh": "道彤资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "道彤资本"
+      ]
+    },
+    {
+      "slug": "yunqi-partners",
+      "name_en": "云启资本",
+      "name_zh": "云启资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "云启资本"
+      ]
+    },
+    {
+      "slug": "free-s-fund",
+      "name_en": "峰瑞资本",
+      "name_zh": "峰瑞资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "峰瑞资本"
+      ]
+    },
+    {
+      "slug": "bv-baidu-ventures",
+      "name_en": "BV百度风投",
+      "name_zh": "BV百度风投",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "BV百度风投"
+      ]
+    },
+    {
+      "slug": "oriza-seed",
+      "name_en": "元禾原点",
+      "name_zh": "元禾原点",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "元禾原点"
+      ]
+    },
+    {
+      "slug": "danen-capital",
+      "name_en": "丹麓资本",
+      "name_zh": "丹麓资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "丹麓资本"
+      ]
+    },
+    {
+      "slug": "hkstp-venture-fund",
+      "name_en": "香港科技园创投基金",
+      "name_zh": "香港科技园创投基金",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "香港科技园创投基金"
+      ]
+    },
+    {
+      "slug": "shanghai-state-investment-leading",
+      "name_en": "上海国投先导",
+      "name_zh": "上海国投先导",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "上海国投先导"
+      ]
+    },
+    {
+      "slug": "cspc-guofang-fund",
+      "name_en": "石药国方基金",
+      "name_zh": "石药国方基金",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "石药国方基金"
+      ]
+    },
+    {
+      "slug": "xinglian-capital",
+      "name_en": "星连资本",
+      "name_zh": "星连资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "星连资本"
+      ]
+    },
+    {
+      "slug": "huagai-capital",
+      "name_en": "华盖资本",
+      "name_zh": "华盖资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "华盖资本"
+      ]
+    },
+    {
+      "slug": "dt-capital",
+      "name_en": "德同资本",
+      "name_zh": "德同资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "德同资本"
+      ]
+    },
+    {
+      "slug": "shunwei-capital",
+      "name_en": "顺为资本",
+      "name_zh": "顺为资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "顺为资本"
+      ]
+    },
+    {
+      "slug": "hongshan",
+      "name_en": "红杉中国",
+      "name_zh": "红杉中国",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "红杉中国"
+      ]
+    },
+    {
+      "slug": "sgh-capital",
+      "name_en": "松禾资本",
+      "name_zh": "松禾资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "松禾资本"
+      ]
+    },
+    {
+      "slug": "bluebridge-capital",
+      "name_en": "蓝桥资本",
+      "name_zh": "蓝桥资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "蓝桥资本"
+      ]
+    },
+    {
+      "slug": "pudong-venture-capital",
+      "name_en": "浦东创投",
+      "name_zh": "浦东创投",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "浦东创投"
+      ]
+    },
+    {
+      "slug": "cofco-emerging-industries-fund",
+      "name_en": "中粮新兴产业基金",
+      "name_zh": "中粮新兴产业基金",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "中粮新兴产业基金"
+      ]
+    },
+    {
+      "slug": "oriental-fortune-capital",
+      "name_en": "东方富海",
+      "name_zh": "东方富海",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "东方富海"
+      ]
+    },
+    {
+      "slug": "fosun-capital",
+      "name_en": "复星创富",
+      "name_zh": "复星创富",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "复星创富"
+      ]
+    },
+    {
+      "slug": "guofang-ventures",
+      "name_en": "国方创投",
+      "name_zh": "国方创投",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "国方创投"
+      ]
+    },
+    {
+      "slug": "sepax-technologies",
+      "name_en": "赛分科技",
+      "name_zh": "赛分科技",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "赛分科技"
+      ]
+    },
+    {
+      "slug": "infinity-group",
+      "name_en": "英飞尼迪",
+      "name_zh": "英飞尼迪",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "英飞尼迪"
+      ]
+    },
+    {
+      "slug": "caixin-capital",
+      "name_en": "财鑫资本",
+      "name_zh": "财鑫资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "财鑫资本"
+      ]
+    },
+    {
+      "slug": "zhengding-investment",
+      "name_en": "正鼎",
+      "name_zh": "正鼎",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "正鼎"
+      ]
+    },
+    {
+      "slug": "cathay-biotech",
+      "name_en": "凯赛生物",
+      "name_zh": "凯赛生物",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "凯赛生物"
+      ]
+    },
+    {
+      "slug": "xinhang-capital",
+      "name_en": "芯航资本",
+      "name_zh": "芯航资本",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "芯航资本"
+      ]
+    },
+    {
+      "slug": "thrive-capital",
+      "name_en": "Thrive Capital",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Thrive Capital"
+      ]
+    },
+    {
+      "slug": "alphabet",
+      "name_en": "Alphabet",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Alphabet"
+      ]
+    },
+    {
+      "slug": "gv",
+      "name_en": "GV",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "GV"
+      ]
+    },
+    {
+      "slug": "mgx",
+      "name_en": "MGX",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "MGX"
+      ]
+    },
+    {
+      "slug": "temasek",
+      "name_en": "Temasek",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Temasek"
+      ]
+    },
+    {
+      "slug": "capitalg",
+      "name_en": "CapitalG",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "CapitalG"
+      ]
+    },
+    {
+      "slug": "uk-sovereign-ai-fund",
+      "name_en": "UK Sovereign AI Fund",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "UK Sovereign AI Fund"
+      ]
+    },
+    {
+      "slug": "greenoaks",
+      "name_en": "Greenoaks",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Greenoaks"
+      ]
+    },
+    {
+      "slug": "sequoia-capital",
+      "name_en": "Sequoia Capital",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Sequoia Capital"
+      ]
+    },
+    {
+      "slug": "andreessen-horowitz",
+      "name_en": "Andreessen Horowitz",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Andreessen Horowitz"
+      ]
+    },
+    {
+      "slug": "index-ventures",
+      "name_en": "Index Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Index Ventures"
+      ]
+    },
+    {
+      "slug": "kleiner-perkins",
+      "name_en": "Kleiner Perkins",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Kleiner Perkins"
+      ]
+    },
+    {
+      "slug": "dimension",
+      "name_en": "Dimension",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Dimension"
+      ]
+    },
+    {
+      "slug": "general-catalyst",
+      "name_en": "General Catalyst",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "General Catalyst"
+      ]
+    },
+    {
+      "slug": "oak-hc-ft",
+      "name_en": "Oak HC/FT",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Oak HC/FT"
+      ]
+    },
+    {
+      "slug": "openai",
+      "name_en": "OpenAI",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "OpenAI"
+      ]
+    },
+    {
+      "slug": "menlo-ventures",
+      "name_en": "Menlo Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Menlo Ventures"
+      ]
+    },
+    {
+      "slug": "lachy-groom",
+      "name_en": "Lachy Groom",
+      "name_zh": "",
+      "entity_kind": "individual_investor",
+      "evidence_names": [
+        "Lachy Groom"
+      ]
+    },
+    {
+      "slug": "yosemite",
+      "name_en": "Yosemite",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Yosemite"
+      ]
+    },
+    {
+      "slug": "neo",
+      "name_en": "Neo",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Neo"
+      ]
+    },
+    {
+      "slug": "sv-angel",
+      "name_en": "SV Angel",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "SV Angel"
+      ]
+    },
+    {
+      "slug": "emerson-collective",
+      "name_en": "Emerson Collective",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Emerson Collective"
+      ]
+    },
+    {
+      "slug": "glade-brook",
+      "name_en": "Glade Brook",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Glade Brook"
+      ]
+    },
+    {
+      "slug": "altimeter-capital",
+      "name_en": "Altimeter Capital",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Altimeter Capital"
+      ]
+    },
+    {
+      "slug": "bezos-expeditions",
+      "name_en": "Bezos Expeditions",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Bezos Expeditions"
+      ]
+    },
+    {
+      "slug": "spark-capital",
+      "name_en": "Spark Capital",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Spark Capital"
+      ]
+    },
+    {
+      "slug": "insight-partners",
+      "name_en": "Insight Partners",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Insight Partners"
+      ]
+    },
+    {
+      "slug": "air-street-capital",
+      "name_en": "Air Street Capital",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Air Street Capital"
+      ]
+    },
+    {
+      "slug": "braidwell",
+      "name_en": "Braidwell",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Braidwell"
+      ]
+    },
+    {
+      "slug": "collective-global",
+      "name_en": "Collective Global",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Collective Global"
+      ]
+    },
+    {
+      "slug": "nventures",
+      "name_en": "NVentures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "NVentures"
+      ]
+    },
+    {
+      "slug": "analog-devices",
+      "name_en": "Analog Devices",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Analog Devices"
+      ]
+    },
+    {
+      "slug": "iqt",
+      "name_en": "IQT",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "IQT"
+      ]
+    },
+    {
+      "slug": "dauntless-ventures",
+      "name_en": "Dauntless Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Dauntless Ventures"
+      ]
+    },
+    {
+      "slug": "catalio-capital-management",
+      "name_en": "Catalio Capital Management",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Catalio Capital Management"
+      ]
+    },
+    {
+      "slug": "pennant-investors",
+      "name_en": "Pennant Investors",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Pennant Investors"
+      ]
+    },
+    {
+      "slug": "flagship-pioneering",
+      "name_en": "Flagship Pioneering",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Flagship Pioneering"
+      ]
+    },
+    {
+      "slug": "altitude-life-science-ventures",
+      "name_en": "Altitude Life Science Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Altitude Life Science Ventures"
+      ]
+    },
+    {
+      "slug": "alumni-ventures",
+      "name_en": "Alumni Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Alumni Ventures"
+      ]
+    },
+    {
+      "slug": "ark-venture-fund",
+      "name_en": "ARK Venture Fund",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "ARK Venture Fund"
+      ]
+    },
+    {
+      "slug": "common-metal",
+      "name_en": "Common Metal",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Common Metal"
+      ]
+    },
+    {
+      "slug": "dara-holdings",
+      "name_en": "Dara Holdings",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Dara Holdings"
+      ]
+    },
+    {
+      "slug": "march-capital",
+      "name_en": "March Capital",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "March Capital"
+      ]
+    },
+    {
+      "slug": "mathers-foundation",
+      "name_en": "Mathers Foundation",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Mathers Foundation"
+      ]
+    },
+    {
+      "slug": "modi-ventures",
+      "name_en": "Modi Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Modi Ventures"
+      ]
+    },
+    {
+      "slug": "ngs-super",
+      "name_en": "NGS Super",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "NGS Super"
+      ]
+    },
+    {
+      "slug": "state-of-michigan-retirement-system",
+      "name_en": "State of Michigan Retirement System",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "State of Michigan Retirement System"
+      ]
+    },
+    {
+      "slug": "ivp",
+      "name_en": "IVP",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "IVP"
+      ]
+    },
+    {
+      "slug": "kindred-capital",
+      "name_en": "Kindred Capital",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Kindred Capital"
+      ]
+    },
+    {
+      "slug": "prosperity7",
+      "name_en": "Prosperity7",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Prosperity7"
+      ]
+    },
+    {
+      "slug": "meta-pharmaceuticals",
+      "name_en": "META Pharmaceuticals",
+      "name_zh": "默达生物",
+      "entity_kind": "funding_recipient",
+      "evidence_names": [
+        "默达生物"
+      ]
+    },
+    {
+      "slug": "xellar-biosystems",
+      "name_en": "Xellar Biosystems",
+      "name_zh": "耀速科技",
+      "entity_kind": "funding_recipient",
+      "evidence_names": [
+        "耀速科技"
+      ]
+    },
+    {
+      "slug": "vitaura",
+      "name_en": "Vitaura",
+      "name_zh": "百曜科技",
+      "entity_kind": "funding_recipient",
+      "evidence_names": [
+        "百曜科技"
+      ]
+    },
+    {
+      "slug": "isomorphic-labs",
+      "name_en": "Isomorphic Labs",
+      "name_zh": "",
+      "entity_kind": "funding_recipient",
+      "evidence_names": [
+        "Isomorphic Labs"
+      ]
+    },
+    {
+      "slug": "infevo",
+      "name_en": "INFevo",
+      "name_zh": "无界进化",
+      "entity_kind": "funding_recipient",
+      "evidence_names": [
+        "无界进化"
+      ]
+    },
+    {
+      "slug": "chai-discovery",
+      "name_en": "Chai Discovery",
+      "name_zh": "",
+      "entity_kind": "funding_recipient",
+      "evidence_names": [
+        "Chai Discovery"
+      ]
+    },
+    {
+      "slug": "moleculemind",
+      "name_en": "MoleculeMind",
+      "name_zh": "分子之心",
+      "entity_kind": "funding_recipient",
+      "evidence_names": [
+        "分子之心"
+      ]
+    },
+    {
+      "slug": "profluent",
+      "name_en": "Profluent",
+      "name_zh": "",
+      "entity_kind": "funding_recipient",
+      "evidence_names": [
+        "Profluent"
+      ]
+    },
+    {
+      "slug": "lila-sciences",
+      "name_en": "Lila Sciences",
+      "name_zh": "",
+      "entity_kind": "funding_recipient",
+      "evidence_names": [
+        "Lila Sciences"
+      ]
+    },
+    {
+      "slug": "insilico-medicine",
+      "name_en": "Insilico Medicine",
+      "name_zh": "英矽智能",
+      "entity_kind": "funding_recipient",
+      "evidence_names": [
+        "英矽智能"
+      ]
+    },
+    {
+      "slug": "cradle",
+      "name_en": "Cradle",
+      "name_zh": "",
+      "entity_kind": "funding_recipient",
+      "evidence_names": [
+        "Cradle"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "key": "vitaura-20261214",
+      "company_slug": "vitaura",
+      "registry_key": "vitaura-funding-clip-sina-20261214",
+      "url": "https://finance.sina.com.cn/jjxw/2026-12-14/doc-inkeaxam4658504.shtml",
+      "title": "百曜科技获近2亿元新融资，华控基金等参投",
+      "publisher": "新浪科技",
+      "source_type": "funding_clip",
+      "published_at": "2026-12-14T16:56:00+08:00",
+      "published_on": "2026-12-14",
+      "date_precision": "minute",
+      "body_sha256": "e6e12372e50e4a4928c40d6bf497d2b478860db31f8e5d6517740d200e1cd863",
+      "observed_at": "2026-12-16T08:46:18.975501+00:00",
+      "http_date": "Wed, 16 Dec 2026 08:45:22 GMT",
+      "http_status": 200,
+      "excerpt_spans": [
+        "AI虚拟细胞（AIVC）平台公司百曜科技宣布完成连续两轮融资，半年内累计完成四轮，股东方包括华控基金、康君资本、零一创投、凯泰资本、齐济投资等机构，融资金额近2亿元。"
+      ],
+      "excerpt": "AI虚拟细胞（AIVC）平台公司百曜科技宣布完成连续两轮融资，半年内累计完成四轮，股东方包括华控基金、康君资本、零一创投、凯泰资本、齐济投资等机构，融资金额近2亿元。",
+      "prior_excerpt": "AI虚拟细胞（AIVC）平台公司百曜科技宣布完成连续两轮融资，半年内累计完成四轮，股东方包括华控基金、康君资本、零一创投、凯泰资本、齐济投资等机构，融资金额近2亿元。",
+      "investor_facts": [
+        "华控基金",
+        "康君资本",
+        "零一创投",
+        "凯泰资本",
+        "齐济投资"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 327,
+          "normalized_end": 410,
+          "context_sha256": "2f30b8ee4f098ec6141f6f5253d12d47a76b1c98310ea2ad676a398986a0fdef",
+          "investor_names": [
+            "华控基金",
+            "康君资本",
+            "零一创投",
+            "凯泰资本",
+            "齐济投资"
+          ],
+          "relationship_basis": "explicit_funding_participant_statement"
+        }
+      ]
+    },
+    {
+      "key": "vitaura-20260610",
+      "company_slug": "vitaura",
+      "registry_key": "vitaura-funding-clip-ncsti-20260610",
+      "url": "https://www.ncsti.gov.cn/kjdt/scyq/zgckxc/zgcdt/202606/t20260610_249349.html",
+      "title": "百曜科技完成数千万元新一轮融资",
+      "publisher": "国际科技创新中心·转载",
+      "source_type": "funding_clip",
+      "published_at": "2026-06-10T10:32:15+08:00",
+      "published_on": "2026-06-10",
+      "date_precision": "minute",
+      "body_sha256": "051694f660682a0e0df58ef6d453fcf8b1b49aefb18aa4ff2ba8852ec62a9c35",
+      "observed_at": "2026-12-16T08:46:19.113566+00:00",
+      "http_date": "Wed, 16 Dec 2026 08:46:18 GMT",
+      "http_status": 200,
+      "excerpt_spans": [
+        "AI虚拟细胞（AIVC）平台公司百曜科技（以下简称“公司”）近日宣布完成数千万元新一轮融资。本轮融资由国家级国有资本运营平台中国国新旗下国新创投基金领投，道彤资本和云启资本跟投，老股东峰瑞资本与BV百度风投追加投资。"
+      ],
+      "excerpt": "AI虚拟细胞（AIVC）平台公司百曜科技（以下简称“公司”）近日宣布完成数千万元新一轮融资。本轮融资由国家级国有资本运营平台中国国新旗下国新创投基金领投，道彤资本和云启资本跟投，老股东峰瑞资本与BV百度风投追加投资。",
+      "prior_excerpt": "AI虚拟细胞（AIVC）平台公司百曜科技（以下简称“公司”）近日宣布完成数千万元新一轮融资。本轮融资由国家级国有资本运营平台中国国新旗下国新创投基金领投，道彤资本和云启资本跟投，老股东峰瑞资本与BV百度风投追加投资。",
+      "investor_facts": [
+        "国新创投基金",
+        "道彤资本",
+        "云启资本",
+        "峰瑞资本",
+        "BV百度风投"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 917,
+          "normalized_end": 1025,
+          "context_sha256": "9b75fda2f730f5b76704d440e03e2e0c466f23268a3fb427a820be4c15f816be",
+          "investor_names": [
+            "国新创投基金",
+            "道彤资本",
+            "云启资本",
+            "峰瑞资本",
+            "BV百度风投"
+          ],
+          "relationship_basis": "explicit_funding_participant_statement"
+        }
+      ]
+    },
+    {
+      "key": "meta-20261209",
+      "company_slug": "xtalpi",
+      "registry_key": "xtalpi-official-rss",
+      "url": "https://www.xtalpi.com/%e9%bb%98%e8%be%be%e7%94%9f%e7%89%a9%e5%ae%8c%e6%88%90%e8%b6%858000%e4%b8%87%e5%85%83a2%e8%bd%ae%e8%9e%8d%e8%b5%84/",
+      "title": "默达生物完成超8000万元A2轮融资，核心管线MP-5342将推进IND申报与临床启动",
+      "publisher": "XtalPi official Chinese RSS",
+      "source_type": "rss",
+      "published_at": "2026-12-09T02:31:49+00:00",
+      "published_on": "2026-12-09",
+      "date_precision": "day",
+      "body_sha256": "84e220145e1c27a147fd7e7b6b3115a5c9d3024f5dc68d6c903fb81a361756d8",
+      "observed_at": "2026-12-16T09:57:02.341800+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:57:02 GMT",
+      "http_status": 200,
+      "excerpt_spans": [
+        "今日，晶泰科技孵化企业默达生物宣布完成 A2 轮超 8000 万元人民币融资交割，A 轮累计融资超 1.2 亿元。本轮融资由元禾原点、丹麓资本、香港科技园创投基金等境内外机构领投。"
+      ],
+      "excerpt": "今日，晶泰科技孵化企业默达生物宣布完成 A2 轮超 8000 万元人民币融资交割，A 轮累计融资超 1.2 亿元。本轮融资由元禾原点、丹麓资本、香港科技园创投基金等境内外机构领投。",
+      "investor_facts": [
+        "元禾原点",
+        "丹麓资本",
+        "香港科技园创投基金"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 1005,
+          "normalized_end": 1095,
+          "context_sha256": "117fe777da37cca8237b03cd23bc3b92fa6e1de52bd9404397b1a708ee25b3d8",
+          "investor_names": [
+            "元禾原点",
+            "丹麓资本",
+            "香港科技园创投基金"
+          ],
+          "relationship_basis": "explicit_funding_participant_statement"
+        }
+      ]
+    },
+    {
+      "key": "xellar-20261118",
+      "company_slug": "xtalpi",
+      "registry_key": "xtalpi-official-rss",
+      "url": "https://www.xtalpi.com/%e4%b8%80%e5%b9%b4%e8%9e%8d%e4%b8%89%e8%bd%ae%ef%bc%81%e6%99%b6%e6%b3%b0%e5%ad%b5%e5%8c%96%e4%bc%81%e4%b8%9a%e8%80%80%e9%80%9f%e7%a7%91%e6%8a%80%e5%86%8d%e8%8e%b7%e6%95%b0%e5%8d%83%e4%b8%87%e6%88%98/",
+      "title": "一年融三轮！晶泰孵化企业耀速科技再获数千万战略投资",
+      "publisher": "XtalPi official Chinese RSS",
+      "source_type": "rss",
+      "published_at": "2026-11-18T07:18:00+00:00",
+      "published_on": "2026-11-18",
+      "date_precision": "day",
+      "body_sha256": "170b285a2ccbef06060fb178fece26370552caceea767b2d9d026c1b6aaa3ad9",
+      "observed_at": "2026-12-16T09:57:13.713252+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:57:13 GMT",
+      "http_status": 200,
+      "excerpt_spans": [
+        "近日，晶泰科技（2228.HK）孵化的 3D 生物智能创新企业耀速科技（Xellar）宣布完成数千万元新一轮战略融资，本轮融资获得上海国投先导，石药国方基金等相关投资主体支持。"
+      ],
+      "excerpt": "近日，晶泰科技（2228.HK）孵化的 3D 生物智能创新企业耀速科技（Xellar）宣布完成数千万元新一轮战略融资，本轮融资获得上海国投先导，石药国方基金等相关投资主体支持。",
+      "investor_facts": [
+        "上海国投先导",
+        "石药国方基金"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 951,
+          "normalized_end": 1039,
+          "context_sha256": "04d5997d416db4da905319edd69a682a51f9ce031bd09c815202b396a4d53c0b",
+          "investor_names": [
+            "上海国投先导",
+            "石药国方基金"
+          ],
+          "relationship_basis": "explicit_funding_participant_statement"
+        }
+      ]
+    },
+    {
+      "key": "infevo-20261116",
+      "company_slug": "xtalpi",
+      "registry_key": "xtalpi-official-rss",
+      "url": "https://www.xtalpi.com/%e6%97%a0%e7%95%8c%e8%bf%9b%e5%8c%96%e5%ae%8c%e6%88%90%e8%b6%85%e4%ba%bf%e5%85%83pre-a%e8%bd%ae%e8%9e%8d%e8%b5%84/",
+      "title": "刷新中国虚拟细胞单笔融资纪录 无界进化完成超亿元Pre-A轮融资",
+      "publisher": "XtalPi official Chinese RSS",
+      "source_type": "rss",
+      "published_at": "2026-11-16T06:08:42+00:00",
+      "published_on": "2026-11-16",
+      "date_precision": "day",
+      "body_sha256": "55c620d27d2b690029f17070d9007349166e3ef77d6bc293a6ff735f32bd5ee5",
+      "observed_at": "2026-12-16T09:57:25.061239+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:57:24 GMT",
+      "http_status": 200,
+      "excerpt_spans": [
+        "今日，晶泰科技（2228.HK）孵化企业无界进化（INFevo）宣布完成Pre-A轮融资， 融资金额超亿元人民币 。",
+        "本轮融资由星连资本、Prosperity7、华盖资本、华控基金及德同资本等机构联合投资，天使轮股东顺为资本、红杉中国、松禾资本全部继续追加。"
+      ],
+      "excerpt": "今日，晶泰科技（2228.HK）孵化企业无界进化（INFevo）宣布完成Pre-A轮融资， 融资金额超亿元人民币 。\n[…]\n本轮融资由星连资本、Prosperity7、华盖资本、华控基金及德同资本等机构联合投资，天使轮股东顺为资本、红杉中国、松禾资本全部继续追加。",
+      "investor_facts": [
+        "星连资本",
+        "Prosperity7",
+        "华盖资本",
+        "华控基金",
+        "德同资本",
+        "顺为资本",
+        "红杉中国",
+        "松禾资本"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 972,
+          "normalized_end": 1163,
+          "context_sha256": "05752d91ceb1311390370e7b4c8acf08c91ebb2804776955454343800d062a3c",
+          "investor_names": [
+            "星连资本",
+            "Prosperity7",
+            "华盖资本",
+            "华控基金",
+            "德同资本",
+            "顺为资本",
+            "红杉中国",
+            "松禾资本"
+          ],
+          "relationship_basis": "explicit_funding_participant_statement"
+        }
+      ]
+    },
+    {
+      "key": "iso-20250331",
+      "company_slug": "isomorphic-labs",
+      "registry_key": "isomorphic-labs-official-announcements",
+      "url": "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-600m-external-investment-round",
+      "title": "Isomorphic Labs announces $600m external investment round",
+      "publisher": "Isomorphic Labs official announcements",
+      "source_type": "newsroom",
+      "published_at": "2025-03-31T00:00:00+00:00",
+      "published_on": "2025-03-31",
+      "date_precision": "day",
+      "body_sha256": "3eb915ebafd582239cda7a0e7bc768e3e35ec9133720dc4c015e8fa6d70b21ed",
+      "observed_at": "2026-12-16T09:57:25.487809+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:57:25 GMT",
+      "http_status": 200,
+      "excerpt_spans": [
+        "Isomorphic Labs announces it has raised $600 Million in its first external funding round.",
+        "The financing round is led by Thrive Capital"
+      ],
+      "excerpt": "Isomorphic Labs announces it has raised $600 Million in its first external funding round.\n[…]\nThe financing round is led by Thrive Capital",
+      "investor_facts": [
+        "Thrive Capital",
+        "GV",
+        "Alphabet"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 441,
+          "normalized_end": 660,
+          "context_sha256": "e6343824ad08713ae6c7944a5f22347c59bfd8de096432ad6547fb29c3f1ca51",
+          "investor_names": [
+            "Thrive Capital",
+            "GV",
+            "Alphabet"
+          ],
+          "relationship_basis": "explicit_funding_participant_statement"
+        }
+      ]
+    },
+    {
+      "key": "iso-20260512-press",
+      "company_slug": "isomorphic-labs",
+      "registry_key": "isomorphic-labs-official-announcements",
+      "url": "https://www.isomorphiclabs.com/press/isomorphic-labs-funding",
+      "title": "Isomorphic Labs secures $2.1 Billion funding to scale its AI drug design engine",
+      "publisher": "Isomorphic Labs official announcements",
+      "source_type": "newsroom",
+      "published_at": "2026-05-12T00:00:00+00:00",
+      "published_on": "2026-05-12",
+      "date_precision": "day",
+      "body_sha256": "c8e96110d47f2b8419151260c216aa18dad7c72137c571a6d1a0c64c254f365f",
+      "observed_at": "2026-12-16T09:10:17.091823+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:10:16 GMT",
+      "http_status": 200,
+      "excerpt_spans": [
+        "today announced it has raised $2.1 Billion in Series B funding",
+        "The financing round is led by Thrive Capital"
+      ],
+      "excerpt": "today announced it has raised $2.1 Billion in Series B funding\n[…]\nThe financing round is led by Thrive Capital",
+      "investor_facts": [
+        "Thrive Capital",
+        "Alphabet",
+        "GV",
+        "MGX",
+        "Temasek",
+        "CapitalG",
+        "UK Sovereign AI Fund"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 516,
+          "normalized_end": 1015,
+          "context_sha256": "31fb163899c2d795c55c7cf0a283e456744ecdea9a3322a2480b27549fc87f54",
+          "investor_names": [
+            "Thrive Capital",
+            "Alphabet",
+            "GV",
+            "MGX",
+            "Temasek",
+            "CapitalG",
+            "UK Sovereign AI Fund"
+          ],
+          "relationship_basis": "explicit_funding_participant_statement"
+        }
+      ]
+    },
+    {
+      "key": "iso-20260512-article",
+      "company_slug": "isomorphic-labs",
+      "registry_key": "isomorphic-labs-official-announcements",
+      "url": "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-b-investment-round",
+      "title": "Isomorphic Labs announces Series B investment round",
+      "publisher": "Isomorphic Labs official announcements",
+      "source_type": "newsroom",
+      "published_at": "2026-05-12T00:00:00+00:00",
+      "published_on": "2026-05-12",
+      "date_precision": "day",
+      "body_sha256": "a4794ca42da3089a0f3b7846d547fae3f9d102b669dfcbf8a9dbf1e2d698b9eb",
+      "observed_at": "2026-12-16T09:57:37.032410+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:57:36 GMT",
+      "http_status": 200,
+      "excerpt_spans": [
+        "Isomorphic Labs announces it has raised $2.1 Billion in Series B funding.",
+        "The financing round is led by Thrive Capital"
+      ],
+      "excerpt": "Isomorphic Labs announces it has raised $2.1 Billion in Series B funding.\n[…]\nThe financing round is led by Thrive Capital",
+      "investor_facts": [
+        "Thrive Capital",
+        "Alphabet",
+        "GV",
+        "MGX",
+        "Temasek",
+        "CapitalG",
+        "UK Sovereign AI Fund"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 427,
+          "normalized_end": 751,
+          "context_sha256": "d53bdd3f1505d1cbe3c927b1d71db8a9454fedb32950903d4b0d3c0a0fabe2da",
+          "investor_names": [
+            "Thrive Capital",
+            "Alphabet",
+            "GV",
+            "MGX",
+            "Temasek",
+            "CapitalG",
+            "UK Sovereign AI Fund"
+          ],
+          "relationship_basis": "explicit_funding_participant_statement"
+        }
+      ]
+    },
+    {
+      "key": "iso-20261117",
+      "company_slug": "isomorphic-labs",
+      "registry_key": "isomorphic-labs-official-announcements",
+      "url": "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round",
+      "title": "Isomorphic Labs announces Series C investment round",
+      "publisher": "Isomorphic Labs official announcements",
+      "source_type": "newsroom",
+      "published_at": "2026-11-17T00:00:00+00:00",
+      "published_on": "2026-11-17",
+      "date_precision": "day",
+      "body_sha256": "c2b5fb7b8eb034b46b848b22b450c53ea586d84723f2dd429920e521f4b00c6d",
+      "observed_at": "2026-12-16T09:11:22.934617+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:11:22 GMT",
+      "http_status": 200,
+      "excerpt_spans": [
+        "Isomorphic Labs announces it has raised $5 Billion in Series C funding.",
+        "The round was co-led by Greenoaks and Sequoia Capital"
+      ],
+      "excerpt": "Isomorphic Labs announces it has raised $5 Billion in Series C funding.\n[…]\nThe round was co-led by Greenoaks and Sequoia Capital",
+      "investor_facts": [
+        "Greenoaks",
+        "Sequoia Capital",
+        "Andreessen Horowitz",
+        "Alphabet",
+        "Thrive Capital",
+        "MGX",
+        "GV",
+        "CapitalG",
+        "Temasek",
+        "UK Sovereign AI Fund"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 432,
+          "normalized_end": 821,
+          "context_sha256": "d2454f7f0cab1d1da28e374c6afb93b918fa32a9c3f0440f601a645be50ba1f8",
+          "investor_names": [
+            "Greenoaks",
+            "Sequoia Capital",
+            "Andreessen Horowitz",
+            "Alphabet",
+            "Thrive Capital",
+            "MGX",
+            "GV",
+            "CapitalG",
+            "Temasek",
+            "UK Sovereign AI Fund"
+          ],
+          "relationship_basis": "explicit_funding_participant_statement"
+        }
+      ]
+    },
+    {
+      "key": "chai-20260714",
+      "company_slug": "chai-discovery",
+      "registry_key": "chai-discovery-finance-sweep-20260714",
+      "url": "https://www.chaidiscovery.com/news/series-c",
+      "title": "Series C Announcing our $400M fundraise",
+      "publisher": "Chai Discovery",
+      "source_type": "funding_clip",
+      "published_at": "2026-07-14T00:00:00+00:00",
+      "published_on": "2026-07-14",
+      "date_precision": "day",
+      "body_sha256": "abb243c4bb9222bcecae85716cc209678c7bfcbe4a10df811696a3a3e8f18f3f",
+      "observed_at": "2026-12-16T09:11:22.952884+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:11:21 GMT",
+      "http_status": 200,
+      "excerpt_spans": [
+        "Chai: $400 million at a $3.8 billion valuation, from Index Ventures, Kleiner Perkins, Sequoia Capital, Dimension, and others."
+      ],
+      "excerpt": "Chai: $400 million at a $3.8 billion valuation, from Index Ventures, Kleiner Perkins, Sequoia Capital, Dimension, and others.",
+      "prior_excerpt": "Chai: $400 million at a $3.8 billion valuation, from Index Ventures, Kleiner Perkins, Sequoia Capital, Dimension, and others.",
+      "investor_facts": [
+        "Index Ventures",
+        "Kleiner Perkins",
+        "Sequoia Capital",
+        "Dimension"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 160,
+          "normalized_end": 347,
+          "context_sha256": "c2cf00ab7a5f39257c47c51d3bc3d9e73cf2909ea53a33b6f559adc0fd4ab932",
+          "investor_names": [
+            "Index Ventures",
+            "Kleiner Perkins",
+            "Sequoia Capital",
+            "Dimension"
+          ],
+          "relationship_basis": "explicit_funding_participant_statement"
+        }
+      ]
+    },
+    {
+      "key": "chai-20251215",
+      "company_slug": "chai-discovery",
+      "registry_key": "chai-discovery-finance-sweep-20251215",
+      "url": "https://www.chaidiscovery.com/news/series-b",
+      "title": "Series B Announcing our $130M fundraise",
+      "publisher": "Chai Discovery",
+      "source_type": "funding_clip",
+      "published_at": "2025-12-15T00:00:00+00:00",
+      "published_on": "2025-12-15",
+      "date_precision": "day",
+      "body_sha256": "a58d300758bfafccc8a728f5a3e72c6d0df2543d51dfa6c20c751898818bfaa4",
+      "observed_at": "2026-12-16T09:11:23.188721+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:11:21 GMT",
+      "http_status": 200,
+      "excerpt_spans": [
+        "Chai Discovery",
+        "we’ve raised a $130M Series B funding round from General Catalyst and Oak HC/FT"
+      ],
+      "excerpt": "Chai Discovery\n[…]\nwe’ve raised a $130M Series B funding round from General Catalyst and Oak HC/FT",
+      "prior_excerpt": "Chai Discovery … we’ve raised a $130M Series B funding round from General Catalyst and Oak HC/FT",
+      "investor_facts": [
+        "General Catalyst",
+        "Oak HC/FT",
+        "Thrive Capital",
+        "OpenAI",
+        "Dimension",
+        "Menlo Ventures",
+        "Lachy Groom",
+        "Yosemite",
+        "Neo",
+        "SV Angel",
+        "Emerson Collective",
+        "Glade Brook"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 735,
+          "normalized_end": 1054,
+          "context_sha256": "1b6a28d7e45e81ac98efe124b591fab571d163b1e4185bcda169dfd371170845",
+          "investor_names": [
+            "General Catalyst",
+            "Oak HC/FT",
+            "Thrive Capital",
+            "OpenAI",
+            "Dimension",
+            "Menlo Ventures",
+            "Lachy Groom",
+            "Yosemite",
+            "Neo",
+            "SV Angel",
+            "Emerson Collective",
+            "Glade Brook"
+          ],
+          "relationship_basis": "explicit_funding_participant_statement"
+        }
+      ]
+    },
+    {
+      "key": "molecule-20260617",
+      "company_slug": "moleculemind",
+      "registry_key": "moleculemind-finance-sweep-20260617",
+      "url": "https://finance.sina.com.cn/jjxw/2026-06-17/doc-inicsmhw5731276.shtml",
+      "title": "AI蛋白质设计平台公司「分子之心」完成A轮系列融资",
+      "publisher": "新浪财经（转载投资界）",
+      "source_type": "funding_clip",
+      "published_at": "2026-06-17T08:00:00+08:00",
+      "published_on": "2026-06-17",
+      "date_precision": "minute",
+      "body_sha256": "e7f9192ff7baa24de76380907c4cc18dee95358a2da28822e284c27d4e310544",
+      "observed_at": "2026-12-16T09:10:15.715587+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:10:15 GMT",
+      "http_status": 200,
+      "excerpt_spans": [
+        "AI蛋白质设计平台公司分子之心（MoleculeMind）完成A轮系列融资，累计融资金额逾亿美元。 本轮融资由蓝桥资本、浦东创投、中粮新兴产业基金、东方富海、复星创富、国方创投"
+      ],
+      "excerpt": "AI蛋白质设计平台公司分子之心（MoleculeMind）完成A轮系列融资，累计融资金额逾亿美元。 本轮融资由蓝桥资本、浦东创投、中粮新兴产业基金、东方富海、复星创富、国方创投",
+      "prior_excerpt": "AI蛋白质设计平台公司分子之心（MoleculeMind）完成A轮系列融资，累计融资金额逾亿美元。 本轮融资由蓝桥资本、浦东创投、中粮新兴产业基金、东方富海、复星创富、国方创投",
+      "investor_facts": [
+        "蓝桥资本",
+        "浦东创投",
+        "中粮新兴产业基金",
+        "东方富海",
+        "复星创富",
+        "国方创投",
+        "赛分科技",
+        "英飞尼迪",
+        "财鑫资本",
+        "正鼎",
+        "凯赛生物",
+        "芯航资本"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 384,
+          "normalized_end": 539,
+          "context_sha256": "b8d875b33fa49883f57b622eb7cad08fc2878806020fc16c672efda8acbd2f62",
+          "investor_names": [
+            "蓝桥资本",
+            "浦东创投",
+            "中粮新兴产业基金",
+            "东方富海",
+            "复星创富",
+            "国方创投",
+            "赛分科技",
+            "英飞尼迪",
+            "财鑫资本",
+            "正鼎",
+            "凯赛生物",
+            "芯航资本"
+          ],
+          "relationship_basis": "explicit_funding_participant_statement"
+        }
+      ]
+    },
+    {
+      "key": "profluent-20251119",
+      "company_slug": "profluent",
+      "registry_key": "profluent-finance-sweep-20251119",
+      "url": "https://bio.bakarlabs.org/profluent-raises-106m-to-scale-frontier-ai-models-for-programmable-biology/",
+      "title": "Profluent Raises $106M to Scale Frontier AI Models for Programmable Biology",
+      "publisher": "Bakar Bio Labs（转载公司新闻稿）",
+      "source_type": "funding_clip",
+      "published_at": "2025-11-19T00:00:00+00:00",
+      "published_on": "2025-11-19",
+      "date_precision": "day",
+      "body_sha256": "df93b7c2e31c8cd3904acea6aef7dc733f84f95464a0acf0a42320109e91a82d",
+      "observed_at": "2026-12-16T09:12:50.845587+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:12:50 GMT",
+      "http_status": 200,
+      "excerpt_spans": [
+        "Profluent,",
+        "announced a $106 million financing co-led by Altimeter Capital and Bezos Expeditions"
+      ],
+      "excerpt": "Profluent,\n[…]\nannounced a $106 million financing co-led by Altimeter Capital and Bezos Expeditions",
+      "prior_excerpt": "Profluent, … announced a $106 million financing co-led by Altimeter Capital and Bezos Expeditions",
+      "investor_facts": [
+        "Altimeter Capital",
+        "Bezos Expeditions",
+        "Spark Capital",
+        "Insight Partners",
+        "Air Street Capital"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 896,
+          "normalized_end": 1152,
+          "context_sha256": "aec53943be15c077cfd424906d0480da760c8e70e254db33eb928f2a64421847",
+          "investor_names": [
+            "Altimeter Capital",
+            "Bezos Expeditions",
+            "Spark Capital",
+            "Insight Partners",
+            "Air Street Capital"
+          ],
+          "relationship_basis": "explicit_funding_participant_statement"
+        }
+      ]
+    },
+    {
+      "key": "lila-20251010",
+      "company_slug": "lila-sciences",
+      "registry_key": "lila-sciences-finance-sweep-20251010",
+      "url": "https://www.lila.ai/news/announcing-the-close-of-our-series-a",
+      "title": "Announcing Lila’s $350M Series A and Incredible Partners on Our Mission",
+      "publisher": "Lila Sciences",
+      "source_type": "funding_clip",
+      "published_at": "2025-10-10T00:00:00+00:00",
+      "published_on": "2025-10-10",
+      "date_precision": "day",
+      "body_sha256": "4be11bfc03c53658fe3d40bb504a59089f3f3a99636a06b45696ad7846149d7a",
+      "observed_at": "2026-12-16T09:11:24.695527+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:11:24 GMT",
+      "http_status": 200,
+      "excerpt_spans": [
+        "Lila’s $350M Series A",
+        "first close co‑led by Braidwell and Collective Global"
+      ],
+      "excerpt": "Lila’s $350M Series A\n[…]\nfirst close co‑led by Braidwell and Collective Global",
+      "prior_excerpt": "Lila’s $350M Series A … first close co‑led by Braidwell and Collective Global",
+      "investor_facts": [
+        "Braidwell",
+        "Collective Global",
+        "NVentures",
+        "Analog Devices",
+        "IQT",
+        "Dauntless Ventures",
+        "Catalio Capital Management",
+        "Pennant Investors",
+        "Flagship Pioneering",
+        "Altitude Life Science Ventures",
+        "Alumni Ventures",
+        "ARK Venture Fund",
+        "Common Metal",
+        "Dara Holdings",
+        "General Catalyst",
+        "March Capital",
+        "Mathers Foundation",
+        "Modi Ventures",
+        "NGS Super",
+        "State of Michigan Retirement System"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 646,
+          "normalized_end": 748,
+          "context_sha256": "0ff9d1a6866c401318b612c388265824c7d42a64dd6e23438f56c80a588e59ee",
+          "investor_names": [],
+          "relationship_basis": "funding_amount_statement"
+        },
+        {
+          "normalized_start": 1239,
+          "normalized_end": 2087,
+          "context_sha256": "807bdae71f381ad681dd2455201ecee1b657d82c8aa7b1d5fa9358b43766b572",
+          "investor_names": [
+            "Braidwell",
+            "Collective Global",
+            "NVentures",
+            "Analog Devices",
+            "IQT",
+            "Dauntless Ventures",
+            "Catalio Capital Management",
+            "Pennant Investors",
+            "Flagship Pioneering",
+            "Altitude Life Science Ventures",
+            "Alumni Ventures",
+            "ARK Venture Fund",
+            "Common Metal",
+            "Dara Holdings",
+            "General Catalyst",
+            "March Capital",
+            "Mathers Foundation",
+            "Modi Ventures",
+            "NGS Super",
+            "State of Michigan Retirement System"
+          ],
+          "relationship_basis": "explicit_funding_participant_statement"
+        }
+      ]
+    },
+    {
+      "key": "insilico-20250313",
+      "company_slug": "insilico-medicine",
+      "registry_key": "insilico-medicine-finance-sweep-20250313",
+      "url": "https://www.prnewswire.com/news-releases/insilico-medicine-secures-110-million-series-e-financing-to-advance-ai-driven-drug-discovery-innovation-302401040.html",
+      "title": "Insilico Medicine Secures $110 Million Series E Financing to Advance AI-Driven Drug Discovery Innovation",
+      "publisher": "PR Newswire（Insilico Medicine发布）",
+      "source_type": "funding_clip",
+      "published_at": "2025-03-13T09:00:00-04:00",
+      "published_on": "2025-03-13",
+      "date_precision": "minute",
+      "body_sha256": "6a6ad49e4e0cb46e488610f08bfdd47e10a23ac9a4c96d940a919c264d5a8e81",
+      "observed_at": "2026-12-16T09:12:38.925174+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:12:38 GMT",
+      "http_status": 200,
+      "excerpt_spans": [
+        "Insilico Medicine",
+        "secured a $110 million Series E financing led by a private equity fund of Value Partners Group"
+      ],
+      "excerpt": "Insilico Medicine\n[…]\nsecured a $110 million Series E financing led by a private equity fund of Value Partners Group",
+      "prior_excerpt": "Insilico Medicine … secured a $110 million Series E financing led by a private equity fund of Value Partners Group",
+      "investor_facts": [],
+      "fact_contexts": [
+        {
+          "normalized_start": 8575,
+          "normalized_end": 9037,
+          "context_sha256": "8872a25223c1e380845ea9d4dca0df43eca37ea4f25b640d128e07995b783046",
+          "investor_names": [],
+          "relationship_basis": "funding_amount_statement"
+        }
+      ]
+    },
+    {
+      "key": "cradle-20241126",
+      "company_slug": "cradle",
+      "registry_key": "cradle-finance-sweep-20241126",
+      "url": "https://www.cradle.bio/blog/series-b",
+      "title": "Cradle raises $73M Series B to Put AI-Powered Protein Engineering in Every Lab",
+      "publisher": "Cradle",
+      "source_type": "funding_clip",
+      "published_at": "2024-11-26T00:00:00+00:00",
+      "published_on": "2024-11-26",
+      "date_precision": "day",
+      "body_sha256": "dde3f9c9ebe1beb626e07c4cb1d709df28ad6d135f658739ae0d19aab9c8cbcb",
+      "observed_at": "2026-12-16T09:11:24.540295+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:11:23 GMT",
+      "http_status": 200,
+      "excerpt_spans": [
+        "Cradle",
+        "We raised $73 million in Series B funding led by IVP"
+      ],
+      "excerpt": "Cradle\n[…]\nWe raised $73 million in Series B funding led by IVP",
+      "prior_excerpt": "Cradle … We raised $73 million in Series B funding led by IVP",
+      "investor_facts": [
+        "IVP",
+        "Index Ventures",
+        "Kindred Capital"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 442,
+          "normalized_end": 599,
+          "context_sha256": "67003e19ae0c506d93f3a4ab7369763d6febef588fe1e09df128f09c64b36dbb",
+          "investor_names": [
+            "IVP",
+            "Index Ventures",
+            "Kindred Capital"
+          ],
+          "relationship_basis": "explicit_funding_participant_statement"
+        }
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "key": "vitaura-2026-12-combined",
+      "recipient_slug": "vitaura",
+      "title": "百曜科技连续两轮融资披露（未披露单轮拆分）",
+      "stage": "连续两轮（未披露拆分）",
+      "amount": "近2亿元（报道合并口径）",
+      "amount_basis": "combined_disclosure_scope_ambiguous",
+      "published_at": "2026-12-14T16:56:00+08:00",
+      "date_basis": "publication_date_not_completion_date",
+      "source_keys": [
+        "vitaura-20261214"
+      ],
+      "investors": [
+        {
+          "entity_slug": "huakong-fund",
+          "evidence_name": "华控基金",
+          "source_keys": [
+            "vitaura-20261214"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "kangjun-capital",
+          "evidence_name": "康君资本",
+          "source_keys": [
+            "vitaura-20261214"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "01vc",
+          "evidence_name": "零一创投",
+          "source_keys": [
+            "vitaura-20261214"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "kaitai-capital",
+          "evidence_name": "凯泰资本",
+          "source_keys": [
+            "vitaura-20261214"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "qiji-investment",
+          "evidence_name": "齐济投资",
+          "source_keys": [
+            "vitaura-20261214"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": "五家为该合并披露所列股东方；未披露逐轮分配、单家出资额或领投方。半年四轮与近2亿元口径不得归到某一单轮，也不与6月、9月重复求和。",
+      "disclosed_round_count": 2,
+      "individual_rounds_unresolved": true,
+      "confirmation_urls": [
+        "https://www.cs.com.cn/tzjj/01/2026/12/14/detail_2026121410058980.html"
+      ]
+    },
+    {
+      "key": "meta-2026-12-a2",
+      "recipient_slug": "meta-pharmaceuticals",
+      "title": "默达生物完成A2轮融资",
+      "stage": "A2轮",
+      "amount": "超8000万元人民币",
+      "amount_basis": "round",
+      "published_at": "2026-12-09T02:31:49+00:00",
+      "date_basis": "publication_date_not_completion_date",
+      "source_keys": [
+        "meta-20261209"
+      ],
+      "investors": [
+        {
+          "entity_slug": "oriza-seed",
+          "evidence_name": "元禾原点",
+          "source_keys": [
+            "meta-20261209"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "danen-capital",
+          "evidence_name": "丹麓资本",
+          "source_keys": [
+            "meta-20261209"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "hkstp-venture-fund",
+          "evidence_name": "香港科技园创投基金",
+          "source_keys": [
+            "meta-20261209"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": "A轮累计超1.2亿元、含研发专项资金超1.3亿元均非本轮金额。官网将三家统称领投，投中稿称HKSTP跟投；只确认参与，领跟投角色待核。",
+      "role_conflict_urls": [
+        "https://www.chinaventure.com.cn/news/111-20261209-394392.html"
+      ]
+    },
+    {
+      "key": "xellar-2026-11-strategic",
+      "recipient_slug": "xellar-biosystems",
+      "title": "耀速科技完成新一轮战略融资",
+      "stage": "战略融资",
+      "amount": "数千万元人民币",
+      "amount_basis": "round",
+      "published_at": "2026-11-18T07:18:00+00:00",
+      "date_basis": "publication_date_not_completion_date",
+      "source_keys": [
+        "xellar-20261118"
+      ],
+      "investors": [
+        {
+          "entity_slug": "shanghai-state-investment-leading",
+          "evidence_name": "上海国投先导",
+          "source_keys": [
+            "xellar-20261118"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "cspc-guofang-fund",
+          "evidence_name": "石药国方基金",
+          "source_keys": [
+            "xellar-20261118"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": "晶泰是该文发布者和孵化方，不能据此认定参与本轮投资。"
+    },
+    {
+      "key": "isomorphic-2026-11-c",
+      "recipient_slug": "isomorphic-labs",
+      "title": "Isomorphic Labs announces $5B Series C",
+      "stage": "Series C",
+      "amount": "$5 billion",
+      "amount_basis": "round",
+      "published_at": "2026-11-17T00:00:00+00:00",
+      "date_basis": "publication_date_not_completion_date",
+      "source_keys": [
+        "iso-20261117"
+      ],
+      "investors": [
+        {
+          "entity_slug": "greenoaks",
+          "evidence_name": "Greenoaks",
+          "source_keys": [
+            "iso-20261117"
+          ],
+          "role": "co_lead"
+        },
+        {
+          "entity_slug": "sequoia-capital",
+          "evidence_name": "Sequoia Capital",
+          "source_keys": [
+            "iso-20261117"
+          ],
+          "role": "co_lead"
+        },
+        {
+          "entity_slug": "andreessen-horowitz",
+          "evidence_name": "Andreessen Horowitz",
+          "source_keys": [
+            "iso-20261117"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "alphabet",
+          "evidence_name": "Alphabet",
+          "source_keys": [
+            "iso-20261117"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "thrive-capital",
+          "evidence_name": "Thrive Capital",
+          "source_keys": [
+            "iso-20261117"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "mgx",
+          "evidence_name": "MGX",
+          "source_keys": [
+            "iso-20261117"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "gv",
+          "evidence_name": "GV",
+          "source_keys": [
+            "iso-20261117"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "capitalg",
+          "evidence_name": "CapitalG",
+          "source_keys": [
+            "iso-20261117"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "temasek",
+          "evidence_name": "Temasek",
+          "source_keys": [
+            "iso-20261117"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "uk-sovereign-ai-fund",
+          "evidence_name": "UK Sovereign AI Fund",
+          "source_keys": [
+            "iso-20261117"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": ""
+    },
+    {
+      "key": "infevo-2026-11-pre-a",
+      "recipient_slug": "infevo",
+      "title": "无界进化完成Pre-A轮融资",
+      "stage": "Pre-A轮",
+      "amount": "超1亿元人民币",
+      "amount_basis": "round",
+      "published_at": "2026-11-16T06:08:42+00:00",
+      "date_basis": "publication_date_not_completion_date",
+      "source_keys": [
+        "infevo-20261116"
+      ],
+      "investors": [
+        {
+          "entity_slug": "xinglian-capital",
+          "evidence_name": "星连资本",
+          "source_keys": [
+            "infevo-20261116"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "prosperity7",
+          "evidence_name": "Prosperity7",
+          "source_keys": [
+            "infevo-20261116"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "huagai-capital",
+          "evidence_name": "华盖资本",
+          "source_keys": [
+            "infevo-20261116"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "huakong-fund",
+          "evidence_name": "华控基金",
+          "source_keys": [
+            "infevo-20261116"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "dt-capital",
+          "evidence_name": "德同资本",
+          "source_keys": [
+            "infevo-20261116"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "shunwei-capital",
+          "evidence_name": "顺为资本",
+          "source_keys": [
+            "infevo-20261116"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "hongshan",
+          "evidence_name": "红杉中国",
+          "source_keys": [
+            "infevo-20261116"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "sgh-capital",
+          "evidence_name": "松禾资本",
+          "source_keys": [
+            "infevo-20261116"
+          ],
+          "role": "follow_on"
+        }
+      ],
+      "review_note": "6月天使轮为历史背景，不将本轮追加关系重复记作天使轮。"
+    },
+    {
+      "key": "chai-2026-07-c",
+      "recipient_slug": "chai-discovery",
+      "title": "Chai Discovery raises $400M Series C",
+      "stage": "Series C",
+      "amount": "$400 million",
+      "amount_basis": "round",
+      "published_at": "2026-07-14T00:00:00+00:00",
+      "date_basis": "publication_date_not_completion_date",
+      "source_keys": [
+        "chai-20260714"
+      ],
+      "investors": [
+        {
+          "entity_slug": "index-ventures",
+          "evidence_name": "Index Ventures",
+          "source_keys": [
+            "chai-20260714"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "kleiner-perkins",
+          "evidence_name": "Kleiner Perkins",
+          "source_keys": [
+            "chai-20260714"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "sequoia-capital",
+          "evidence_name": "Sequoia Capital",
+          "source_keys": [
+            "chai-20260714"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "dimension",
+          "evidence_name": "Dimension",
+          "source_keys": [
+            "chai-20260714"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": ""
+    },
+    {
+      "key": "moleculemind-2026-06-a-series",
+      "recipient_slug": "moleculemind",
+      "title": "分子之心完成A轮系列融资",
+      "stage": "A轮系列",
+      "amount": "",
+      "amount_basis": "cumulative_not_round",
+      "published_at": "2026-06-17T08:00:00+08:00",
+      "date_basis": "publication_date_not_completion_date",
+      "source_keys": [
+        "molecule-20260617"
+      ],
+      "investors": [
+        {
+          "entity_slug": "bluebridge-capital",
+          "evidence_name": "蓝桥资本",
+          "source_keys": [
+            "molecule-20260617"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "pudong-venture-capital",
+          "evidence_name": "浦东创投",
+          "source_keys": [
+            "molecule-20260617"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "cofco-emerging-industries-fund",
+          "evidence_name": "中粮新兴产业基金",
+          "source_keys": [
+            "molecule-20260617"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "oriental-fortune-capital",
+          "evidence_name": "东方富海",
+          "source_keys": [
+            "molecule-20260617"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "fosun-capital",
+          "evidence_name": "复星创富",
+          "source_keys": [
+            "molecule-20260617"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "guofang-ventures",
+          "evidence_name": "国方创投",
+          "source_keys": [
+            "molecule-20260617"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "sepax-technologies",
+          "evidence_name": "赛分科技",
+          "source_keys": [
+            "molecule-20260617"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "infinity-group",
+          "evidence_name": "英飞尼迪",
+          "source_keys": [
+            "molecule-20260617"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "caixin-capital",
+          "evidence_name": "财鑫资本",
+          "source_keys": [
+            "molecule-20260617"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "zhengding-investment",
+          "evidence_name": "正鼎",
+          "source_keys": [
+            "molecule-20260617"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "cathay-biotech",
+          "evidence_name": "凯赛生物",
+          "source_keys": [
+            "molecule-20260617"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "xinhang-capital",
+          "evidence_name": "芯航资本",
+          "source_keys": [
+            "molecule-20260617"
+          ],
+          "role": "follow_on"
+        }
+      ],
+      "review_note": "报道金额为累计融资逾亿美元，不设置单轮金额；A轮系列内部轮次未披露，不人为拆轮。正鼎仅按原文简称建实体，不推定法律名称。",
+      "cumulative_amount_disclosed": "逾1亿美元",
+      "individual_rounds_unresolved": true
+    },
+    {
+      "key": "vitaura-2026-06-undisclosed",
+      "recipient_slug": "vitaura",
+      "title": "百曜科技完成新一轮融资",
+      "stage": "新一轮（轮次未披露）",
+      "amount": "数千万元人民币",
+      "amount_basis": "round",
+      "published_at": "2026-06-10T10:32:15+08:00",
+      "date_basis": "publication_date_not_completion_date",
+      "source_keys": [
+        "vitaura-20260610"
+      ],
+      "investors": [
+        {
+          "entity_slug": "guoxin-venture-capital-fund",
+          "evidence_name": "国新创投基金",
+          "source_keys": [
+            "vitaura-20260610"
+          ],
+          "role": "lead"
+        },
+        {
+          "entity_slug": "dalton-venture",
+          "evidence_name": "道彤资本",
+          "source_keys": [
+            "vitaura-20260610"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "yunqi-partners",
+          "evidence_name": "云启资本",
+          "source_keys": [
+            "vitaura-20260610"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "free-s-fund",
+          "evidence_name": "峰瑞资本",
+          "source_keys": [
+            "vitaura-20260610"
+          ],
+          "role": "follow_on"
+        },
+        {
+          "entity_slug": "bv-baidu-ventures",
+          "evidence_name": "BV百度风投",
+          "source_keys": [
+            "vitaura-20260610"
+          ],
+          "role": "follow_on"
+        }
+      ],
+      "review_note": "国新创投基金为直接披露投资方，中国国新为平台背景；明德资本、点石资本为财务顾问，不建立其投资关系。"
+    },
+    {
+      "key": "isomorphic-2026-05-b",
+      "recipient_slug": "isomorphic-labs",
+      "title": "Isomorphic Labs raises $2.1B Series B",
+      "stage": "Series B",
+      "amount": "$2.1 billion",
+      "amount_basis": "round",
+      "published_at": "2026-05-12T00:00:00+00:00",
+      "date_basis": "publication_date_not_completion_date",
+      "source_keys": [
+        "iso-20260512-press",
+        "iso-20260512-article"
+      ],
+      "investors": [
+        {
+          "entity_slug": "thrive-capital",
+          "evidence_name": "Thrive Capital",
+          "source_keys": [
+            "iso-20260512-press",
+            "iso-20260512-article"
+          ],
+          "role": "lead"
+        },
+        {
+          "entity_slug": "alphabet",
+          "evidence_name": "Alphabet",
+          "source_keys": [
+            "iso-20260512-press",
+            "iso-20260512-article"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "gv",
+          "evidence_name": "GV",
+          "source_keys": [
+            "iso-20260512-press",
+            "iso-20260512-article"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "mgx",
+          "evidence_name": "MGX",
+          "source_keys": [
+            "iso-20260512-press",
+            "iso-20260512-article"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "temasek",
+          "evidence_name": "Temasek",
+          "source_keys": [
+            "iso-20260512-press",
+            "iso-20260512-article"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "capitalg",
+          "evidence_name": "CapitalG",
+          "source_keys": [
+            "iso-20260512-press",
+            "iso-20260512-article"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "uk-sovereign-ai-fund",
+          "evidence_name": "UK Sovereign AI Fund",
+          "source_keys": [
+            "iso-20260512-press",
+            "iso-20260512-article"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": "同日新闻稿与公告为同一Series B，仅一个事件和一组关系，保留两份原文证据。"
+    },
+    {
+      "key": "chai-2025-12-b",
+      "recipient_slug": "chai-discovery",
+      "title": "Chai Discovery raises $130M Series B",
+      "stage": "Series B",
+      "amount": "$130 million",
+      "amount_basis": "round",
+      "published_at": "2025-12-15T00:00:00+00:00",
+      "date_basis": "publication_date_not_completion_date",
+      "source_keys": [
+        "chai-20251215"
+      ],
+      "investors": [
+        {
+          "entity_slug": "general-catalyst",
+          "evidence_name": "General Catalyst",
+          "source_keys": [
+            "chai-20251215"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "oak-hc-ft",
+          "evidence_name": "Oak HC/FT",
+          "source_keys": [
+            "chai-20251215"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "thrive-capital",
+          "evidence_name": "Thrive Capital",
+          "source_keys": [
+            "chai-20251215"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "openai",
+          "evidence_name": "OpenAI",
+          "source_keys": [
+            "chai-20251215"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "dimension",
+          "evidence_name": "Dimension",
+          "source_keys": [
+            "chai-20251215"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "menlo-ventures",
+          "evidence_name": "Menlo Ventures",
+          "source_keys": [
+            "chai-20251215"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "lachy-groom",
+          "evidence_name": "Lachy Groom",
+          "source_keys": [
+            "chai-20251215"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "yosemite",
+          "evidence_name": "Yosemite",
+          "source_keys": [
+            "chai-20251215"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "neo",
+          "evidence_name": "Neo",
+          "source_keys": [
+            "chai-20251215"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "sv-angel",
+          "evidence_name": "SV Angel",
+          "source_keys": [
+            "chai-20251215"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "emerson-collective",
+          "evidence_name": "Emerson Collective",
+          "source_keys": [
+            "chai-20251215"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "glade-brook",
+          "evidence_name": "Glade Brook",
+          "source_keys": [
+            "chai-20251215"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": ""
+    },
+    {
+      "key": "profluent-2025-11-undisclosed",
+      "recipient_slug": "profluent",
+      "title": "Profluent raises $106M",
+      "stage": "未披露轮次",
+      "amount": "$106 million",
+      "amount_basis": "round",
+      "published_at": "2025-11-19T00:00:00+00:00",
+      "date_basis": "publication_date_not_completion_date",
+      "source_keys": [
+        "profluent-20251119"
+      ],
+      "investors": [
+        {
+          "entity_slug": "altimeter-capital",
+          "evidence_name": "Altimeter Capital",
+          "source_keys": [
+            "profluent-20251119"
+          ],
+          "role": "co_lead"
+        },
+        {
+          "entity_slug": "bezos-expeditions",
+          "evidence_name": "Bezos Expeditions",
+          "source_keys": [
+            "profluent-20251119"
+          ],
+          "role": "co_lead"
+        },
+        {
+          "entity_slug": "spark-capital",
+          "evidence_name": "Spark Capital",
+          "source_keys": [
+            "profluent-20251119"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "insight-partners",
+          "evidence_name": "Insight Partners",
+          "source_keys": [
+            "profluent-20251119"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "air-street-capital",
+          "evidence_name": "Air Street Capital",
+          "source_keys": [
+            "profluent-20251119"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": "总融资$150M不作为本轮金额；没有将该轮擅自命名Series B。"
+    },
+    {
+      "key": "lila-2025-10-a",
+      "recipient_slug": "lila-sciences",
+      "title": "Lila Sciences closes $350M Series A",
+      "stage": "Series A",
+      "amount": "$350 million",
+      "amount_basis": "round",
+      "published_at": "2025-10-10T00:00:00+00:00",
+      "date_basis": "publication_date_not_completion_date",
+      "source_keys": [
+        "lila-20251010"
+      ],
+      "investors": [
+        {
+          "entity_slug": "braidwell",
+          "evidence_name": "Braidwell",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "co_lead_first_close"
+        },
+        {
+          "entity_slug": "collective-global",
+          "evidence_name": "Collective Global",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "co_lead_first_close"
+        },
+        {
+          "entity_slug": "nventures",
+          "evidence_name": "NVentures",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "analog-devices",
+          "evidence_name": "Analog Devices",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "iqt",
+          "evidence_name": "IQT",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "dauntless-ventures",
+          "evidence_name": "Dauntless Ventures",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "catalio-capital-management",
+          "evidence_name": "Catalio Capital Management",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "pennant-investors",
+          "evidence_name": "Pennant Investors",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "flagship-pioneering",
+          "evidence_name": "Flagship Pioneering",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "altitude-life-science-ventures",
+          "evidence_name": "Altitude Life Science Ventures",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "alumni-ventures",
+          "evidence_name": "Alumni Ventures",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "ark-venture-fund",
+          "evidence_name": "ARK Venture Fund",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "common-metal",
+          "evidence_name": "Common Metal",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "dara-holdings",
+          "evidence_name": "Dara Holdings",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "general-catalyst",
+          "evidence_name": "General Catalyst",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "march-capital",
+          "evidence_name": "March Capital",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "mathers-foundation",
+          "evidence_name": "Mathers Foundation",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "modi-ventures",
+          "evidence_name": "Modi Ventures",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "ngs-super",
+          "evidence_name": "NGS Super",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "state-of-michigan-retirement-system",
+          "evidence_name": "State of Michigan Retirement System",
+          "source_keys": [
+            "lila-20251010"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": "Series A两部分合计$350M；$550M含种子轮，不重复求和。NVentures与NVIDIA分开；未具名ADIA子公司、Abundance会员群和个人不映射为其母体或组织。"
+    },
+    {
+      "key": "isomorphic-2025-03-first-external",
+      "recipient_slug": "isomorphic-labs",
+      "title": "Isomorphic Labs raises $600M first external round",
+      "stage": "首次外部融资",
+      "amount": "$600 million",
+      "amount_basis": "round",
+      "published_at": "2025-03-31T00:00:00+00:00",
+      "date_basis": "publication_date_not_completion_date",
+      "source_keys": [
+        "iso-20250331"
+      ],
+      "investors": [
+        {
+          "entity_slug": "thrive-capital",
+          "evidence_name": "Thrive Capital",
+          "source_keys": [
+            "iso-20250331"
+          ],
+          "role": "lead"
+        },
+        {
+          "entity_slug": "gv",
+          "evidence_name": "GV",
+          "source_keys": [
+            "iso-20250331"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "alphabet",
+          "evidence_name": "Alphabet",
+          "source_keys": [
+            "iso-20250331"
+          ],
+          "role": "follow_on"
+        }
+      ],
+      "review_note": ""
+    },
+    {
+      "key": "insilico-2025-03-e",
+      "recipient_slug": "insilico-medicine",
+      "title": "Insilico Medicine raises $110M Series E",
+      "stage": "Series E",
+      "amount": "$110 million",
+      "amount_basis": "round",
+      "published_at": "2025-03-13T09:00:00-04:00",
+      "date_basis": "publication_date_not_completion_date",
+      "source_keys": [
+        "insilico-20250313"
+      ],
+      "investors": [],
+      "review_note": "领投方为Value Partners Group旗下未具名私募股权基金，未以资管集团代替实际出资基金；保留融资事件，但不创造虚构投资主体关系。",
+      "unresolved_investors": [
+        "a private equity fund of Value Partners Group",
+        "unnamed new and existing investors"
+      ]
+    },
+    {
+      "key": "cradle-2024-11-b",
+      "recipient_slug": "cradle",
+      "title": "Cradle raises $73M Series B",
+      "stage": "Series B",
+      "amount": "$73 million",
+      "amount_basis": "round",
+      "published_at": "2024-11-26T00:00:00+00:00",
+      "date_basis": "publication_date_not_completion_date",
+      "source_keys": [
+        "cradle-20241126"
+      ],
+      "investors": [
+        {
+          "entity_slug": "ivp",
+          "evidence_name": "IVP",
+          "source_keys": [
+            "cradle-20241126"
+          ],
+          "role": "lead"
+        },
+        {
+          "entity_slug": "index-ventures",
+          "evidence_name": "Index Ventures",
+          "source_keys": [
+            "cradle-20241126"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "kindred-capital",
+          "evidence_name": "Kindred Capital",
+          "source_keys": [
+            "cradle-20241126"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": ""
+    }
+  ]
+}

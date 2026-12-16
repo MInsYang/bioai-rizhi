@@ -62,37 +62,87 @@
     return { recipient: subject, stage: stage || (closing.includes("新一轮融资") ? "新一轮融资" : ""), amount: amounts.length === 1 ? amounts[0] : "", investors: [...new Set(investors)].filter(n=>n!==subject), proof };
   }
   function group(records) {
-    const grouped = new Map();
+    const entries = [], byEvent = new Map(), byDisclosure = new Map();
     for (const record of records) {
-      const data = disclosure(record);
-      // Require the exact round, amount, recipient and publication day to merge
-      // alternate releases. Don't merge by date, publisher or keywords alone.
-      const key = data?.stage && data.amount && record.published_at
-        ? JSON.stringify([data.recipient, data.stage, data.amount, record.published_at.slice(0,10)]) : record.id;
-      let entry = grouped.get(key);
+      const data = disclosure(record), ids = [...new Set(record.funding_event_ids || [])];
+      const disclosureKey = data?.stage && data.amount && record.published_at
+        ? JSON.stringify([data.recipient, data.stage, data.amount, record.published_at.slice(0,10)]) : null;
+      // A shared approved event identifies the round even when a short excerpt
+      // cannot be parsed. Different approved events always remain separate.
+      const confirmed = ids.length === 1 ? ids[0] : null;
+      let entry = confirmed && byEvent.get(confirmed);
+      if (!entry && disclosureKey) {
+        const candidate = byDisclosure.get(disclosureKey);
+        if (candidate && ids.length <= 1 && (!confirmed || !candidate.events.size || candidate.events.has(confirmed))) entry = candidate;
+      }
       if (!entry) {
         entry = { data, source: record, sources: [], events: new Set() };
-        grouped.set(key, entry);
+        entries.push(entry);
       }
-      entry.sources.push(record);
-      if (data?.investors.length > (entry.data?.investors.length || 0)) Object.assign(entry, {data, source: record});
-      for (const id of record.funding_event_ids || []) entry.events.add(id);
+      if (!entry.sources.some(r=>r.id === record.id)) entry.sources.push(record);
+      if ((data?.investors.length || 0) > (entry.data?.investors.length || 0)) Object.assign(entry, {data, source: record});
+      for (const id of ids) entry.events.add(id);
+      if (confirmed) byEvent.set(confirmed,entry);
+      if (disclosureKey) {
+        if (!byDisclosure.has(disclosureKey)) byDisclosure.set(disclosureKey,entry);
+        else if (byDisclosure.get(disclosureKey) !== entry) byDisclosure.set(disclosureKey,null);
+      }
     }
-    return [...grouped.values()];
+    return entries;
   }
-  function investments(graph, name) {
-    const names = new Map(graph.nodes.map(c => [c.id, name(c)])), keyed = new Map();
-    for (const edge of graph.edges) {
-      if (edge.predicate !== "invests_in" || !edge.event_id || edge.subject_id === edge.object_id ||
-          !names.get(edge.subject_id) || !names.get(edge.object_id)) continue;
-      const k = edge.event_id + "/" + edge.object_id;
-      if (!keyed.has(k)) keyed.set(k, {edge, recipient:names.get(edge.object_id), investors:[]});
-      const investors = keyed.get(k).investors;
-      if (!investors.includes(names.get(edge.subject_id))) investors.push(names.get(edge.subject_id));
+  function graphSlice(graph, eventId = "", predicate = "") {
+    const nodes = new Map((graph.nodes || []).map(n=>[n.id,n]));
+    const seen = new Set(), edges = (graph.edges || []).filter(e=> {
+      if (!e.event_id || !nodes.has(e.subject_id) || !nodes.has(e.object_id) || e.subject_id === e.object_id ||
+          (eventId && e.event_id !== eventId) ||
+          (predicate === "invests_in" ? e.predicate !== predicate : predicate === "other" && e.predicate === "invests_in")) return false;
+      const key = [e.event_id,e.predicate,e.subject_id,e.object_id].join("/");
+      if (seen.has(key)) return false;
+      seen.add(key); return true;
+    });
+    const used = new Set(edges.flatMap(e=>[e.subject_id,e.object_id]));
+    return {nodes:[...nodes.values()].filter(n=>used.has(n.id)),edges};
+  }
+  function investments(graph, name, events = []) {
+    const safe = graphSlice(graph), nodes = new Map(safe.nodes.map(c=>[c.id,c]));
+    const eventMap = new Map(events.map(e=>[e.id,e])), keyed = new Map();
+    for (const edge of safe.edges) {
+      if (edge.predicate !== "invests_in") continue;
+      const key = edge.event_id + "/" + edge.object_id;
+      if (!keyed.has(key)) {
+        const event = eventMap.get(edge.event_id), details = event?.details || {};
+        const amountBasis = details.amount_basis || (/合并|连续两轮/.test(edge.stage + edge.amount) ? "combined_disclosure_scope_ambiguous" : "round");
+        keyed.set(key, {edge, event, recipient:name(nodes.get(edge.object_id)), recipientNode:nodes.get(edge.object_id),
+          stage:details.stage || edge.stage || "", amount:details.amount ?? edge.amount ?? "", amountBasis,
+          combined:amountBasis.startsWith("combined") || details.individual_rounds_unresolved === true,
+          investors:[], investorNodes:[], note:details.review_note || ""});
+      }
+      const entry = keyed.get(key), node = nodes.get(edge.subject_id);
+      if (!entry.investorNodes.some(n=>n.id === node.id)) { entry.investors.push(name(node)); entry.investorNodes.push(node); }
     }
     return [...keyed.values()];
   }
-  const api = { disclosure, group, investments };
+  function rounds(graph, events, name) {
+    const entries = investments(graph,name,events), linked = new Set(entries.map(e=>e.edge.event_id));
+    for (const event of events || []) {
+      if (linked.has(event.id)) continue;
+      const details = event.details || {}, recipientNode = (event.companies || []).find(c=>c.slug === details.recipient_slug);
+      entries.push({event,edge:{event_id:event.id,title:event.title,display_date:event.display_date || event.published_at,evidence_count:event.evidence_count},
+        recipient:recipientNode ? name(recipientNode) : "",recipientNode,investors:[],investorNodes:[],
+        stage:details.stage || "",amount:details.amount || "",amountBasis:details.amount_basis || "round",
+        combined:(details.amount_basis || "").startsWith("combined") || details.individual_rounds_unresolved === true,note:details.review_note || ""});
+    }
+    return entries.sort((a,b)=>String(b.edge.display_date || "").localeCompare(String(a.edge.display_date || "")));
+  }
+  function relationshipGroups(graph) {
+    const safe = graphSlice(graph), groups = new Map();
+    for (const edge of safe.edges) {
+      if (!groups.has(edge.event_id)) groups.set(edge.event_id,{id:edge.event_id,title:edge.title,date:edge.display_date,edges:[]});
+      groups.get(edge.event_id).edges.push(edge);
+    }
+    return [...groups.values()];
+  }
+  const api = { disclosure, group, investments, rounds, graphSlice, relationshipGroups };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else global.BioAIFinance = api;
 })(globalThis);

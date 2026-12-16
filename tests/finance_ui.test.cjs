@@ -146,3 +146,20 @@ test('funding search links restore a bounded query and allow edits',()=>{
   ctx.financeFilters.q='';ctx.updateFundingLink(ctx.financeFilters);assert.equal(ctx.location.hash,'#hot/finance');
   ctx.location.hash='#hot/finance?q='+'a'.repeat(200);ctx.restoreFundingSearch();assert.equal(ctx.financeFilters.q.length,160);
 });
+
+test('official title leads load only on demand and never show amount or investor graphics',async()=>{
+  const requests=[];
+  const v=view(async path=>{
+    requests.push(path);
+    if(path.includes('industry_event=funding_index'))return {total:1,items:[{id:'lead',title:'Alpha raises $1M',source_name:'Official index',canonical_url:'https://example.org/one',content_level:'index_metadata'}]};
+    return {edges:[],nodes:[],items:[],total:0};
+  });
+  await v.run();
+  const pane=v.$('#fund-index');pane.open=true;
+  await pane.ontoggle();await pane.ontoggle();
+  assert.equal(requests.filter(p=>p.includes('industry_event=funding_index')).length,1);
+  assert.ok(requests.at(-1).includes('collection_mode=index_metadata'));
+  const html=v.$('#fund-index-results').innerHTML;
+  assert.match(html,/Official index/);assert.match(html,/未注明发布日期/);
+  assert.doesNotMatch(html,/fund-flow|data-event|data-funding-round/);
+});

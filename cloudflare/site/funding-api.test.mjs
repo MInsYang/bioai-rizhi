@@ -146,3 +146,19 @@ test('PostgreSQL funding search resolves Chinese brand, English brand and legal 
     }
   }
 });
+
+test('title-only financing leads are opt-in, omit unverified bodies and do not enter the reviewed stream',async()=>{
+  const sql=capture();
+  await assert.rejects(apiRead('/api/records',{industry_event:'funding_index'},sql),{status:422});
+  assert.equal(sql.calls.length,0);
+  await apiRead('/api/records',{industry_event:'funding_index',collection_mode:'index_metadata',days:30,academic:false,q:'诺禾'},sql);
+  assert.equal(sql.calls.length,2);
+  for(const {text,args} of sql.calls) {
+    assert.match(text,/content_level'='index_metadata'/);
+    assert.match(text,/fulltext_status'='not_fetched'/);
+    assert.match(text,/r.published_at IS NOT NULL/);
+    assert.match(text,/r.title !~\* 'raises/);
+    assert.doesNotMatch(text,/funding_event_ids/);
+    assert.ok(args.includes(FUNDING_TITLE_PATTERN));
+  }
+});
