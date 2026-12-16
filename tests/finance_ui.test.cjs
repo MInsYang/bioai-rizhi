@@ -99,3 +99,50 @@ test('the front page and Hot atlas both expose the funding route, with dependenc
   assert.match(source,/current === 'hot' && slug === 'finance'/);
 });
 
+
+const {clips} = require('../docs/bootstrap/bioai_vitaura_clips_v1.json');
+const [combined, june] = clips;
+test('a joint two-round article names shareholders without fabricating a per-round allocation',async()=>{
+  const d = model.disclosure(combined);
+  assert.equal(d.recipient,'百曜科技');
+  assert.equal(d.combined,true);
+  assert.equal(d.stage,'连续两轮融资');
+  assert.deepEqual(d.investors,['华控基金','康君资本','零一创投','凯泰资本','齐济投资']);
+  assert.equal(d.amount,'近2亿元');
+  assert.ok(combined.excerpt.includes(d.proof));
+  for (const key of ['尚未宣布完成','否认宣布完成']) {
+    assert.equal(model.disclosure({...combined,excerpt:combined.excerpt.replace('宣布完成',key)}),null);
+  }
+  assert.equal(model.disclosure({...combined,title:combined.title.replace('2亿','3亿')}),null);
+  const v=view(async path=>path.startsWith('/api/records') ?
+    {total:1,items:[{...combined,id:'article',company_name:'百曜科技',company_slug:'vitaura',source_name:combined.publisher,canonical_url:combined.url}]} :
+    {edges:[],nodes:[],items:[]});
+  await v.run();
+  const html=v.$('#fund-focus').innerHTML;
+  assert.match(html,/报道摘录 · 待核验/);
+  assert.match(html,/报道列出的股东/);
+  assert.match(html,/两轮合并披露/);
+  assert.match(html,/fund-flow combined/);
+  assert.match(html,/#company\/vitaura/);
+  assert.doesNotMatch(html,/本轮总额|已核验投资/);
+});
+test('different investor roles stay on the named round and absent investors are not invented',()=>{
+  const d=model.disclosure(june);
+  assert.deepEqual(d.investors,['国新创投基金','道彤资本','云启资本','峰瑞资本','BV百度风投']);
+  assert.ok(june.excerpt.includes(d.proof));
+  assert.ok(!model.disclosure({...june,excerpt:june.excerpt.replace('领投','未领投')})?.investors.length);
+  const release=require('../docs/bootstrap/bioai_industry_vitaura_v1.json').event_candidates[0];
+  const official=model.disclosure({title:release.title_original,excerpt:release.evidence.retained_content_text});
+  assert.equal(official.amount,'数千万元');
+  assert.equal(official.stage,'战略');
+  assert.deepEqual(official.investors,[]);
+});
+test('funding search links restore a bounded query and allow edits',()=>{
+  const ctx={URLSearchParams,location:{hash:'#hot/finance?q='+encodeURIComponent('百曜科技')},financeFilters:{days:'30',focus:'stale',start:'2026-01-01'},history:{replaceState(a,b,v){ctx.location.hash=v;}}};
+  vm.runInNewContext(source.slice(source.indexOf('  function updateFundingLink'),source.indexOf('  function wireFilters'))+
+    source.slice(source.indexOf('  function restoreFundingSearch'),source.indexOf('  window.addEventListener("hashchange"')),ctx);
+  assert.equal(ctx.financeFilters.q,'百曜科技');assert.equal(ctx.financeFilters.start,'');assert.equal(ctx.financeFilters.days,'0');
+  ctx.financeFilters.q='A & B';ctx.updateFundingLink(ctx.financeFilters);assert.equal(ctx.location.hash,'#hot/finance?q=A%20%26%20B');
+  ctx.financeFilters.q='';ctx.updateFundingLink(ctx.financeFilters);assert.equal(ctx.location.hash,'#hot/finance');
+  ctx.location.hash='#hot/finance?q='+'a'.repeat(200);ctx.restoreFundingSearch();assert.equal(ctx.financeFilters.q.length,160);
+});

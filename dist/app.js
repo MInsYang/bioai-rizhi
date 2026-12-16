@@ -143,7 +143,7 @@
   }
   function newspaperRecord(r, lead = false) {
     const indexed = isDirectory(r);
-    const label = r.academic?.journal || l.companyName(r) || r.source_name;
+    const label = r.source_type === "funding_clip" ? r.source_name : r.academic?.journal || l.companyName(r) || r.source_name;
     const when = indexed ? recordDate(r) : r.published_at && new Date(r.published_at) <= new Date() ? date(r.published_at) : tr("收录 ") + date(r.fetched_at);
     return `<article class="dispatch${lead ? ' lead-story' : ''}"${indexed ? ' data-content-level="index_metadata"' : ''}>
       <p class="dispatch-meta"><span data-source-original>${esc(label)}</span><time>${esc(when)}</time></p>
@@ -314,12 +314,19 @@
     if (state.end) p.set("end", state.end);
     return p;
   }
+  function updateFundingLink(state) {
+    if (state !== financeFilters) return;
+    state.focus = "";
+    const suffix = state.q ? "?q=" + encodeURIComponent(state.q) : "";
+    history.replaceState(history.state, "", "#hot/finance" + suffix);
+  }
   function wireFilters(state = timelineFilters) {
     document.querySelectorAll("[data-days]").forEach(
       (b) =>
         (b.onclick = () => {
           state.days = b.dataset.days;
           state.q = $("#event-query").value.trim();
+          updateFundingLink(state);
           state.start = "";
           state.end = "";
           page = 0;
@@ -338,6 +345,7 @@
       }
       $("#date-end").setCustomValidity("");
       state.q = $("#event-query").value.trim();
+      updateFundingLink(state);
       state.region = $("#event-region")?.value || "";
       state.event_type = $("#event-type")?.value || "";
       state.start = $("#date-start").value;
@@ -485,30 +493,31 @@
   function flowDrawing(item, evidence, verified) {
     const {recipient, investors, stage, amount} = item;
     if (!recipient || !investors?.length) return "";
-    const label = verified ? tr("已核验投资") : tr("公告提及的投资方");
+    const label = verified ? tr("已核验投资") : item.combined ? tr("报道列出的股东") : tr("原文提及的投资方");
     // Labels remain HTML so the diagram reflows and its evidence works by keyboard.
-    return `<button class="fund-flow ${verified ? "confirmed" : ""}" ${evidence}>
+    return `<button class="fund-flow ${verified ? "confirmed" : item.combined ? "combined" : ""}" ${evidence}>
       <span class="fund-group"><small>${label}</small>${investors.map(name=>`<span class="fund-name">${esc(name)}</span>`).join("")}</span>
       <span class="fund-arrow" aria-hidden="true"><i></i></span>
       <span class="fund-target"><small>${tr("被投公司")}</small><b>${esc(recipient)}</b>
-      ${stage ? `<span>${esc(stage)}</span>` : ""}${amount ? `<strong>${esc(amount)}</strong>` : ""}</span>
+      ${stage ? `<span>${esc(tr(stage))}</span>` : ""}${amount ? `<strong>${esc(amount)}</strong>` : ""}</span>
     </button>`;
   }
   function financePanel(entry) {
     const { source: r, data, sources, events } = entry;
     const drawing = data && flowDrawing(data, `data-record="${esc(r.id)}"`, false);
-    return `<div class="fund-head"><span class="fund-kind">${tr("公告提取 · 待核验")}</span><time>${date(r.published_at || r.fetched_at)}</time></div>
+    return `<div class="fund-head"><span class="fund-kind">${r.source_type === "funding_clip" ? tr("报道摘录 · 待核验") : tr("公告提取 · 待核验")}</span><time>${date(r.published_at || r.fetched_at)}</time></div>
       <h2 data-source-original><button data-record="${esc(r.id)}">${esc(r.title)}</button></h2>
-      ${drawing || `<p class="fund-missing">${tr("没有可确认投资方向的摘句，保留公告供查阅。")}</p>`}
-      ${drawing ? `<p class="fund-rule">${tr("虚线仅标出原文明确提及的部分投资方。金额为本轮总额，单家出资额可能未披露。")}</p>
+      ${drawing || `<p class="fund-missing">${tr("摘录未明确投资方，可查看原文。")}</p>`}
+      ${drawing ? `<p class="fund-rule">${data.combined ? tr("两轮合并披露。虚线仅标示报道列出的股东，未披露各轮金额或各家出资额。") : tr("虚线仅标出原文明确提及的部分投资方。金额为本轮总额，单家出资额可能未披露。")}</p>
       <blockquote data-source-original>${esc(data.proof)}</blockquote>` : `<p class="fund-rule" data-source-original>${esc(r.excerpt?.slice(0,200))}</p>`}
+      ${r.company_slug && r.company_name && data?.recipient === r.company_name ? `<p><a class="text-link" href="#company/${esc(encodeURIComponent(r.company_slug))}">${esc(r.company_name)} · ${tr("查看公司档案")} ↗</a></p>` : ""}
       ${sources.map(s=>`<div class="fund-ref"><span>${esc(s.source_name)}</span><button data-record="${esc(s.id)}">${tr("查看摘录")}</button>${anchor(s.canonical_url,tr("原文"))}</div>`).join("")}
       ${[...events].map(id=>`<button class="fund-verified" data-event="${esc(id)}">${tr("查看已核验的融资事件")} →</button>`).join("")}`;
   }
   async function financing(n) {
     const s = financeFilters;
-    content.innerHTML = `<div class="funding-desk">${heading("Hot 关系图", "RELATIONSHIP ATLAS", tr("查找投资方、被投公司和轮次，点击连线回看公告。"))}${hotTabs(true)}
-      ${filters(s,true)}<div id="fund-stream" aria-busy="true"><p class="loading">${tr("正在读取融资公告…")}</p></div>
+    content.innerHTML = `<div class="funding-desk">${heading("Hot 关系图", "RELATIONSHIP ATLAS", tr("查找投资方、被投公司和轮次，点击连线查看原文。"))}${hotTabs(true)}
+      ${filters(s,true)}<div id="fund-stream" aria-busy="true"><p class="loading">${tr("正在读取融资动态…")}</p></div>
       <section id="fund-approved" aria-busy="true"></section></div>`;
     wireFilters(s);
     const p = eventParams(s);
@@ -529,14 +538,14 @@
       const outlet = $("#fund-stream"), grouped = window.BioAIFinance.group(rows.items);
       outlet.removeAttribute("aria-busy");
       if (!grouped.length) {
-        outlet.innerHTML = `<p class="fund-missing">${tr("没有匹配的融资公告，试试其他日期或关键词。")}</p>` + pager(rows.total,100);
+        outlet.innerHTML = `<p class="fund-missing">${tr("没有匹配的融资动态，试试其他日期或关键词。")}</p>` + pager(rows.total,100);
         return;
       }
       outlet.innerHTML = `<div class="fund-layout"><div class="fund-rail">
-        <div class="fund-head"><h2>${tr("融资公告")}</h2><span>${tr("共 {count} 篇", {count:rows.total})}</span></div>
+        <div class="fund-head"><h2>${tr("融资动态")}</h2><span>${tr("共 {count} 篇", {count:rows.total})}</span></div>
         <div class="fund-options">${grouped.map(({source:r,data:d,sources}, i)=>`<button data-fin-index="${i}" aria-controls="fund-focus">
           <span class="fund-stamp"><time>${date(r.published_at || r.fetched_at)}</time>${sources.length > 1 ? `<small>${tr("同轮 {count} 篇",{count:sources.length})}</small>` : ""}</span>
-          <b>${esc(d?.recipient || r.title)}</b><span class="fund-terms">${esc([d?.stage,d?.amount].filter(Boolean).join(" · ") || r.source_name)}</span>
+          <b>${esc(d?.recipient || r.title)}</b><span class="fund-terms">${esc([d?.stage && tr(d.stage),d?.amount].filter(Boolean).join(" · ") || r.source_name)}</span>
         </button>`).join("")}</div>${pager(rows.total,100)}</div>
         <article id="fund-focus" aria-live="polite"></article></div>`;
       const choices = [...outlet.querySelectorAll("[data-fin-index]")];
@@ -589,7 +598,7 @@
         tr("还没有附有事件证据的关系"),
         tr("合作、投资与授权关系将在事件核验后出现。"),
         "#hot/finance",
-        tr("查看投融资公告"),
+        tr("查看投融资动态"),
       );
       return;
     }
@@ -716,7 +725,7 @@
             (s === "failed" && r.consecutive_failures >= 3),
         );
       $("#source-list").innerHTML =
-        `<p class="academic-count">${tr("来源：{count}", {count: filtered.length})}</p><div class="table-wrap"><table><thead><tr><th>${tr("来源 / 公司")}</th><th>${tr("归属与接入")}</th><th>${tr("最近成功")}</th><th>${tr("收录记录")}</th></tr></thead><tbody>${filtered.map((s) => `<tr><td class="url">${anchor(s.url, s.name)}${s.company_slug ? `<br><a class="text-link" href="#company/${s.company_slug}">${esc(l.companyName(s))}</a>` : ""}</td><td><span class="pill ${s.verified ? "green" : ""}">${s.verified ? tr("归属已验证") : s.verification_status === "rejected" ? tr("验证已拒绝") : tr("待验证")}</span><br><small>${s.adapter === "unsupported" ? tr("采集适配未接入") : s.enabled && s.cloud_runtime_enabled ? tr("已接入自动采集") : tr("待接入自动更新")} · ${s.ttl_hours} h${s.collection_mode === "index_metadata" ? `<br>${tr("官方目录采集；不采集正文")}` : ""}${s.registry_key === "biorxiv" ? tr(" · 直连暂不可用，可从 Europe PMC 查找预印本") : ""}</small></td><td>${s.last_success_at ? date(s.last_success_at, true) : tr("尚无记录")}<br><small>${tr("连续失败：{count}", {count: s.consecutive_failures})}</small></td><td>${s.raw_count}${s.registry_key ? `<br><a href="#source/${esc(encodeURIComponent(s.registry_key))}">${tr("浏览已收录条目")}</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`;
+        `<p class="academic-count">${tr("来源：{count}", {count: filtered.length})}</p><div class="table-wrap"><table><thead><tr><th>${tr("来源 / 公司")}</th><th>${tr("归属与接入")}</th><th>${tr("最近成功")}</th><th>${tr("收录记录")}</th></tr></thead><tbody>${filtered.map((s) => `<tr><td class="url">${anchor(s.url, s.name)}${s.company_slug ? `<br><a class="text-link" href="#company/${s.company_slug}">${esc(l.companyName(s))}</a>` : ""}</td><td><span class="pill ${s.verified ? "green" : ""}">${s.verified ? (s.source_type === "funding_clip" ? tr("出处已核对") : tr("归属已验证")) : s.verification_status === "rejected" ? tr("验证已拒绝") : tr("待验证")}</span><br><small>${s.source_type === "funding_clip" ? tr("单篇收录 · 不自动抓取") : `${s.adapter === "unsupported" ? tr("采集适配未接入") : s.enabled && s.cloud_runtime_enabled ? tr("已接入自动采集") : tr("待接入自动更新")} · ${s.ttl_hours} h`}${s.collection_mode === "index_metadata" ? `<br>${tr("官方目录采集；不采集正文")}` : ""}${s.registry_key === "biorxiv" ? tr(" · 直连暂不可用，可从 Europe PMC 查找预印本") : ""}</small></td><td>${s.last_success_at ? date(s.last_success_at, true) : tr("尚无记录")}<br><small>${tr("连续失败：{count}", {count: s.consecutive_failures})}</small></td><td>${s.raw_count}${s.registry_key ? `<br><a href="#source/${esc(encodeURIComponent(s.registry_key))}">${tr("浏览已收录条目")}</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`;
     };
     $("#source-q").oninput = redraw;
     $("#source-state").onchange = redraw;
@@ -807,7 +816,7 @@
     const pathParts = location.pathname.split('/').filter(Boolean);
     const pathRoute = pathParts.length ? [pathAliases[pathParts[0]] || pathParts[0], ...pathParts.slice(1)].join('/') : 'frontpage';
     const hash = location.hash.slice(1) || pathRoute;
-    const [route, slug] = hash.split("/");
+    const [route, slug] = hash.split("?", 1)[0].split("/");
     if (!location.hash && publicationSnapshot && ['guides', 'briefings'].includes(route)) {
       current = route;
       document.body.classList.remove('frontpage-view');
@@ -927,7 +936,15 @@
     $("#main").focus();
     $("#main").scrollIntoView();
   };
+  function restoreFundingSearch() {
+    if (!location.hash.startsWith("#hot/finance?")) return;
+    const params = new URLSearchParams(location.hash.slice("#hot/finance?".length));
+    if (!params.has("q")) return;
+    Object.assign(financeFilters, {q:params.get("q").trim().slice(0,160), start:"", end:"", days:"0", focus:""});
+  }
+  restoreFundingSearch();
   window.addEventListener("hashchange", () => {
+    restoreFundingSearch();
     page = 0;
     render();
     $("#main").focus({ preventScroll: true });

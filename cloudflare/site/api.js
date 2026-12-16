@@ -143,6 +143,12 @@ function isAcademicSQL(alias='r') {
 // A funding label alone is not evidence of a financing transaction.
 export const FUNDING_TITLE_PATTERN = '(完成|获得|获|宣布|筹集|募资).{0,55}(融资|融資|战略投资|股权投资|投資|资本投资)|融资.{0,24}(完成|落地)|(^|[^a-z])(pre[ -]?[a-c]|series[[:space:]]+[a-h])([0-9+ -]|$|轮).{0,30}(资金|融资|融資|轮|investment|financing|funding|round)|(^|[^a-z])(raises?|raised|secures?|secured)[[:space:]].{0,45}([$€£0-9]|million|billion|funding|financing)|(^|[^a-z])ipo([^a-z]|$)|(investment|funding|financing)[[:space:]]+round|(closes?|closed|completes?|announces?|announced|secures?|secured).{0,65}(financing|funding|strategic investment|series[[:space:]]+[a-h]([^a-z]|$))|initial[[:space:]]+public[[:space:]]+offering|超亿元.{0,20}融资';
 export const FUNDING_NOISE_PATTERN = '投资者关系|投资者会议|投资者交流|投融资论坛|投资论坛|融资峰会|investor[[:space:]]+relations|conference|capital[[:space:]]+expenditure|研发(投资|投入)|研發(投資|投入)|授信|credit[[:space:]]+(facility|line)|(?:research|development)[[:space:]]+(?:grants?|awards?)|research[[:space:]]+and[[:space:]]+development[[:space:]]+investment';
+// Expand financing searches only through the record's directly linked company.
+// Seed aliases and parent/related companies do not establish a confirmed identity.
+export const FUNDING_COMPANY_SEARCH_SQL = `EXISTS(SELECT 1 FROM companies fc WHERE fc.id=r.company_id
+  AND (fc.name_zh ILIKE {query} OR fc.name_en ILIKE {query}
+    OR EXISTS(SELECT 1 FROM company_aliases fa WHERE fa.company_id=fc.id
+      AND fa.verification_status IN ('manual_reviewed','verified') AND fa.alias ILIKE {query})))`;
 function journalConditions(params,c,academic,payload='r.raw_payload') {
   const tier=params.get('journal_tier')||'selected';
   if(!['selected','all'].includes(tier))fail(422,'journal_tier must be selected or all');
@@ -317,8 +323,15 @@ export async function apiRead(path, input, sql) {
     const academic = boolean(params, 'academic', null);
     if (academic !== null) c.clauses.push(isAcademicSQL()+' IS '+(academic?'TRUE':'NOT TRUE'));
     const journalTier=journalConditions(params,c,academic);
+    const industryEvent = params.get('industry_event') || '';
+    if (industryEvent && industryEvent !== 'funding') fail(422, 'Unknown industry_event');
     const q = params.get('q') || '';
-    if (q) c.clauses.push(`(r.title ILIKE ${c.p('%' + q + '%')} OR r.content_text ILIKE ${c.p('%' + q + '%')})`);
+    if (q) {
+      const pattern = '%' + q + '%';
+      let search = `r.title ILIKE ${c.p(pattern)} OR r.content_text ILIKE ${c.p(pattern)}`;
+      if (industryEvent === 'funding') search += ' OR ' + FUNDING_COMPANY_SEARCH_SQL.replaceAll('{query}', () => c.p(pattern));
+      c.clauses.push('(' + search + ')');
+    }
     if (params.get('company')) c.clauses.push(`r.company_slug=${c.p(params.get('company'))}`);
     if (params.get('source')) c.clauses.push(`r.registry_key=${c.p(params.get('source') === 'pubmed' ? 'pubmed-eutils' : params.get('source'))}`);
     const collectionMode = params.get('collection_mode') || '';
@@ -331,8 +344,6 @@ export async function apiRead(path, input, sql) {
     // Only the approved Iambic directory (or an explicit metadata query) widens
     // the default scope. Other company/source searches keep their focused gate.
     const focus = topicConditions(params, c, 'r.raw_payload', !directoryContext);
-    const industryEvent = params.get('industry_event') || '';
-    if (industryEvent && industryEvent !== 'funding') fail(422, 'Unknown industry_event');
     if (industryEvent === 'funding') {
       c.clauses.push(scopeEligibilitySQL('r.raw_payload'), `${isAcademicSQL()} IS NOT TRUE`,
         "r.raw_payload->>'content_level' IS DISTINCT FROM 'index_metadata'",

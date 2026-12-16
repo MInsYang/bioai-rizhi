@@ -1,0 +1,74 @@
+{
+  "metadata": {
+    "version": "vitaura-external-funding-clips-2026-12-v1",
+    "clip_count": 2,
+    "observation_basis": "sealed HTTP file capture time (filesystem mtime), not server Date",
+    "scope": "external reporting origin only; no official-company verification or event approval"
+  },
+  "company": {
+    "slug": "vitaura",
+    "official_website": "https://www.vitaura.cn/"
+  },
+  "clips": [
+    {
+      "clip_key": "sina-20261214",
+      "company_slug": "vitaura",
+      "registry_key": "vitaura-funding-clip-sina-20261214",
+      "source_type": "funding_clip",
+      "adapter": "unsupported",
+      "enabled": false,
+      "verified": true,
+      "cloud_runtime_enabled": false,
+      "official_company_source": false,
+      "review_status": "pending",
+      "topic_ids": [
+        "virtual-cell"
+      ],
+      "url": "https://finance.sina.com.cn/jjxw/2026-12-14/doc-inkeaxam4658504.shtml",
+      "publisher": "新浪科技",
+      "original_publisher": "新浪科技",
+      "title": "百曜科技获近2亿元新融资，华控基金等参投",
+      "published_on": "2026-12-14",
+      "publication_date_raw": "2026年12月14日 16:56",
+      "published_at": "2026-12-14T16:56:00+08:00",
+      "excerpt": "AI虚拟细胞（AIVC）平台公司百曜科技宣布完成连续两轮融资，半年内累计完成四轮，股东方包括华控基金、康君资本、零一创投、凯泰资本、齐济投资等机构，融资金额近2亿元。",
+      "body_sha256": "e6e12372e50e4a4928c40d6bf497d2b478860db31f8e5d6517740d200e1cd863",
+      "meta_sha256": "428ba2c50ca7bf7423a3ffb84fc347a3e46017699c23b62f75c76109e43f643d",
+      "observed_at": "2026-12-16T08:46:18.975501+00:00",
+      "http_date": "Wed, 16 Dec 2026 08:45:22 GMT",
+      "bytes": 95056,
+      "snapshot": "work/baiyao-seal-2026-12-16/sina.http",
+      "snapshot_meta": "work/baiyao-seal-2026-12-16/sina.meta"
+    },
+    {
+      "clip_key": "ncsti-20260610",
+      "company_slug": "vitaura",
+      "registry_key": "vitaura-funding-clip-ncsti-20260610",
+      "source_type": "funding_clip",
+      "adapter": "unsupported",
+      "enabled": false,
+      "verified": true,
+      "cloud_runtime_enabled": false,
+      "official_company_source": false,
+      "review_status": "pending",
+      "topic_ids": [
+        "virtual-cell"
+      ],
+      "url": "https://www.ncsti.gov.cn/kjdt/scyq/zgckxc/zgcdt/202606/t20260610_249349.html",
+      "publisher": "国际科技创新中心·转载",
+      "original_publisher": "中关村东升科技园微信公众号",
+      "title": "百曜科技完成数千万元新一轮融资",
+      "published_on": "2026-06-10",
+      "publication_date_raw": "2026-06-10 10:32:15",
+      "published_at": "2026-06-10T10:32:15+08:00",
+      "excerpt": "AI虚拟细胞（AIVC）平台公司百曜科技（以下简称“公司”）近日宣布完成数千万元新一轮融资。本轮融资由国家级国有资本运营平台中国国新旗下国新创投基金领投，道彤资本和云启资本跟投，老股东峰瑞资本与BV百度风投追加投资。",
+      "body_sha256": "051694f660682a0e0df58ef6d453fcf8b1b49aefb18aa4ff2ba8852ec62a9c35",
+      "meta_sha256": "f9584ec759be0b0559824845f3057e88855bd6c401b75c1a5d02ecd1f1c1768d",
+      "observed_at": "2026-12-16T08:46:19.113566+00:00",
+      "http_date": "Wed, 16 Dec 2026 08:46:18 GMT",
+      "bytes": 94941,
+      "snapshot": "work/baiyao-seal-2026-12-16/ncsti.http",
+      "snapshot_meta": "work/baiyao-seal-2026-12-16/ncsti.meta"
+    }
+  ]
+}

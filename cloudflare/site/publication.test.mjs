@@ -33,6 +33,7 @@ test('homepage/topic/company HTML contains real links, evidence boundaries and o
   const event={id:'event-1',title:'公开合作',event_type:'partnership',summary:'有来源的事件说明',evidence_count:1,published_at:'2026-10-06'};
   const company={slug:'fixture-company',name_en:'Fixture Company',track:'AI与模型数据',region:'中国',focus:['模型'],official_website:'https://official.example/',aliases:['Fixture'],sources:[
     {name:'Verified source',url:'https://official.example/news',verified:true,enabled:true},
+    {name:'External clip',url:'https://external.example/clip',verified:true,enabled:false,source_type:'funding_clip'},
     {name:'Unverified source',url:'https://pending.example/news',verified:false,enabled:false},
     {name:'Unsafe source',url:'javascript:alert(1)',verified:true,enabled:true},
   ]};
@@ -56,7 +57,7 @@ test('homepage/topic/company HTML contains real links, evidence boundaries and o
   }
   const html=await(await publication(req('/companies/fixture-company'),env,{},read)).text();
   assert.match(html,/Verified source/);
-  assert.doesNotMatch(html,/pending\.example|Unverified source|javascript:|Unsafe source/);
+  assert.doesNotMatch(html,/pending\.example|Unverified source|javascript:|Unsafe source|External clip/);
   const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(schema['@type'],'AboutPage');assert.equal(schema.mainEntity['@type'],'Organization');
 });

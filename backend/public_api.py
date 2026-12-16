@@ -7,6 +7,11 @@ from .db import connection
 router = APIRouter(prefix='/api')
 FUNDING_TITLE_PATTERN = '(完成|获得|获|宣布|筹集|募资).{0,55}(融资|融資|战略投资|股权投资|投資|资本投资)|融资.{0,24}(完成|落地)|(^|[^a-z])(pre[ -]?[a-c]|series[[:space:]]+[a-h])([0-9+ -]|$|轮).{0,30}(资金|融资|融資|轮|investment|financing|funding|round)|(^|[^a-z])(raises?|raised|secures?|secured)[[:space:]].{0,45}([$€£0-9]|million|billion|funding|financing)|(^|[^a-z])ipo([^a-z]|$)|(investment|funding|financing)[[:space:]]+round|(closes?|closed|completes?|announces?|announced|secures?|secured).{0,65}(financing|funding|strategic investment|series[[:space:]]+[a-h]([^a-z]|$))|initial[[:space:]]+public[[:space:]]+offering|超亿元.{0,20}融资'
 FUNDING_NOISE_PATTERN = '投资者关系|投资者会议|投资者交流|投融资论坛|投资论坛|融资峰会|investor[[:space:]]+relations|conference|capital[[:space:]]+expenditure|研发(投资|投入)|研發(投資|投入)|授信|credit[[:space:]]+(facility|line)|(?:research|development)[[:space:]]+(?:grants?|awards?)|research[[:space:]]+and[[:space:]]+development[[:space:]]+investment'
+# Match only the record's directly linked company and confirmed aliases.
+FUNDING_COMPANY_SEARCH_SQL = '''EXISTS(SELECT 1 FROM companies fc WHERE fc.id=r.company_id
+  AND (fc.name_zh ILIKE {query} OR fc.name_en ILIKE {query}
+    OR EXISTS(SELECT 1 FROM company_aliases fa WHERE fa.company_id=fc.id
+      AND fa.verification_status IN ('manual_reviewed','verified') AND fa.alias ILIKE {query})))'''
 ACADEMIC_SQL = "(jsonb_typeof(r.raw_payload->'academic')='object' OR r.source_type IN ('academic_api','preprint_api') OR r.registry_key IN ('pubmed-eutils','biorxiv','medrxiv','europe-pmc','crossref'))"
 RECORD_CONTENT_FIELDS = """r.raw_payload->>'content_level' AS content_level,
  r.raw_payload->>'fulltext_status' AS fulltext_status,
@@ -141,7 +146,14 @@ def records(q: str='', academic: bool|None=None, company: str='', source: str=''
                     "(jsonb_array_length(CASE WHEN jsonb_typeof(r.raw_payload->'classification'->'topic_ids')='array' THEN r.raw_payload->'classification'->'topic_ids' ELSE '[]'::jsonb END)>0 OR r.raw_payload->'industry_classification'->>'relevant'='true')",
                     'r.title ~* %s', 'r.title !~* %s']
         args += [FUNDING_TITLE_PATTERN, FUNDING_NOISE_PATTERN]
-    if q: clauses.append('(r.title ILIKE %s OR r.content_text ILIKE %s)'); args+=['%'+q+'%']*2
+    if q:
+        pattern = '%'+q+'%'
+        search = 'r.title ILIKE %s OR r.content_text ILIKE %s'
+        args += [pattern]*2
+        if industry_event == 'funding':
+            search += ' OR ' + FUNDING_COMPANY_SEARCH_SQL.format(query='%s')
+            args += [pattern]*3
+        clauses.append('('+search+')')
     if company: clauses.append('r.company_slug=%s');args.append(company)
     if source: clauses.append('r.registry_key=%s');args.append('pubmed-eutils' if source=='pubmed' else source)
     if collection_mode not in ('', 'index_metadata', 'existing'):

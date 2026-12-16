@@ -1,0 +1,174 @@
+{
+  "metadata": {
+    "version": "vitaura-newsroom-2026-12-v1",
+    "generated_at": "2026-12-16T08:46:29.121819+00:00",
+    "company_count": 1,
+    "source_count": 1,
+    "candidate_count": 1,
+    "polling_profile": {
+      "id": "P0",
+      "ttl_hours": 1
+    }
+  },
+  "companies": [
+    {
+      "slug": "vitaura",
+      "name_en": "Vitaura",
+      "name_zh": "百曜科技",
+      "aliases": [
+        "百曜（北京）科技有限公司",
+        "百曜"
+      ],
+      "official_website": "https://www.vitaura.cn/",
+      "track": "AI科技",
+      "region": "中国",
+      "priority": "P0",
+      "status": "active",
+      "include_in_company_wall": true,
+      "focus": [
+        "AI 虚拟细胞",
+        "单细胞基础模型",
+        "药物发现"
+      ],
+      "notes": "百曜（北京）科技有限公司以 Vitaura 为英文品牌，开发虚拟细胞模型及 CellAura 平台，面向药物发现和细胞治疗等领域。",
+      "identity_evidence": {
+        "url": "https://www.vitaura.cn/about-us.html",
+        "http_status": 200,
+        "http_date": "Wed, 16 Dec 2026 08:46:19 GMT",
+        "observed_at": "2026-12-16T08:46:19.226774+00:00",
+        "bytes": 127593,
+        "body_sha256": "f0bb28150dc9732d8a17ae887cce22b181ade4197fa41167ccab5a7f0312d2d2",
+        "quote": "百曜科技（Vitaura）是一家 AI 原生虚拟细胞平台公司，致力于构建生命科学 AI 基础设施。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "registry_key": "vitaura-official-newsroom",
+      "company_slug": "vitaura",
+      "name": "百曜科技 · 新闻与研究",
+      "source_type": "newsroom",
+      "adapter": "official_html",
+      "url": "https://www.vitaura.cn/news.html",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": true,
+        "cloud_runtime_enabled": true,
+        "official_html_verified": true,
+        "allowed_hosts": [
+          "www.vitaura.cn"
+        ],
+        "article_path_prefixes": [
+          "/news/"
+        ],
+        "article_selector": ".public-content",
+        "index_max_articles": 4,
+        "request_interval_seconds": 10,
+        "query_version": "vitaura-newsroom-2026-12-v1",
+        "company_identity": {
+          "canonical_slug": "vitaura",
+          "official_website": "https://www.vitaura.cn/",
+          "evidence": {
+            "url": "https://www.vitaura.cn/about-us.html",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 08:46:19 GMT",
+            "observed_at": "2026-12-16T08:46:19.226774+00:00",
+            "bytes": 127593,
+            "body_sha256": "f0bb28150dc9732d8a17ae887cce22b181ade4197fa41167ccab5a7f0312d2d2",
+            "quote": "百曜科技（Vitaura）是一家 AI 原生虚拟细胞平台公司，致力于构建生命科学 AI 基础设施。"
+          }
+        },
+        "robots": {
+          "url": "https://www.vitaura.cn/robots.txt",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 08:46:23 GMT",
+          "observed_at": "2026-12-16T08:46:23.767649+00:00",
+          "bytes": 565,
+          "body_sha256": "a378f6fc95aa5bf6010240f7ddb44cc615532f38cfd96c03d09f177b60eef076",
+          "body": "User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: Baiduspider\nAllow: /\n\nUser-agent: Bytespider\nAllow: /\n\nContent-Signal: ai-train=no, search=yes, ai-retrieval=yes\n\nLLM-Content: https://www.vitaura.cn/llms.txt\nLLM-Full-Content: https://www.vitaura.cn/llms-full.txt\n\nSitemap: https://www.vitaura.cn/sitemap.xml\nSitemap: https://www.vitaura.cn/image-sitemap.xml\nSitemap: https://www.vitaura.cn/video-sitemap.xml",
+          "crawl_delay_seconds": 0,
+          "allowed_source": true
+        },
+        "provenance": {
+          "discovered_on": "https://www.vitaura.cn/",
+          "live_validated_at": "2026-12-16T08:46:29.121819+00:00",
+          "index_observation": {
+            "url": "https://www.vitaura.cn/news.html",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 08:46:21 GMT",
+            "observed_at": "2026-12-16T08:46:21.521615+00:00",
+            "bytes": 72119,
+            "body_sha256": "d136d22ed638b3218b4ecae703021aad45bbf50c58f25fe4766b56d2bb3002eb",
+            "requested_url": "https://www.vitaura.cn/news.html",
+            "resolved_url": "https://www.vitaura.cn/news.html"
+          }
+        },
+        "parse_validation": [
+          {
+            "url": "https://www.vitaura.cn/news/23.html",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 08:46:28 GMT",
+            "observed_at": "2026-12-16T08:46:29.121819+00:00",
+            "bytes": 73186,
+            "body_sha256": "934215270ef3421e1e6bfd8d76f1cc6d58df57016b5454de0c78e2f5f3421826",
+            "title": "百曜科技入选全球 The Information 50！",
+            "published_at": "2026-11-17T14:01:47+08:00"
+          },
+          {
+            "url": "https://www.vitaura.cn/news/3.html",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 08:46:26 GMT",
+            "observed_at": "2026-12-16T08:46:26.229817+00:00",
+            "bytes": 70968,
+            "body_sha256": "62e4e68f488e71b11efa32f4fd890a7ca58d2e8ee8e06cc42baed734e3ba0f6d",
+            "title": "百曜科技获数千万战略投资，加速AI虚拟细胞产业落地",
+            "published_at": "2026-09-20T11:28:41+08:00"
+          }
+        ]
+      }
+    }
+  ],
+  "event_candidates": [
+    {
+      "candidate_key": "vitaura-strategic-2026-09-release",
+      "source_registry_key": "vitaura-official-newsroom",
+      "canonical_url": "https://www.vitaura.cn/news/3.html",
+      "title_original": "百曜科技获数千万战略投资，加速AI虚拟细胞产业落地",
+      "published_on": "2026-09-20",
+      "occurred_on": "2026-09-20",
+      "event_type": "financing",
+      "review_status": "pending",
+      "participants": [
+        {
+          "canonical_slug": "vitaura",
+          "name": "百曜科技",
+          "role": "recipient"
+        }
+      ],
+      "details": {
+        "claim_status": "official_announcement",
+        "not_independent_validation": true,
+        "date_basis": "Announcement publication only. The issuer timeline separately lists July 2026 for strategic financing. No closing day asserted.",
+        "timeline_url": "https://www.vitaura.cn/about-us.html"
+      },
+      "evidence": {
+        "observation": {
+          "url": "https://www.vitaura.cn/news/3.html",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 08:46:26 GMT",
+          "observed_at": "2026-12-16T08:46:26.229817+00:00",
+          "bytes": 70968,
+          "body_sha256": "62e4e68f488e71b11efa32f4fd890a7ca58d2e8ee8e06cc42baed734e3ba0f6d",
+          "title": "百曜科技获数千万战略投资，加速AI虚拟细胞产业落地",
+          "published_at": "2026-09-20T11:28:41+08:00"
+        },
+        "text": "近日，中国首家原生AI虚拟细胞（AIVC）平台公司百曜科技快速完成数千万元战略融资。",
+        "retained_content_text": "百曜科技获数千万战略投资，加速AI虚拟细胞产业落地\n近日，中国首家原生AI虚拟细胞（AIVC）平台公司百曜科技快速完成数千万元战略融资。",
+        "start": 26,
+        "end": 68
+      }
+    }
+  ]
+}

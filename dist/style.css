@@ -1607,6 +1607,7 @@ html[lang="en"] .newspaper-section-title h2 small { display:none; }
 .fund-target strong{font:600 clamp(16px,1.3vw,22px)/1.4 Georgia,"Songti SC",serif;margin-top:4px}
 .fund-arrow{position:relative;color:var(--gold-ink);border-top:2px dashed currentColor}
 .fund-arrow:after{content:"";position:absolute;width:8px;height:8px;right:2px;top:-6px;transform:rotate(45deg);border-top:2px solid;border-right:2px solid}
+.fund-flow.combined .fund-arrow:after,.fund-flow.combined .fund-arrow i{display:none}
 .fund-arrow i{position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:currentColor}
 .confirmed .fund-arrow{color:var(--green);border-top-style:solid}
 .fund-rule,.fund-missing,.fund-failed{color:var(--muted);font-size:13px;line-height:1.8;margin:10px 0 15px}
