@@ -1,0 +1,320 @@
+{
+  "metadata": {
+    "version": "industry-scan-rss-2026-12-v1",
+    "generated_at": "2026-12-16T09:21:56.868635+00:00",
+    "company_count": 0,
+    "source_count": 3,
+    "candidate_count": 0,
+    "polling_profile": {
+      "id": "P0",
+      "ttl_hours": 1
+    },
+    "purpose": "本轮原库公司官方 RSS 增量接入配置；不新增公司、不写入或审核事件。",
+    "activation_contract": "由主任务统一审阅及导入；本任务仅执行离线 load_manifest 和只读 live verification。",
+    "observation_scope": "本机公开 HTTP 与捕获 feed 的本地适配器回放；不证明生产 Cloudflare 连通性或正式入库完成。"
+  },
+  "companies": [],
+  "sources": [
+    {
+      "registry_key": "quantum-si-official-rss",
+      "company_slug": "quantum-si",
+      "name": "Quantum-Si official RSS",
+      "source_type": "rss",
+      "adapter": "rss",
+      "url": "https://www.quantum-si.com/feed/",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "official_feed_verified": true,
+        "allowed_hosts": [
+          "www.quantum-si.com"
+        ],
+        "request_interval_seconds": 10.0,
+        "query_version": "industry-scan-rss-2026-12-v1",
+        "integration_status": "existing_rss_adapter",
+        "operational_status": "dated_read_only_http_validated",
+        "deployment_status": "not_imported_or_deployed_by_this_scan",
+        "company_identity": {
+          "canonical_slug": "quantum-si",
+          "official_website": "https://www.quantum-si.com/",
+          "evidence": {
+            "url": "https://www.quantum-si.com/",
+            "observed_at": "2026-12-16T09:12:33.037767+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 09:12:32 GMT",
+            "body_sha256": "a7cb674023e624f054fd8cfec64bb14bc37dc913ccdf2d9b82c90d0982af5e4b",
+            "bytes": 102957,
+            "summary": "本轮扫描对原库官方首页进行 HTTP 核验，并发现指向本 RSS 的官方回链。"
+          }
+        },
+        "provenance": {
+          "method": "official_homepage_feed_autodiscovery",
+          "discovered_on": "https://www.quantum-si.com/",
+          "chain": [
+            {
+              "url": "https://www.quantum-si.com/",
+              "requested_url": "https://www.quantum-si.com/",
+              "resolved_url": "https://www.quantum-si.com/",
+              "observed_at": "2026-12-16T09:12:33.037767+00:00",
+              "http_status": 200,
+              "http_date": "Wed, 16 Dec 2026 09:12:32 GMT",
+              "body_sha256": "a7cb674023e624f054fd8cfec64bb14bc37dc913ccdf2d9b82c90d0982af5e4b",
+              "bytes": 102957,
+              "page_url": "https://www.quantum-si.com/",
+              "href": "https://www.quantum-si.com/feed/",
+              "target_url": "https://www.quantum-si.com/feed/"
+            }
+          ],
+          "live_validated_at": "2026-12-16T09:19:56.733861+00:00"
+        },
+        "http_observation": {
+          "url": "https://www.quantum-si.com/feed/",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:19:56 GMT",
+          "observed_at": "2026-12-16T09:19:56.733861+00:00",
+          "body_sha256": "22d24dcb783ae22e3d487813ad6e6bb3a6f3fca0a8cc12ae5566fcdb809f8e35",
+          "bytes": 59552,
+          "content_type": "application/rss+xml; charset=UTF-8",
+          "requested_url": "https://www.quantum-si.com/feed/",
+          "resolved_url": "https://www.quantum-si.com/feed/",
+          "format": "rss",
+          "item_count": 10,
+          "channel_title": "Quantum-Si",
+          "latest_article_published_at": "2026-12-10T09:15:00+00:00",
+          "latest_article_date_raw": "Thu, 10 Dec 2026 09:15:00 +0000",
+          "latest_article_url": "https://www.quantum-si.com/press-releases/quantum-si-to-present-at-the-a-g-p-emerging-medical-technology-virtual-showcase/",
+          "latest_article_title": "Quantum-Si to Present at the A.G.P. Emerging Medical Technology Virtual Showcase",
+          "latest_article_selection": "Newest nonempty full-content article; newer event items in the feed contain only backlink boilerplate."
+        },
+        "robots": {
+          "url": "https://www.quantum-si.com/robots.txt",
+          "requested_url": "https://www.quantum-si.com/robots.txt",
+          "resolved_url": "https://www.quantum-si.com/robots.txt",
+          "observed_at": "2026-12-16T09:19:01.091645+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:19:00 GMT",
+          "body_sha256": "654fbfcdcf9b43c258076ab78aa570625656a839c8bfc1ebc23f850393db46fd",
+          "bytes": 192,
+          "content_type": "text/plain; charset=utf-8",
+          "body": "Crawl-delay: 10\n# START YOAST BLOCK\n# ---------------------------\nUser-agent: *\nDisallow:\n\nSitemap: https://www.quantum-si.com/sitemap_index.xml\n# ---------------------------\n# END YOAST BLOCK",
+          "allowed_source": true,
+          "crawl_delay_seconds": 10.0
+        },
+        "scope": "Existing official company RSS; the unchanged industry relevance gate remains active. Only source configuration is staged; events remain unreviewed and no production write is performed.",
+        "parse_validation_summary": {
+          "actual_runtime_function": "cloudflare/site/ingestion.js:rss",
+          "captured_feed_items": 10,
+          "runtime_retained_items": 1,
+          "all_retained_dates_parseable": true,
+          "feed_body_has_fulltext_or_description": true
+        },
+        "source_limitations": [
+          "Official homepage/feed backlink proof reused from this scan at 2026-12-16T09:12:33.037767+00:00; direct homepage recheck returned 403, while feed is HTTP 200.",
+          "Six title-only event items were rejected by the unchanged industry runtime; one substantive AI partnership remains."
+        ]
+      }
+    },
+    {
+      "registry_key": "biomarker-technologies-official-rss",
+      "company_slug": "biomarker-technologies",
+      "name": "Biomarker Technologies official RSS",
+      "source_type": "rss",
+      "adapter": "rss",
+      "url": "https://www.biomarker.com.cn/feed",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "official_feed_verified": true,
+        "allowed_hosts": [
+          "www.biomarker.com.cn"
+        ],
+        "request_interval_seconds": 1,
+        "query_version": "industry-scan-rss-2026-12-v1",
+        "integration_status": "existing_rss_adapter",
+        "operational_status": "dated_read_only_http_validated",
+        "deployment_status": "not_imported_or_deployed_by_this_scan",
+        "company_identity": {
+          "canonical_slug": "biomarker-technologies",
+          "official_website": "https://www.biomarker.com.cn/",
+          "evidence": {
+            "url": "https://www.biomarker.com.cn/",
+            "observed_at": "2026-12-16T09:19:03.117706+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 09:53:48 GMT",
+            "body_sha256": "83085c0d1ce3b8f1eaa415aa543fc45858035f37ac915dda690209892a8cf94d",
+            "bytes": 168108,
+            "summary": "本轮扫描对原库官方首页进行 HTTP 核验，并发现指向本 RSS 的官方回链。"
+          }
+        },
+        "provenance": {
+          "method": "official_homepage_feed_autodiscovery",
+          "discovered_on": "https://www.biomarker.com.cn/",
+          "chain": [
+            {
+              "requested_url": "https://www.biomarker.com.cn/",
+              "resolved_url": "https://www.biomarker.com.cn/",
+              "observed_at": "2026-12-16T09:19:03.117706+00:00",
+              "http_status": 200,
+              "http_date": "Wed, 16 Dec 2026 09:53:48 GMT",
+              "body_sha256": "83085c0d1ce3b8f1eaa415aa543fc45858035f37ac915dda690209892a8cf94d",
+              "bytes": 168108,
+              "content_type": "text/html; charset=UTF-8",
+              "page_url": "https://www.biomarker.com.cn/",
+              "href": "https://www.biomarker.com.cn/feed",
+              "target_url": "https://www.biomarker.com.cn/feed"
+            }
+          ],
+          "live_validated_at": "2026-12-16T09:19:05.485888+00:00"
+        },
+        "http_observation": {
+          "url": "https://www.biomarker.com.cn/feed",
+          "requested_url": "https://www.biomarker.com.cn/feed",
+          "resolved_url": "https://www.biomarker.com.cn/feed",
+          "observed_at": "2026-12-16T09:19:05.485888+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:53:51 GMT",
+          "body_sha256": "da046dfeeed6fce66832c381093fa30b64518343c47827f03a2fe293e1ae52ad",
+          "bytes": 126733,
+          "content_type": "application/rss+xml; charset=UTF-8",
+          "format": "rss",
+          "item_count": 10,
+          "channel_title": "百迈客生物",
+          "latest_article_published_at": "2026-11-10T08:23:51+00:00",
+          "latest_article_date_raw": "Tue, 10 Nov 2026 08:23:51 +0000",
+          "latest_article_url": "https://www.biomarker.com.cn/archives/37574",
+          "latest_article_title": "重磅！四大物种专属代谢组数据库公开上线，解锁精准代谢研究新维度！"
+        },
+        "robots": {
+          "url": "https://www.biomarker.com.cn/robots.txt",
+          "requested_url": "https://www.biomarker.com.cn/robots.txt",
+          "resolved_url": "https://www.biomarker.com.cn/robots.txt",
+          "observed_at": "2026-12-16T09:19:00.500370+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:53:47 GMT",
+          "body_sha256": "cd44a915ab654b7e707b9da734bb18e024a94069fa8ddbe1ac3f7ce36b22d631",
+          "bytes": 88,
+          "content_type": "text/plain",
+          "body": "User-agent: * \nDisallow: /wp-admin/ \nAllow: /wp-admin/admin-ajax.php\nAllow:/sitemap.xml\n",
+          "crawl_delay_seconds": 0,
+          "allowed_source": true
+        },
+        "scope": "Existing official company RSS; the unchanged industry relevance gate remains active. Only source configuration is staged; events remain unreviewed and no production write is performed.",
+        "parse_validation_summary": {
+          "actual_runtime_function": "cloudflare/site/ingestion.js:rss",
+          "captured_feed_items": 10,
+          "runtime_retained_items": 1,
+          "all_retained_dates_parseable": true,
+          "feed_body_has_fulltext_or_description": true
+        },
+        "source_limitations": [
+          "The channel lastBuildDate is in 2032 and is not an article publication date; original item pubDate values are used.",
+          "Mixed service announcements and research summaries; source configuration does not approve events or certify peer review."
+        ]
+      }
+    },
+    {
+      "registry_key": "mgi-tech-official-rss",
+      "company_slug": "mgi-tech",
+      "name": "MGI Tech official RSS",
+      "source_type": "rss",
+      "adapter": "rss",
+      "url": "https://global-mgitech.com/feed/",
+      "poll_profile": "P0",
+      "config": {
+        "content_domain": "industry",
+        "official_industry_source": true,
+        "ai_biopharma_identity_verified": false,
+        "cloud_runtime_enabled": true,
+        "official_feed_verified": true,
+        "allowed_hosts": [
+          "global-mgitech.com"
+        ],
+        "request_interval_seconds": 1,
+        "query_version": "industry-scan-rss-2026-12-v1",
+        "integration_status": "existing_rss_adapter",
+        "operational_status": "dated_read_only_http_validated",
+        "deployment_status": "not_imported_or_deployed_by_this_scan",
+        "company_identity": {
+          "canonical_slug": "mgi-tech",
+          "official_website": "https://global-mgitech.com/",
+          "evidence": {
+            "url": "https://global-mgitech.com/",
+            "observed_at": "2026-12-16T09:19:09.244419+00:00",
+            "http_status": 200,
+            "http_date": "Wed, 16 Dec 2026 09:19:08 GMT",
+            "body_sha256": "fdc3c782f478a9af10f43a7462c984b0c344de11ad22474797b7cef2785f6353",
+            "bytes": 167599,
+            "summary": "本轮扫描对原库官方首页进行 HTTP 核验，并发现指向本 RSS 的官方回链。"
+          }
+        },
+        "provenance": {
+          "method": "official_homepage_feed_autodiscovery",
+          "discovered_on": "https://global-mgitech.com/",
+          "chain": [
+            {
+              "requested_url": "https://global-mgitech.com/",
+              "resolved_url": "https://global-mgitech.com/",
+              "observed_at": "2026-12-16T09:19:09.244419+00:00",
+              "http_status": 200,
+              "http_date": "Wed, 16 Dec 2026 09:19:08 GMT",
+              "body_sha256": "fdc3c782f478a9af10f43a7462c984b0c344de11ad22474797b7cef2785f6353",
+              "bytes": 167599,
+              "content_type": "text/html; charset=UTF-8",
+              "page_url": "https://global-mgitech.com/",
+              "href": "https://global-mgitech.com/feed/",
+              "target_url": "https://global-mgitech.com/feed/"
+            }
+          ],
+          "live_validated_at": "2026-12-16T09:19:17.261230+00:00"
+        },
+        "http_observation": {
+          "url": "https://global-mgitech.com/feed/",
+          "requested_url": "https://global-mgitech.com/feed/",
+          "resolved_url": "https://global-mgitech.com/feed/",
+          "observed_at": "2026-12-16T09:19:17.261230+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:19:15 GMT",
+          "body_sha256": "450a1eb7ca17f309c077fafef14d108f2bbea14aa31af286d30ca836ae592e32",
+          "bytes": 179855,
+          "content_type": "application/rss+xml; charset=UTF-8",
+          "format": "rss",
+          "item_count": 10,
+          "channel_title": "MGI Tech",
+          "latest_article_published_at": "2026-12-15T23:42:18+00:00",
+          "latest_article_date_raw": "Tue, 15 Dec 2026 23:42:18 +0000",
+          "latest_article_url": "https://global-mgitech.com/the-future-of-omics-2027-programme/",
+          "latest_article_title": "Future of Omics 2027"
+        },
+        "robots": {
+          "url": "https://global-mgitech.com/robots.txt",
+          "requested_url": "https://global-mgitech.com/robots.txt",
+          "resolved_url": "https://global-mgitech.com/robots.txt",
+          "observed_at": "2026-12-16T09:19:02.998236+00:00",
+          "http_status": 200,
+          "http_date": "Wed, 16 Dec 2026 09:19:02 GMT",
+          "body_sha256": "eff37d604c13ed379ab899dc8bfe4903391bfa763ad835ddf8a42ed520eb1d5d",
+          "bytes": 119,
+          "content_type": "text/plain; charset=utf-8",
+          "body": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\nSitemap: https://global-mgitech.com/wp-sitemap.xml\n",
+          "crawl_delay_seconds": 0,
+          "allowed_source": true
+        },
+        "scope": "Existing official company RSS; the unchanged industry relevance gate remains active. Only source configuration is staged; events remain unreviewed and no production write is performed.",
+        "parse_validation_summary": {
+          "actual_runtime_function": "cloudflare/site/ingestion.js:rss",
+          "captured_feed_items": 10,
+          "runtime_retained_items": 4,
+          "all_retained_dates_parseable": true,
+          "feed_body_has_fulltext_or_description": true
+        }
+      }
+    }
+  ],
+  "event_candidates": []
+}

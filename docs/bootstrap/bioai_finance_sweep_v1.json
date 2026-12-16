@@ -1,0 +1,257 @@
+{
+  "metadata": {
+    "version": "finance-sweep-2026-12-v1",
+    "generated_at": "2026-12-16T09:18:50.914124+00:00",
+    "clip_count": 8,
+    "company_count": 7,
+    "scope": "公开融资公告短摘录与来源元数据，事实事件维持待审；不采集全文，不创建投资关系，不提取数值融资额。",
+    "date_contract": "published_on来自原文日期；published_at在day精度时仅以当日UTC零点作排序锚点，不声称原始发布时间。observed_at和http_date是实际HTTP抓取证据。",
+    "capture_contract": "原始HTTP正文仅保存在私有work目录。公共清单只包含短摘录、传输状态/日期、哈希与字节数，不包含HTML、Cookie或私有快照路径。",
+    "excluded": [
+      {
+        "company_slug": "genemind-biosciences",
+        "reason": "官网页头2026-09-10与正文9月14日冲突，待核实。"
+      },
+      {
+        "company_slug": "iambic-therapeutics",
+        "reason": "当前已有官方来源，交由该来源路径处理，避免重复来源冲突。"
+      }
+    ]
+  },
+  "companies": [
+    {
+      "slug": "chai-discovery",
+      "name_en": "Chai Discovery",
+      "official_website": "https://www.chaidiscovery.com/"
+    },
+    {
+      "slug": "cradle",
+      "name_en": "Cradle",
+      "official_website": "https://www.cradle.bio/"
+    },
+    {
+      "slug": "insilico-medicine",
+      "name_en": "Insilico Medicine",
+      "official_website": "https://insilico.com/"
+    },
+    {
+      "slug": "lila-sciences",
+      "name_en": "Lila Sciences",
+      "official_website": "https://www.lila.ai/"
+    },
+    {
+      "slug": "mindrank",
+      "name_en": "MindRank",
+      "official_website": "https://www.mindrank.ai/"
+    },
+    {
+      "slug": "moleculemind",
+      "name_en": "MoleculeMind",
+      "official_website": "https://moleculemind.com/"
+    },
+    {
+      "slug": "profluent",
+      "name_en": "Profluent",
+      "official_website": "https://www.profluent.bio/"
+    }
+  ],
+  "clips": [
+    {
+      "company_slug": "moleculemind",
+      "url": "https://finance.sina.com.cn/jjxw/2026-06-17/doc-inicsmhw5731276.shtml",
+      "publisher": "新浪财经（转载投资界）",
+      "title": "AI蛋白质设计平台公司「分子之心」完成A轮系列融资",
+      "published_on": "2026-06-17",
+      "excerpt": "AI蛋白质设计平台公司分子之心（MoleculeMind）完成A轮系列融资，累计融资金额逾亿美元。 本轮融资由蓝桥资本、浦东创投、中粮新兴产业基金、东方富海、复星创富、国方创投",
+      "body_sha256": "e7f9192ff7baa24de76380907c4cc18dee95358a2da28822e284c27d4e310544",
+      "observed_at": "2026-12-16T09:10:15.715587+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:10:15 GMT",
+      "is_official": false,
+      "clip_key": "moleculemind",
+      "registry_key": "moleculemind-finance-sweep-20260617",
+      "publication_date_raw": "2026年06月17日 08:00",
+      "published_at": "2026-06-17T08:00:00+08:00",
+      "publication_date_precision": "minute",
+      "http_status": 200,
+      "bytes": 105638,
+      "excerpt_spans": [
+        "AI蛋白质设计平台公司分子之心（MoleculeMind）完成A轮系列融资，累计融资金额逾亿美元。 本轮融资由蓝桥资本、浦东创投、中粮新兴产业基金、东方富海、复星创富、国方创投"
+      ],
+      "amount_basis": "cumulative_not_round",
+      "interpretation_note": "原文为A轮系列累计融资金额逾亿美元，不作单轮金额使用。"
+    },
+    {
+      "company_slug": "chai-discovery",
+      "url": "https://www.chaidiscovery.com/news/series-c",
+      "publisher": "Chai Discovery",
+      "title": "Series C Announcing our $400M fundraise",
+      "published_on": "2026-07-14",
+      "excerpt": "Chai: $400 million at a $3.8 billion valuation, from Index Ventures, Kleiner Perkins, Sequoia Capital, Dimension, and others.",
+      "body_sha256": "abb243c4bb9222bcecae85716cc209678c7bfcbe4a10df811696a3a3e8f18f3f",
+      "observed_at": "2026-12-16T09:11:22.952884+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:11:21 GMT",
+      "is_official": true,
+      "clip_key": "chai-c",
+      "registry_key": "chai-discovery-finance-sweep-20260714",
+      "publication_date_raw": "Jul 14, 2026",
+      "published_at": "2026-07-14T00:00:00+00:00",
+      "publication_date_precision": "day",
+      "http_status": 200,
+      "bytes": 176540,
+      "excerpt_spans": [
+        "Chai: $400 million at a $3.8 billion valuation, from Index Ventures, Kleiner Perkins, Sequoia Capital, Dimension, and others."
+      ],
+      "amount_basis": "round",
+      "interpretation_note": ""
+    },
+    {
+      "company_slug": "chai-discovery",
+      "url": "https://www.chaidiscovery.com/news/series-b",
+      "publisher": "Chai Discovery",
+      "title": "Series B Announcing our $130M fundraise",
+      "published_on": "2025-12-15",
+      "excerpt": "Chai Discovery … we’ve raised a $130M Series B funding round from General Catalyst and Oak HC/FT",
+      "body_sha256": "a58d300758bfafccc8a728f5a3e72c6d0df2543d51dfa6c20c751898818bfaa4",
+      "observed_at": "2026-12-16T09:11:23.188721+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:11:21 GMT",
+      "is_official": true,
+      "clip_key": "chai-b",
+      "registry_key": "chai-discovery-finance-sweep-20251215",
+      "publication_date_raw": "Dec 15, 2025",
+      "published_at": "2025-12-15T00:00:00+00:00",
+      "publication_date_precision": "day",
+      "http_status": 200,
+      "bytes": 178393,
+      "excerpt_spans": [
+        "Chai Discovery",
+        "we’ve raised a $130M Series B funding round from General Catalyst and Oak HC/FT"
+      ],
+      "amount_basis": "round",
+      "interpretation_note": ""
+    },
+    {
+      "company_slug": "mindrank",
+      "url": "https://eu.36kr.com/zh/p/3885479689465858",
+      "publisher": "36氪",
+      "title": "「德睿智药」获5200万美元B轮融资，AI设计的减肥药已进入3期临床｜36氪首发",
+      "published_on": "2026-07-08",
+      "excerpt": "德睿智药近期已完成 5200 万美元B轮融资，投资方包括头部人民币和美元基金，凯乘资本为独家财务顾问。",
+      "body_sha256": "163bf12d5267f8eb662a81c99d907aae9a2fd7aa376f6f607d16889b1490888e",
+      "observed_at": "2026-12-16T09:11:54.001455+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:11:53 GMT",
+      "is_official": false,
+      "clip_key": "mindrank-original",
+      "registry_key": "mindrank-finance-sweep-20260708",
+      "publication_date_raw": "2026-07-08 08:00",
+      "published_at": "2026-07-08T08:00:00+08:00",
+      "publication_date_precision": "minute",
+      "http_status": 200,
+      "bytes": 47389,
+      "excerpt_spans": [
+        "德睿智药近期已完成 5200 万美元B轮融资，投资方包括头部人民币和美元基金，凯乘资本为独家财务顾问。"
+      ],
+      "amount_basis": "round",
+      "interpretation_note": ""
+    },
+    {
+      "company_slug": "lila-sciences",
+      "url": "https://www.lila.ai/news/announcing-the-close-of-our-series-a",
+      "publisher": "Lila Sciences",
+      "title": "Announcing Lila’s $350M Series A and Incredible Partners on Our Mission",
+      "published_on": "2025-10-10",
+      "excerpt": "Lila’s $350M Series A … first close co‑led by Braidwell and Collective Global",
+      "body_sha256": "4be11bfc03c53658fe3d40bb504a59089f3f3a99636a06b45696ad7846149d7a",
+      "observed_at": "2026-12-16T09:11:24.695527+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:11:24 GMT",
+      "is_official": true,
+      "clip_key": "lila",
+      "registry_key": "lila-sciences-finance-sweep-20251010",
+      "publication_date_raw": "October 10, 2025",
+      "published_at": "2025-10-10T00:00:00+00:00",
+      "publication_date_precision": "day",
+      "http_status": 200,
+      "bytes": 90568,
+      "excerpt_spans": [
+        "Lila’s $350M Series A",
+        "first close co‑led by Braidwell and Collective Global"
+      ],
+      "amount_basis": "round",
+      "interpretation_note": ""
+    },
+    {
+      "company_slug": "cradle",
+      "url": "https://www.cradle.bio/blog/series-b",
+      "publisher": "Cradle",
+      "title": "Cradle raises $73M Series B to Put AI-Powered Protein Engineering in Every Lab",
+      "published_on": "2024-11-26",
+      "excerpt": "Cradle … We raised $73 million in Series B funding led by IVP",
+      "body_sha256": "dde3f9c9ebe1beb626e07c4cb1d709df28ad6d135f658739ae0d19aab9c8cbcb",
+      "observed_at": "2026-12-16T09:11:24.540295+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:11:23 GMT",
+      "is_official": true,
+      "clip_key": "cradle",
+      "registry_key": "cradle-finance-sweep-20241126",
+      "publication_date_raw": "November 26, 2024",
+      "published_at": "2024-11-26T00:00:00+00:00",
+      "publication_date_precision": "day",
+      "http_status": 200,
+      "bytes": 494598,
+      "excerpt_spans": [
+        "Cradle",
+        "We raised $73 million in Series B funding led by IVP"
+      ],
+      "amount_basis": "round",
+      "interpretation_note": ""
+    },
+    {
+      "company_slug": "profluent",
+      "url": "https://bio.bakarlabs.org/profluent-raises-106m-to-scale-frontier-ai-models-for-programmable-biology/",
+      "publisher": "Bakar Bio Labs（转载公司新闻稿）",
+      "title": "Profluent Raises $106M to Scale Frontier AI Models for Programmable Biology",
+      "published_on": "2025-11-19",
+      "excerpt": "Profluent, … announced a $106 million financing co-led by Altimeter Capital and Bezos Expeditions",
+      "body_sha256": "df93b7c2e31c8cd3904acea6aef7dc733f84f95464a0acf0a42320109e91a82d",
+      "observed_at": "2026-12-16T09:12:50.845587+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:12:50 GMT",
+      "is_official": false,
+      "clip_key": "profluent-bakar",
+      "registry_key": "profluent-finance-sweep-20251119",
+      "publication_date_raw": "Nov 19, 2025",
+      "published_at": "2025-11-19T00:00:00+00:00",
+      "publication_date_precision": "day",
+      "http_status": 200,
+      "bytes": 191250,
+      "excerpt_spans": [
+        "Profluent,",
+        "announced a $106 million financing co-led by Altimeter Capital and Bezos Expeditions"
+      ],
+      "amount_basis": "round",
+      "interpretation_note": ""
+    },
+    {
+      "company_slug": "insilico-medicine",
+      "url": "https://www.prnewswire.com/news-releases/insilico-medicine-secures-110-million-series-e-financing-to-advance-ai-driven-drug-discovery-innovation-302401040.html",
+      "publisher": "PR Newswire（Insilico Medicine发布）",
+      "title": "Insilico Medicine Secures $110 Million Series E Financing to Advance AI-Driven Drug Discovery Innovation",
+      "published_on": "2025-03-13",
+      "excerpt": "Insilico Medicine … secured a $110 million Series E financing led by a private equity fund of Value Partners Group",
+      "body_sha256": "6a6ad49e4e0cb46e488610f08bfdd47e10a23ac9a4c96d940a919c264d5a8e81",
+      "observed_at": "2026-12-16T09:12:38.925174+00:00",
+      "http_date": "Wed, 16 Dec 2026 09:12:38 GMT",
+      "is_official": false,
+      "clip_key": "insilico",
+      "registry_key": "insilico-medicine-finance-sweep-20250313",
+      "publication_date_raw": "Mar 13, 2025, 09:00 ET",
+      "published_at": "2025-03-13T09:00:00-04:00",
+      "publication_date_precision": "minute",
+      "http_status": 200,
+      "bytes": 183967,
+      "excerpt_spans": [
+        "Insilico Medicine",
+        "secured a $110 million Series E financing led by a private equity fund of Value Partners Group"
+      ],
+      "amount_basis": "round",
+      "interpretation_note": ""
+    }
+  ]
+}

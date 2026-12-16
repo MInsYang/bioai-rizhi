@@ -141,7 +141,7 @@ function isAcademicSQL(alias='r') {
   return `(jsonb_typeof(${alias}.raw_payload->'academic')='object' OR ${alias}.source_type IN ('academic_api','preprint_api') OR ${alias}.registry_key IN ('pubmed-eutils','biorxiv','medrxiv','europe-pmc','crossref'))`;
 }
 // A funding label alone is not evidence of a financing transaction.
-export const FUNDING_TITLE_PATTERN = '(完成|获得|获|宣布|筹集|募资).{0,55}(融资|融資|战略投资|股权投资|投資|资本投资)|融资.{0,24}(完成|落地)|(^|[^a-z])(pre[ -]?[a-c]|series[[:space:]]+[a-h])([0-9+ -]|$|轮).{0,30}(资金|融资|融資|轮|investment|financing|funding|round)|(^|[^a-z])(raises?|raised|secures?|secured)[[:space:]].{0,45}([$€£0-9]|million|billion|funding|financing)|(^|[^a-z])ipo([^a-z]|$)|(investment|funding|financing)[[:space:]]+round|(closes?|closed|completes?|announces?|announced|secures?|secured).{0,65}(financing|funding|strategic investment|series[[:space:]]+[a-h]([^a-z]|$))|initial[[:space:]]+public[[:space:]]+offering|超亿元.{0,20}融资';
+export const FUNDING_TITLE_PATTERN = '(完成|获得|获|宣布|筹集|募资).{0,55}(融资|融資|战略投资|股权投资|投資|资本投资)|融资.{0,24}(完成|落地)|(^|[^a-z])(pre[ -]?[a-c]|series[[:space:]]+[a-h])([0-9+ -]|$|轮).{0,30}(资金|融资|融資|轮|investment|financing|funding|round)|(^|[^a-z])(raises?|raised|secures?|secured)[[:space:]].{0,45}([$€£0-9]|million|billion|funding|financing)|(^|[^a-z])ipo([^a-z]|$)|(investment|funding|financing)[[:space:]]+round|(closes?|closed|completes?|announces?|announced|secures?|secured).{0,65}(financing|funding|strategic investment|series[[:space:]]+[a-h]([^a-z]|$))|initial[[:space:]]+public[[:space:]]+offering|超亿元.{0,20}融资|(^|[^a-z])announcing[[:space:]].{0,42}[$€£][0-9][0-9.,]*[[:space:]]*(m|b|million|billion)[[:space:]]+(fundraise|series[[:space:]]+[a-h])([^a-z]|$)';
 export const FUNDING_NOISE_PATTERN = '投资者关系|投资者会议|投资者交流|投融资论坛|投资论坛|融资峰会|investor[[:space:]]+relations|conference|capital[[:space:]]+expenditure|研发(投资|投入)|研發(投資|投入)|授信|credit[[:space:]]+(facility|line)|(?:research|development)[[:space:]]+(?:grants?|awards?)|research[[:space:]]+and[[:space:]]+development[[:space:]]+investment';
 // Expand financing searches only through the record's directly linked company.
 // Seed aliases and parent/related companies do not establish a confirmed identity.
@@ -204,10 +204,19 @@ const EVENT_FIELDS = `e.*,COALESCE(e.occurred_at,e.published_at) AS display_date
  COALESCE((SELECT jsonb_agg(jsonb_build_object('id',c.id,'slug',c.slug,'track',c.track,'name',COALESCE(NULLIF(c.name_zh,''),c.name_en)))
  FROM event_entities ee JOIN companies c ON c.id=ee.entity_id WHERE ee.event_id=e.id AND ee.entity_type='company'),'[]') AS companies,
  COALESCE((SELECT jsonb_agg(DISTINCT v.academic) FROM public_evidence v WHERE v.event_id=e.id AND v.academic IS NOT NULL),'[]') AS academic`;
+// Compute public source topics once per query. A correlated public_records
+// scan would otherwise re-deduplicate the entire article archive for each row.
+const DIRECTORY_TOPICS = `WITH record_topics AS MATERIALIZED (
+  SELECT DISTINCT pr.company_id, rt.id FROM public_records pr
+  CROSS JOIN LATERAL jsonb_array_elements_text(CASE WHEN jsonb_typeof(pr.raw_payload->'classification'->'topic_ids')='array' THEN pr.raw_payload->'classification'->'topic_ids' ELSE '[]'::jsonb END) rt(id)
+  WHERE pr.company_id IS NOT NULL
+) `;
 function companyTopics(alias, parameter) {
-  return `COALESCE((SELECT jsonb_agg(DISTINCT ti.id ORDER BY ti.id) FROM public_records pr
-    CROSS JOIN LATERAL jsonb_array_elements_text(CASE WHEN jsonb_typeof(pr.raw_payload->'classification'->'topic_ids')='array' THEN pr.raw_payload->'classification'->'topic_ids' ELSE '[]'::jsonb END) ti(id)
-    WHERE pr.company_id=${alias}.id AND ti.id=ANY(${parameter}::text[])),'[]')`;
+  return `COALESCE((SELECT jsonb_agg(ti.id ORDER BY ti.id) FROM (
+    SELECT rt.id FROM record_topics rt WHERE rt.company_id=${alias}.id
+    UNION
+    SELECT dt.id FROM jsonb_array_elements_text(CASE WHEN jsonb_typeof(${alias}.seed_payload->'directory_topic_ids')='array' THEN ${alias}.seed_payload->'directory_topic_ids' ELSE '[]'::jsonb END) dt(id)
+    ) ti WHERE ti.id=ANY(${parameter}::text[])),'[]'::jsonb)`;
 }
 async function first(sql, query, args = []) { return (await sql.query(query, args))[0]; }
 const count = rows => Number(rows[0]?.n || 0);
@@ -246,19 +255,20 @@ export async function apiRead(path, input, sql) {
     const c = conditions();
     if (!boolean(params, 'history', false)) c.clauses.push("c.include_in_company_wall AND c.status='active'");
     const q = params.get('q') || '';
-    if (q) c.clauses.push(`(c.name_zh ILIKE ${c.p('%' + q + '%')} OR c.name_en ILIKE ${c.p('%' + q + '%')} OR EXISTS(SELECT 1 FROM company_aliases a WHERE a.company_id=c.id AND a.alias ILIKE ${c.p('%' + q + '%')}))`);
+    if (q) c.clauses.push(`(c.name_zh ILIKE ${c.p('%' + q + '%')} OR c.name_en ILIKE ${c.p('%' + q + '%')} OR EXISTS(SELECT 1 FROM company_aliases a WHERE a.company_id=c.id AND a.alias ILIKE ${c.p('%' + q + '%')}) OR EXISTS(SELECT 1 FROM jsonb_array_elements_text(CASE WHEN jsonb_typeof(c.focus)='array' THEN c.focus ELSE '[]'::jsonb END) f(value) WHERE f.value ILIKE ${c.p('%' + q + '%')}))`);
     if (params.get('track')) c.clauses.push(`c.track=${c.p(params.get('track'))}`);
     if (params.get('region_group')) c.clauses.push('(' + regionClause(params.get('region_group')) + ')');
     if (params.get('region')) c.clauses.push(`c.region ILIKE ${c.p('%' + params.get('region') + '%')}`);
     const topic = params.get('topic') || params.get('topic_id');
     if (topic) {
       if (!TOPICS.some(item => item.id === topic)) fail(422, '未知主题');
-      c.clauses.push(`EXISTS(SELECT 1 FROM public_records pr WHERE pr.company_id=c.id AND COALESCE(pr.raw_payload->'classification'->'topic_ids','[]'::jsonb) ? ${c.p(topic)})`);
+      const allowedTopics = c.p(TOPICS.map(item => item.id));
+      c.clauses.push(`${companyTopics('c', allowedTopics)} ? ${c.p(topic)}`);
     }
     const limit = integer(params, 'limit', 150, 1, 200), offset = integer(params, 'offset', 0, 0);
     const [total, rows] = await Promise.all([
-      sql.query('SELECT count(*) n FROM companies c WHERE ' + c.where, c.args),
-      sql.query(`SELECT c.id,c.slug,c.name_zh,c.name_en,c.track,c.region,c.focus,c.official_website,c.status,c.priority,${companyTopics('c', '$' + (c.args.length + 4))} AS topic_ids,
+      sql.query((topic ? DIRECTORY_TOPICS : '') + 'SELECT count(*) n FROM companies c WHERE ' + c.where, c.args),
+      sql.query(DIRECTORY_TOPICS + `SELECT c.id,c.slug,c.name_zh,c.name_en,c.track,c.region,c.focus,c.official_website,c.status,c.priority,${companyTopics('c', '$' + (c.args.length + 4))} AS topic_ids,
        (SELECT count(DISTINCT e.id) FROM public_events e JOIN event_entities ee ON ee.event_id=e.id WHERE ee.entity_id=c.id AND ee.entity_type='company' AND e.review_status='approved' AND COALESCE(e.occurred_at,e.published_at)>=now()-interval '30 days') AS events_30d,
        (SELECT e.title FROM public_events e JOIN event_entities ee ON ee.event_id=e.id WHERE ee.entity_id=c.id AND ee.entity_type='company' AND e.review_status='approved' ORDER BY COALESCE(e.occurred_at,e.published_at) DESC NULLS LAST LIMIT 1) AS latest_event
        FROM companies c WHERE ${c.where} ORDER BY CASE WHEN c.region LIKE $${c.args.length + 1} THEN 0 ELSE 1 END,c.name_en LIMIT $${c.args.length + 2} OFFSET $${c.args.length + 3}`, [...c.args, '中国%', limit, offset, TOPICS.map(item => item.id)]),
@@ -274,7 +284,7 @@ export async function apiRead(path, input, sql) {
   }
   const companyMatch = path.match(/^\/api\/companies\/([^/]+)$/);
   if (companyMatch) {
-    const row = await first(sql, `SELECT c.*,${companyTopics('c', '$2')} AS topic_ids FROM companies c WHERE c.slug=$1`, [decodeURIComponent(companyMatch[1]), TOPICS.map(item => item.id)]);
+    const row = await first(sql, DIRECTORY_TOPICS + `SELECT c.*,${companyTopics('c', '$2')} AS topic_ids FROM companies c WHERE c.slug=$1`, [decodeURIComponent(companyMatch[1]), TOPICS.map(item => item.id)]);
     if (!row) fail(404, 'Company not found');
     delete row.seed_payload;
     [row.alias_records, row.identity_links, row.sources, row.events, row.relations] = await Promise.all([

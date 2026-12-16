@@ -113,6 +113,10 @@ test('PostgreSQL funding search resolves Chinese brand, English brand and legal 
     expected.push(await insert(source, '百曜科技获数千万战略投资，加速AI虚拟细胞产业落地', '2026-09-20'));
     expected.push(await insert(source, '百曜科技完成数千万元新一轮融资', '2026-06-10'));
     expected.push(await insert(source, 'Vitaura raises $20 million for AI drug discovery'));
+    expected.push(await insert(source, 'Series C Announcing our $400M fundraise'));
+    expected.push(await insert(source, 'Announcing Lila’s $350M Series A and Incredible Partners on Our Mission'));
+    await insert(source, 'Announcing our $300M research campus');
+    await insert(source, 'Announcing $8M fundraising conference');
     await insert(source, 'New laboratory product announcement');
     await insert(source, 'Hidden company raises $50 million', '2026-12-14', { ...body, classification: { in_scope: false } });
     await insert(source, 'Routine investor relations financing conference');

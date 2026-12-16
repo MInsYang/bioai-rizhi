@@ -22,12 +22,32 @@ def admin(request:Request):
 def health():
     with connection() as conn:return {'database':conn.execute('SELECT 1 AS ok').fetchone()['ok'],'version':'2.0.0'}
 
+DIRECTORY_TOPIC_IDS=('virtual-cell','organoid','virtual-embryo','virtual-organ','drug-discovery')
+
+# One public-view deduplication per statement, independent of directory size.
+DIRECTORY_TOPICS_CTE = """WITH record_topics AS MATERIALIZED (
+  SELECT DISTINCT pr.company_id, rt.id FROM public_records pr
+  CROSS JOIN LATERAL jsonb_array_elements_text(CASE WHEN jsonb_typeof(pr.raw_payload->'classification'->'topic_ids')='array' THEN pr.raw_payload->'classification'->'topic_ids' ELSE '[]'::jsonb END) rt(id)
+  WHERE pr.company_id IS NOT NULL
+) """
+
+
+def company_topics_sql(alias='c'):
+    allowed=','.join("'"+topic+"'" for topic in DIRECTORY_TOPIC_IDS)
+    return f"""COALESCE((SELECT jsonb_agg(ti.id ORDER BY ti.id) FROM (
+      SELECT rt.id FROM record_topics rt WHERE rt.company_id={alias}.id
+      UNION
+      SELECT dt.id FROM jsonb_array_elements_text(CASE WHEN jsonb_typeof({alias}.seed_payload->'directory_topic_ids')='array' THEN {alias}.seed_payload->'directory_topic_ids' ELSE '[]'::jsonb END) dt(id)
+      ) ti WHERE ti.id IN ({allowed})),'[]'::jsonb)"""
+
 @app.get('/api/companies')
-def companies(q:str='',track:str='',region:str='',region_group:str='',history:bool=False,limit:int=Query(150,ge=1,le=200),offset:int=Query(0,ge=0)):
+def companies(q:str='',track:str='',region:str='',region_group:str='',history:bool=False,limit:int=Query(150,ge=1,le=200),offset:int=Query(0,ge=0),topic:str='',topic_id:str=''):
     conditions=[];params=[]
+    selected_topic=topic or topic_id
+    if selected_topic and selected_topic not in DIRECTORY_TOPIC_IDS:raise HTTPException(422,'未知主题')
     if not history:conditions.append("c.include_in_company_wall AND c.status='active'")
     if q:
-        conditions.append('(c.name_zh ILIKE %s OR c.name_en ILIKE %s OR EXISTS(SELECT 1 FROM company_aliases a WHERE a.company_id=c.id AND a.alias ILIKE %s))');params.extend(['%'+q+'%']*3)
+        conditions.append("(c.name_zh ILIKE %s OR c.name_en ILIKE %s OR EXISTS(SELECT 1 FROM company_aliases a WHERE a.company_id=c.id AND a.alias ILIKE %s) OR EXISTS(SELECT 1 FROM jsonb_array_elements_text(CASE WHEN jsonb_typeof(c.focus)='array' THEN c.focus ELSE '[]'::jsonb END) f(value) WHERE f.value ILIKE %s))");params.extend(['%'+q+'%']*4)
     if track:conditions.append('c.track=%s');params.append(track)
     if region_group:
         from .public_api import region_clause
@@ -35,10 +55,11 @@ def companies(q:str='',track:str='',region:str='',region_group:str='',history:bo
         if not clause:raise HTTPException(422,'未知地区分类')
         conditions.append('('+clause+')')
     if region:conditions.append('c.region ILIKE %s');params.append('%'+region+'%')
+    if selected_topic:conditions.append(company_topics_sql()+' ? %s');params.append(selected_topic)
     where=' AND '.join(conditions) or 'true'
     with connection() as conn:
-        total=conn.execute('SELECT count(*) n FROM companies c WHERE '+where,params).fetchone()['n']
-        rows=conn.execute('''SELECT c.id,c.slug,c.name_zh,c.name_en,c.track,c.region,c.focus,c.official_website,c.status,c.priority,
+        total=conn.execute((DIRECTORY_TOPICS_CTE if selected_topic else '')+'SELECT count(*) n FROM companies c WHERE '+where,params).fetchone()['n']
+        rows=conn.execute(DIRECTORY_TOPICS_CTE+'''SELECT c.id,c.slug,c.name_zh,c.name_en,c.track,c.region,c.focus,c.official_website,c.status,c.priority,'''+company_topics_sql()+''' AS topic_ids,
           (SELECT count(DISTINCT e.id) FROM public_events e JOIN event_entities ee ON ee.event_id=e.id WHERE ee.entity_id=c.id AND ee.entity_type='company' AND e.review_status='approved' AND COALESCE(e.occurred_at,e.published_at)>=now()-interval '30 days') AS events_30d,
           (SELECT e.title FROM public_events e JOIN event_entities ee ON ee.event_id=e.id WHERE ee.entity_id=c.id AND ee.entity_type='company' AND e.review_status='approved' ORDER BY COALESCE(e.occurred_at,e.published_at) DESC NULLS LAST LIMIT 1) AS latest_event
           FROM companies c WHERE '''+where+' ORDER BY CASE WHEN c.region LIKE %s THEN 0 ELSE 1 END,c.name_en LIMIT %s OFFSET %s',params+['中国%',limit,offset]).fetchall()
@@ -51,7 +72,7 @@ def identity(name:str=Query(min_length=1,max_length=200)):
 @app.get('/api/companies/{slug}')
 def company(slug:str):
     with connection() as conn:
-        c=conn.execute('SELECT * FROM companies WHERE slug=%s',(slug,)).fetchone()
+        c=conn.execute(DIRECTORY_TOPICS_CTE+'SELECT c.*,'+company_topics_sql()+' AS topic_ids FROM companies c WHERE c.slug=%s',(slug,)).fetchone()
         if not c:raise HTTPException(404,'Company not found')
         c.pop('seed_payload',None)
         c['alias_records']=conn.execute('SELECT alias,alias_type,verification_status,valid_from,valid_to FROM company_aliases WHERE company_id=%s',(c['id'],)).fetchall()

@@ -21,7 +21,7 @@ test('identity normalization preserves NFKC, Unicode casefold and ambiguity look
 });
 
 test('parameter validation and admin authentication occur before database access', async () => {
-  for (const path of ['/api/events?start=2026-10-10&end=2026-10-01', '/api/events?start=2026-02-30', '/api/records?limit=101', '/api/records?topic=unknown', '/api/records?focused=maybe', '/api/records?journal_tier=top99', '/api/companies?region_group=unknown']) {
+  for (const path of ['/api/events?start=2026-10-10&end=2026-10-01', '/api/events?start=2026-02-30', '/api/records?limit=101', '/api/records?topic=unknown', '/api/records?focused=maybe', '/api/records?journal_tier=top99', '/api/companies?region_group=unknown', '/api/companies?topic=unknown', '/api/companies?topic_id=unknown']) {
     assert.equal((await handleApi(req(path), env, noDatabase)).status, 422, path);
   }
   assert.equal((await handleApi(req('/api/admin/jobs'), env, noDatabase)).status, 401);
@@ -308,6 +308,47 @@ test('PostgreSQL public views, publication transactions and source revocation', 
       assert.equal((await apiRead('/api/companies', { history: true }, sql)).total, 3);
       assert.equal((await apiRead('/api/companies', { region_group: 'global' }, sql)).total, 1);
       assert.equal((await apiRead('/api/companies', { region_group: 'cross', history: true }, sql)).total, 1);
+    });
+
+    await t.test('company directory topics union verified website areas with public source topics safely', async () => {
+      const companyId=crypto.randomUUID(),slug='directory-topics-fixture';
+      await sql.query("INSERT INTO companies(id,slug,name_zh,name_en,track,region,priority,focus,notes,official_website,seed_payload) VALUES($1,$2,'主题测试','','生物医药','美国','P0',$3::jsonb,$4,'https://directory-topics.example/',$5::jsonb)",
+        [companyId,slug,JSON.stringify(['DIRECTORY_FOCUS_NEEDLE']),'Official notes <script>fixture</script>',JSON.stringify({directory_topic_ids:['organoid','organoid','unknown',42,{}]})]);
+      try {
+        const visible=await fixture({companyId,academic:null,classification:{topic_ids:['virtual-cell','unknown']}});
+        await fixture({companyId,academic:null,verified:false,classification:{topic_ids:['virtual-organ']}});
+        await fixture({companyId,academic:null,classification:{topic_ids:{'drug-discovery':true}}});
+        const detail=await apiRead('/api/companies/'+slug,{},sql);
+        assert.deepEqual(detail.topic_ids,['organoid','virtual-cell']);
+        assert.equal(detail.notes,'Official notes <script>fixture</script>');
+        assert.equal(detail.official_website,'https://directory-topics.example/');
+        assert.equal(Object.hasOwn(detail,'seed_payload'),false);
+        for(const topic of ['organoid','virtual-cell']) {
+          const listed=await apiRead('/api/companies',{q:'DIRECTORY_FOCUS_NEEDLE',topic},sql);
+          assert.equal(listed.total,1);assert.equal(listed.items[0].slug,slug);
+          assert.deepEqual(listed.items[0].topic_ids,detail.topic_ids);
+        }
+        assert.equal((await apiRead('/api/companies',{q:'DIRECTORY_FOCUS_NEEDLE',topic_id:'organoid'},sql)).total,1);
+        assert.equal((await apiRead('/api/companies',{q:'DIRECTORY_FOCUS_NEEDLE',topic:'virtual-organ'},sql)).total,0);
+        assert.equal((await apiRead('/api/companies',{q:'DIRECTORY_FOCUS_NEEDLE',topic:'drug-discovery'},sql)).total,0);
+        for(const invalid of ['organoid',{'organoid':true},null,42,true]) {
+          await sql.query('UPDATE companies SET seed_payload=$1::jsonb WHERE id=$2',[JSON.stringify({directory_topic_ids:invalid}),companyId]);
+          assert.deepEqual((await apiRead('/api/companies/'+slug,{},sql)).topic_ids,['virtual-cell']);
+          assert.equal((await apiRead('/api/companies',{q:'DIRECTORY_FOCUS_NEEDLE',topic:'organoid'},sql)).total,0);
+        }
+        const whitelist=['drug-discovery','organoid','virtual-cell','virtual-embryo','virtual-organ'];
+        await sql.query('UPDATE companies SET seed_payload=$1::jsonb WHERE id=$2',[JSON.stringify({directory_topic_ids:[...whitelist,'unknown',null]}),companyId]);
+        assert.deepEqual((await apiRead('/api/companies/'+slug,{},sql)).topic_ids,whitelist);
+        await sql.query("UPDATE sources SET verified=false,verification_status='rejected' WHERE id=$1",[visible.sid]);
+        await sql.query('UPDATE companies SET seed_payload=$1::jsonb WHERE id=$2',[JSON.stringify({directory_topic_ids:['organoid']}),companyId]);
+        assert.deepEqual((await apiRead('/api/companies/'+slug,{},sql)).topic_ids,['organoid']);
+        await sql.query('UPDATE companies SET focus=$1::jsonb WHERE id=$2',[JSON.stringify('DIRECTORY_FOCUS_NEEDLE'),companyId]);
+        assert.equal((await apiRead('/api/companies',{q:'DIRECTORY_FOCUS_NEEDLE'},sql)).total,0);
+      } finally {
+        await sql.query('DELETE FROM raw_items WHERE source_id IN (SELECT id FROM sources WHERE company_id=$1)',[companyId]);
+        await sql.query('DELETE FROM sources WHERE company_id=$1',[companyId]);
+        await sql.query('DELETE FROM companies WHERE id=$1',[companyId]);
+      }
     });
 
     await t.test('hourly heartbeat records zero-job success and exposes latest failure without private diagnostics', async () => {
