@@ -8,8 +8,15 @@
 - [x] 按[生鹜医药供稿](https://www.prnewswire.com/news-releases/biowings-therapeutics-raises-over-rmb-100-million-in-seed-financing-to-develop-better-medicines-through-ai-protein-engineering-302971322.html)及 [Terray 官网公告](https://www.terraytx.ai/news/terray-series-c-157million/)补入两笔融资和 17 条具名投资关系。公开接口共 33 组、200 条。两篇公告只按单篇短摘录接纳，未开启自动轮询。保留[核对清单](docs/bootstrap/bioai_funding_refresh_20261225_v1.json)与原始内容校验值，完整离线证据不随公开代码分发。
 - [x] 天鹜科技三个已审核官网栏目标题改为 h2，原域名、路径、目录采集范围不变。运行 scripts/refresh_matwings_titles.py 的 refresh(conn) 后，Cloudflare 三个任务均成功，共新增 8 条无正文的目录记录。原始种子保持校验值，重建时先激活栏目，再在同一来源合同上重放标题规则更新。
 - [x] 迁移 019 将 Crossref、Recursion、Isomorphic Labs、Owkin 与百曜科技的多页扫描改为每 3 小时。每小时派发、PubMed 与 Europe PMC 原有频率保持不变。
-- [ ] 观察完整 UTC 日的 Cloudflare Queues 实际用量、失败与重试，核对北京时间 07 时的派发。按 48 小时样本估算日均约 8,282 次操作，未计入其他项目和额外重试。
-- [ ] 11:25（北京时间）检查仍有 5 个来源告警。BioNTech 一栏、Novartis 两栏超过 48 小时未成功，另有 ELIX 与 10x Genomics 最近请求失败。核对公开替代入口及恢复情况，保留访问限制。
+- [x] 头版使用第二张蓝色抽象丝带图，手机与桌面均保留纯文字开关。旧细胞图从正式站资源中排除。
+- [x] 11:55（北京时间）六个 Cloudflare 任务首次执行均成功，五处告警分别修复或改接免费公开来源。权限受限的原栏目在替代来源成功入库后暂停，保留历史条目、失败次数及 403 标记。
+  - 诺华接入[官方全球公告](https://www.feeds.novartis.com/)（每 3 小时）及 [SEC 发行人披露](https://data.sec.gov/submissions/CIK0001114448.json)（每 6 小时），各入库 8 条标题和链接。原新闻室、投资者栏目仍受限。全球公告原始链接指向发布方的 XML。
+  - BioNTech 接入 [SEC 发行人披露](https://data.sec.gov/submissions/CIK0001776985.json)（每 6 小时）和 [ClinicalTrials.gov](https://clinicaltrials.gov/data-api/how-download-study-records)（每日），取得 8 条披露及 8 条牵头机构精确为 BioNTech SE 的登记快照。快照归公司页，不计作新闻或临床结论。原博客及投资者 RSS 仍受限，未取得博客全文。
+  - Elix 每日检查 [kMoL 发布清单](https://github.com/elix-tech/kmol/releases.atom)，8 个最近版本链接与已核实的版本相同，未重复录入。链接变化或 Atom 不可用时回查官方 REST，未核实的新版本不使用编辑时间填充发布日期。
+  - [万乘基因 TENK Genomics](https://www.10kgenomics.com/article.html) 原栏目仍每小时采集，超时上限由 15 秒调整为 35 秒。此次返回 200，解析 8 个条目，未新增记录。该域名属于 TENK，10x Genomics 是另一家公司。
+  - [配置清单](docs/bootstrap/bioai_source_recovery_20261225_v1.json)和[安装脚本](scripts/recover_sources_dec25.py)用于已装基础公司、软件版本及官网栏目的库。部署 Worker 后，在独立事务调用 `install(c)`，完成派发并核验公开记录后再在新事务中调用 `pause_replaced(c)`。恢复原栏目须先确认访问恢复，按审计日志还原调度配置，保留已有数据与失败日志。
+- [ ] 对照 [Cloudflare Queues 免费额度](https://developers.cloudflare.com/queues/platform/pricing/)检查完整 UTC 日的实际操作数、积压、重试、北京时间 07:07 派发与 08:00 日报。12 月 24 日实际操作数 10,407。12 月 25 日北京时间约 11:15 切换五个多页来源的频率，当日数据含调整前时段。持续留意万乘基因的间歇超时及 ELIX 发布变更时的 REST 限流。
+- [ ] 诺华原新闻室及投资者栏目、BioNTech 原博客恢复公开访问后再核对跨源去重。监管、公告与试验登记的覆盖范围不同，仍缺博客和部分投资者材料。
 
 ## 2026-12-16 公司与融资
 

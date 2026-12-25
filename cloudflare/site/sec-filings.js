@@ -1,8 +1,9 @@
+import recovery from '../../docs/bootstrap/bioai_source_recovery_20261225_v1.json' with {type:'json'};
 // Public filings only. Never infer funding, clinical results or a partnership
 // from a form code. The company-keyed list pins the issuer, not a name search.
 import registry from '../../docs/bootstrap/bioai_sec_issuers_v1.json' with {type:'json'};
 export const SEC_VERSION='sec-submissions-2026-12-v1';
-const issuers=new Map(registry.issuers.map(r=>['sec-'+r.company_slug,r]));
+const issuers=new Map([...registry.issuers,...recovery.issuers].map(r=>['sec-'+r.company_slug,r]));
 const reject=msg=>{throw Object.assign(new Error(msg),{permanent:true});};
 const forms=/^(?:8-K|6-K|10-K|10-Q|20-F|40-F|S-1|F-1|S-3|F-3|S-3ASR|F-3ASR|424B[1-5])(?:\/A)?$/;
 export function filingRows(data,issuer) {

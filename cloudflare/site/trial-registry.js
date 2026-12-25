@@ -1,9 +1,10 @@
+import recovery from '../../docs/bootstrap/bioai_source_recovery_20261225_v1.json' with {type:'json'};
 // A bounded directory snapshot, separate from the news/evidence/academic corpus.
 // Use only the documented v2 public data API, with no contacts or results.
 import spec from '../../docs/bootstrap/bioai_clinical_registry_v1.json' with {type:'json'};
 export const TRIAL_VERSION='clinicaltrials-lead-sponsor-2026-12-v1';
 const api='https://clinicaltrials.gov/api/v2/',hosts=['clinicaltrials.gov'];
-const contracts=new Map(spec.sources.map(s=>[s.registry_key,s]));
+const contracts=new Map([...spec.sources,...recovery.sources.filter(s=>s.source_type==='trial_registry')].map(s=>[s.registry_key,s]));
 const invalid=message=>{throw Object.assign(new Error(message),{permanent:true});};
 function day(s){
   return typeof s==='string' && /^20\d\d-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s)) &&

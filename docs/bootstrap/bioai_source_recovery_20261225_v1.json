@@ -1,0 +1,200 @@
+{
+  "sources": [
+    {
+      "company_slug": "novartis",
+      "registry_key": "sec-novartis",
+      "name": "SEC EDGAR · NVS · NOVARTIS AG",
+      "source_type": "regulatory_filing",
+      "poll_profile": "P1",
+      "adapter": "public_index",
+      "url": "https://data.sec.gov/submissions/CIK0001114448.json",
+      "config": {
+        "company_identity": {
+          "canonical_slug": "novartis",
+          "official_website": "https://www.novartis.com/"
+        },
+        "query_version": "sec-submissions-2026-12-v1",
+        "collection_mode": "index_metadata",
+        "cloud_runtime_enabled": true,
+        "allowed_hosts": [
+          "data.sec.gov"
+        ],
+        "request_interval_seconds": 3,
+        "index_observation": {
+          "url": "https://data.sec.gov/submissions/CIK0001114448.json",
+          "observed_at": "2026-12-25T03:44:15.597909+00:00",
+          "http_status": 200,
+          "body_sha256": "46602b0345af32637c7e97456099b183cf408aae6e241473a45ec673c1afa9a7"
+        },
+        "collection_mode_review": {
+          "index_url": "https://data.sec.gov/submissions/CIK0001114448.json",
+          "validated_index_sha256": "46602b0345af32637c7e97456099b183cf408aae6e241473a45ec673c1afa9a7",
+          "decision": "approved_index_metadata"
+        },
+        "issuer_cik": "0001114448",
+        "issuer_ticker": "NVS",
+        "api_documentation": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+        "content_domain": "industry",
+        "official_index_verified": true
+      }
+    },
+    {
+      "company_slug": "biontech",
+      "registry_key": "sec-biontech",
+      "name": "SEC EDGAR · BNTX · BioNTech SE",
+      "source_type": "regulatory_filing",
+      "poll_profile": "P1",
+      "adapter": "public_index",
+      "url": "https://data.sec.gov/submissions/CIK0001776985.json",
+      "config": {
+        "company_identity": {
+          "canonical_slug": "biontech",
+          "official_website": "https://www.biontech.com/"
+        },
+        "query_version": "sec-submissions-2026-12-v1",
+        "collection_mode": "index_metadata",
+        "cloud_runtime_enabled": true,
+        "allowed_hosts": [
+          "data.sec.gov"
+        ],
+        "request_interval_seconds": 3,
+        "index_observation": {
+          "url": "https://data.sec.gov/submissions/CIK0001776985.json",
+          "observed_at": "2026-12-25T03:44:14.655914+00:00",
+          "http_status": 200,
+          "body_sha256": "e9648d6fb9581a7a1a2d9b42dc23c39c280a4cbfc377afa8ffe222f575b7d961"
+        },
+        "collection_mode_review": {
+          "index_url": "https://data.sec.gov/submissions/CIK0001776985.json",
+          "validated_index_sha256": "e9648d6fb9581a7a1a2d9b42dc23c39c280a4cbfc377afa8ffe222f575b7d961",
+          "decision": "approved_index_metadata"
+        },
+        "issuer_cik": "0001776985",
+        "issuer_ticker": "BNTX",
+        "api_documentation": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+        "content_domain": "industry",
+        "official_index_verified": true
+      }
+    },
+    {
+      "company_slug": "novartis",
+      "registry_key": "novartis-global-hexml",
+      "name": "Novartis · Global Media Releases (XML)",
+      "source_type": "newsroom",
+      "poll_profile": "P0_3H",
+      "adapter": "public_index",
+      "url": "https://www.feeds.novartis.com/media-releases/production/rss_live_2021-06-18-utc.xml",
+      "config": {
+        "company_identity": {
+          "canonical_slug": "novartis",
+          "official_website": "https://www.novartis.com/"
+        },
+        "query_version": "novartis-global-hexml-v1",
+        "collection_mode": "index_metadata",
+        "cloud_runtime_enabled": true,
+        "allowed_hosts": [
+          "www.feeds.novartis.com"
+        ],
+        "request_interval_seconds": 3,
+        "index_observation": {
+          "url": "https://www.feeds.novartis.com/media-releases/production/rss_live_2021-06-18-utc.xml",
+          "observed_at": "2026-12-25T03:43:26.381182+00:00",
+          "http_status": 200,
+          "body_sha256": "181369fb86348144fb6f60c77a09ea277a7ba1b5f7fcc9b83c1d1336cd539e20"
+        },
+        "collection_mode_review": {
+          "index_url": "https://www.feeds.novartis.com/media-releases/production/rss_live_2021-06-18-utc.xml",
+          "validated_index_sha256": "181369fb86348144fb6f60c77a09ea277a7ba1b5f7fcc9b83c1d1336cd539e20",
+          "decision": "approved_index_metadata"
+        },
+        "api_documentation": "https://www.feeds.novartis.com/",
+        "article_hosts": [
+          "rss.globenewswire.com"
+        ],
+        "index_max_articles": 8,
+        "content_domain": "industry",
+        "official_index_verified": true
+      }
+    },
+    {
+      "company_slug": "biontech",
+      "registry_key": "ctgov-biontech",
+      "name": "ClinicalTrials.gov · BioNTech SE",
+      "source_type": "trial_registry",
+      "poll_profile": "P2",
+      "adapter": "public_index",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.spons=%22BioNTech%20SE%22&fields=NCTId%2CBriefTitle%2CLeadSponsorName%2CCollaboratorName%2CLastUpdatePostDate%2CStudyFirstPostDate&pageSize=20&sort=LastUpdatePostDate%3Adesc",
+      "config": {
+        "company_identity": {
+          "canonical_slug": "biontech",
+          "official_website": "https://www.biontech.com/"
+        },
+        "query_version": "clinicaltrials-lead-sponsor-2026-12-v1",
+        "collection_mode": "registry_snapshot",
+        "cloud_runtime_enabled": true,
+        "allowed_hosts": [
+          "clinicaltrials.gov"
+        ],
+        "request_interval_seconds": 3,
+        "index_observation": {
+          "url": "https://clinicaltrials.gov/api/v2/studies?query.spons=%22BioNTech%20SE%22&fields=NCTId%2CBriefTitle%2CLeadSponsorName%2CCollaboratorName%2CLastUpdatePostDate%2CStudyFirstPostDate&pageSize=20&sort=LastUpdatePostDate%3Adesc",
+          "observed_at": "2026-12-25T03:48:22.074242+00:00",
+          "http_status": 200,
+          "body_sha256": "5967e7d27595d3ec7a695cdfe5a68b5d95b43960955a34f75887c009ec8ce3e9",
+          "samples": 20
+        },
+        "collection_mode_review": {
+          "index_url": "https://clinicaltrials.gov/api/v2/studies?query.spons=%22BioNTech%20SE%22&fields=NCTId%2CBriefTitle%2CLeadSponsorName%2CCollaboratorName%2CLastUpdatePostDate%2CStudyFirstPostDate&pageSize=20&sort=LastUpdatePostDate%3Adesc",
+          "validated_index_sha256": "5967e7d27595d3ec7a695cdfe5a68b5d95b43960955a34f75887c009ec8ce3e9",
+          "decision": "approved_registry_snapshot"
+        },
+        "lead_sponsor": "BioNTech SE",
+        "api_documentation": "https://clinicaltrials.gov/data-api/how-download-study-records",
+        "attribution_evidence": "https://clinicaltrials.gov/study/NCT04486378"
+      }
+    }
+  ],
+  "issuers": [
+    {
+      "company_slug": "novartis",
+      "cik": "0001114448",
+      "ticker": "NVS",
+      "issuer": "NOVARTIS AG",
+      "url": "https://data.sec.gov/submissions/CIK0001114448.json"
+    },
+    {
+      "company_slug": "biontech",
+      "cik": "0001776985",
+      "ticker": "BNTX",
+      "issuer": "BioNTech SE",
+      "url": "https://data.sec.gov/submissions/CIK0001776985.json"
+    }
+  ],
+  "replace_after_success": [
+    {
+      "registry_key": "section-novartis-87643f876e",
+      "url": "https://www.novartis.com/news/newsroom",
+      "company_slug": "novartis",
+      "alternative": "novartis-global-hexml"
+    },
+    {
+      "registry_key": "section-novartis-d0124964c6",
+      "url": "https://www.novartis.com/investors",
+      "company_slug": "novartis",
+      "alternative": "sec-novartis"
+    },
+    {
+      "registry_key": "section-biontech-ba69199e13",
+      "url": "https://www.biontech.com/int/en/home/media/blog.html",
+      "company_slug": "biontech",
+      "alternative": "sec-biontech"
+    }
+  ],
+  "release_probe": {
+    "url": "https://github.com/elix-tech/kmol/releases.atom",
+    "repository_id": "419260983",
+    "registry_key": "software-elix",
+    "body_sha256": "5ee93f4b85a0cf3c56c334e53e48d865ce769986f8f43532363c4d1ef3dd562e",
+    "observed_at": "2026-12-25T03:43:11.794949+00:00"
+  }
+}

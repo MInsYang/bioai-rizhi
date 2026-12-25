@@ -1,3 +1,4 @@
+import {novartisIndex,HEX_VERSION} from './novartis-index.js';
 import {softwareReleases,RELEASE_VERSION,PACKAGE_VERSION} from './software-releases.js';
 import {trialRegistry,TRIAL_VERSION} from './trial-registry.js';
 import {filings,SEC_VERSION} from './sec-filings.js';
@@ -39,7 +40,7 @@ async function request(value,hosts,env,headers={},options={}) {
   for (let redirects=0;redirects<4;redirects++) {
     let response;
     try {
-      response=await (env.FETCH||globalThis.fetch)(url.href,{method,...(requestBody===undefined?{}:{body:requestBody}),redirect:'manual',headers:{'User-Agent':'BioAIRegistry/3.0 public-news-metadata',...headers},signal:AbortSignal.timeout(['www.ebi.ac.uk','www.geneplus.cn'].includes(url.hostname)?35000:15000)});
+      response=await (env.FETCH||globalThis.fetch)(url.href,{method,...(requestBody===undefined?{}:{body:requestBody}),redirect:'manual',headers:{'User-Agent':'BioAIRegistry/3.0 public-news-metadata',...headers},signal:AbortSignal.timeout(['www.ebi.ac.uk','www.geneplus.cn','www.10kgenomics.com'].includes(url.hostname)?35000:15000)});
     } catch (error) { throw new IngestionError('Official source transport failed: '+transportCode(error),{permanent:false}); }
     if ([301,302,303,307,308].includes(response.status)) {
       if(options.allow_redirects===false)throw new IngestionError('Official fixed index redirect was refused',{permanent:true,http_status:response.status});
@@ -113,7 +114,7 @@ function pubmedDate(value) {
 async function record(source,fields,payload,state,response) {
   const indexMetadata=payload.content_level==='index_metadata';
   const approvedDirectory=(source.adapter==='public_index' &&
-    [SEC_VERSION,RELEASE_VERSION,PACKAGE_VERSION,'company-json-2026-12-v1'].includes(source.config.query_version)) || source.registry_key==='iambic-official-newsroom' ||
+    [HEX_VERSION,SEC_VERSION,RELEASE_VERSION,PACKAGE_VERSION,'company-json-2026-12-v1'].includes(source.config.query_version)) || source.registry_key==='iambic-official-newsroom' ||
     (source.adapter==='official_html' && source.config.query_version==='section-index-2026-12-v1' && source.registry_key?.startsWith('section-')) ||
     (source.adapter==='rss' && source.config.query_version==='industry-extended-rss-2026-12-v1' &&
      source.config.collection_mode_review?.index_url===source.url && source.config.official_feed_verified===true);
@@ -418,9 +419,14 @@ export async function consume(batch,env,sql) {
         if(history[0])checkpoint={...history[0].checkpoint,resumed_from_job_id:history[0].id};
       }
       const state=initialState(source,checkpoint,env.NOW?.()||Date.now());
+      const knownReleases=sourceId=>sql.query(`SELECT canonical_url FROM public_records
+        WHERE source_id=$1::uuid AND published_at IS NOT NULL AND external_id ~ '^elix-tech/kmol:[0-9]+$'
+          AND raw_payload->>'title_basis'='repository_tag'
+        ORDER BY published_at DESC,canonical_url LIMIT 8`,[sourceId]);
       const adapter={europepmc:europePMC,pubmed,biorxiv:bioRxiv,crossref,rss,
-        public_index:(s,st,e)=>(s.config.query_version===SEC_VERSION?filings:s.config.query_version===TRIAL_VERSION?trialRegistry:
-          [RELEASE_VERSION,PACKAGE_VERSION].includes(s.config.query_version)?softwareReleases:companyJSON)(s,st,e,{request,record}),
+        public_index:(s,st,e)=>(s.config.query_version===HEX_VERSION?novartisIndex:
+          s.config.query_version===SEC_VERSION?filings:s.config.query_version===TRIAL_VERSION?trialRegistry:
+          [RELEASE_VERSION,PACKAGE_VERSION].includes(s.config.query_version)?softwareReleases:companyJSON)(s,st,e,{request,record,knownReleases}),
         official_html:(s,st,e)=>(s.config.query_version===SECTION_QUERY_VERSION?sectionIndex:officialHTML)(s,st,e,{request,record})}[source.adapter];
       if(!adapter)throw new IngestionError('Unsupported cloud adapter',{permanent:true});
       const page=await adapter(source,state,env);
@@ -428,7 +434,8 @@ export async function consume(batch,env,sql) {
         retrieved_total:page.state.retrieved_total,matched_total:page.state.matched_total,bytes_total:page.state.bytes_total,
         rejected_links:page.state.rejected_links||0,query_version:page.state.query_version,
         ...(page.state.collection_mode==='index_metadata'?{collection_mode:'index_metadata',content_level:'index_metadata',
-          fulltext_status:'not_fetched',classification_scope:'title_only',index_url:source.url,
+          fulltext_status:'not_fetched',classification_scope:'title_only',index_url:page.response.url,
+          ...(page.state.release_probe?{release_probe:page.state.release_probe}:{}),
           card_count:page.state.card_count,excluded_pdf_count:page.state.excluded_pdf_count}:{})};
       if(source.source_type==='trial_registry' && page.state.registry) {
         metrics.registry=page.state.registry;
