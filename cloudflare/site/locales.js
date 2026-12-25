@@ -11,6 +11,7 @@ export const organizationName = language => language === 'en' ? 'Wenxiang' : lan
 // titles, abstracts, event summaries, evidence, names or unknown data through it.
 export const EN_COPY = Object.freeze({
   ...GUIDE_EN_COPY,
+  '本期新增的 {count} 条公开记录均为目录，仅含标题和链接。日报只收录有正文或摘要的相关内容。': 'All {count} new public entries were title-only listings. The digest requires relevant source text or an abstract.',
   '收录记录': 'Indexed records',
   "官方目录信息，正文未采集": "Official index metadata; full text not collected",
   "仅收录官方列表中的标题、发布日期与原始链接；未采集摘要或正文。": "Only the title, publication date, and original link from the official index are stored. No abstract or full text has been collected.",

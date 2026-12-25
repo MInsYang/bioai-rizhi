@@ -71,7 +71,7 @@ test('selected scholarly pages drop a general AI policy article with incidental 
   const sql=mockSQL(s),m=msg();await consume({messages:[m]},envFor(JSON.stringify({hitCount:2,resultList:{result:[policy,protein]}})),sql);
   const finish=callOf(sql,'ingestion_finish'),rows=JSON.parse(finish.params[2]);assert.equal(rows.length,1);
   assert.equal(rows[0].title,protein.title);assert.equal(rows[0].raw_payload.classification.in_scope,true);
-  assert.equal(rows[0].raw_payload.classification.policy_version,'biomedical-focus-2026-10-v3');
+  assert.equal(rows[0].raw_payload.classification.policy_version,'biomedical-focus-2026-12-v4');
   assert.equal(JSON.parse(finish.params[4]).retrieved_total,2);
 });
 test('one bounded Europe PMC page checkpoints before sending continuation',async()=>{

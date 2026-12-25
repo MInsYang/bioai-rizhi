@@ -1,6 +1,7 @@
 // Static Traditional Chinese translations of authored site copy only.
 // Source text is never passed through this dictionary. No runtime transliterator.
 export const TRADITIONAL_COPY = Object.freeze({
+  "本期新增的 {count} 条公开记录均为目录，仅含标题和链接。日报只收录有正文或摘要的相关内容。": "本期新增的 {count} 條公開記錄均為目錄，僅含標題和連結。日報只收錄有正文或摘要的相關內容。",
   '收录记录': '收錄記錄',
   "官方目录信息，正文未采集": "官方目錄資訊，正文未採集",
   "仅收录官方列表中的标题、发布日期与原始链接；未采集摘要或正文。": "僅收錄官方列表中的標題、發布日期與原始連結；未採集摘要或正文。",

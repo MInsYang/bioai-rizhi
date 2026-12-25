@@ -3,7 +3,7 @@ import {EUROPE_PMC_JOURNAL_QUERY,PUBMED_JOURNAL_QUERY} from './journals.js';
 // Topic labels describe article content, never legal ownership or a company's capabilities.
 export const QUERY_VERSION = 'focus-2026-10-v2';
 // Classification changes do not invalidate an in-flight retrieval checkpoint.
-export const CLASSIFICATION_POLICY_VERSION = 'biomedical-focus-2026-10-v3';
+export const CLASSIFICATION_POLICY_VERSION = 'biomedical-focus-2026-12-v4';
 export const TOPICS = Object.freeze([
   {id:'virtual-cell', label:'AI 虚拟细胞', description:'细胞状态、扰动响应与细胞基础模型'},
   {id:'organoid', label:'类器官', description:'生物类器官、类器官分析及计算模型'},
@@ -29,7 +29,7 @@ const biomedicalDrugTerms = drugTerms.filter(term=>!genericDesignTerms.includes(
 const molecularContext = /\b(?:protein\w*|antibod\w*|ligand\w*|receptor\w*|drug\w*|therapeutic\w*|pharma\w*)\b|蛋白|抗体|配体|受体|药物|医药/i;
 const policyFraming = /\b(?:governance|polic(?:y|ies)|ethic\w*|contestab\w*|epistem\w*|accountab\w*|regulat\w*|responsib\w*)\b|科研治理|科研政策|科技政策|伦理|学术治理/i;
 const materialApplication = /\b(?:plastics?|polymers?|batter(?:y|ies)|photocatal\w*|solar cells?|recycl\w*|petrochem\w*|rare[ -]earth separations?)\b|塑料|聚合物|电池|光催化|能源材料|石化|回收材料/i;
-const researchClaim = /\bwe\s+(?:introduce|develop|present|design|train|predict|validate|evaluate|demonstrate|show|benchmark|propose|use|synthesize|synthesise|generate|engineer|address)\b|(?:本研究|我们|研究团队).{0,35}(?:构建|提出|设计|训练|预测|验证|评估)/i;
+const researchClaim = /\bwe\s+(?:have\s+)?(?:(?:introduce|validate|evaluate|demonstrate|propose|use|synthesize|synthesise|generate)d?|(?:develop|present|design|train|predict|benchmark|engineer|address)(?:ed)?|show(?:ed|n)?)\b|(?:本研究|我们|研究团队).{0,35}(?:构建|提出|设计|训练|预测|验证|评估)/i;
 const cellContext = /\b(?:single[ -]cell|cellular states?|cell states?|spatial transcriptomics|gene expression|cell embeddings?)\b|单细胞|细胞状态|空间转录组/i;
 const cellModelTask = /\b(?:model\w*|learning|predict\w*|representation\w*|embedding\w*|infer\w*|imput\w*|dimension reduction|segmentation|annotation|framework)\b|模型|预测|表示|推断/i;
 

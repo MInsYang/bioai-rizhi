@@ -13,7 +13,12 @@ run_worker_first = ["/", "/api/*", "/mcp", "/health", "/feed.xml", "/digest/*", 
 [triggers]
 # Hourly acquisition at minute 7 UTC (also minute 7 in Beijing).
 # Daily digest at 00:00 UTC = 08:00 Asia/Shanghai.
-crons = ["7 * * * *", "0 0 * * *"]
+# Independent daily review at 09:35 Asia/Shanghai. No messages enqueued.
+crons = ["7 * * * *", "0 0 * * *", "35 1 * * *"]
+
+# Analytics SQL uses the owning account scope, not an API token.
+[analytics]
+binding = "ANALYTICS_SQL"
 
 [[queues.producers]]
 binding = "INGEST_QUEUE"
@@ -45,6 +50,7 @@ head_sampling_rate = 1
 # Analytics uses the existing API_RATE_LIMITER; no additional storage binding.
 # Canonical public origin uses the Pages gateway service binding.
 
+# Set INGEST_QUEUE_ID in the deployed environment for per-queue usage.
 [vars]
 SITE_ORIGIN = "https://bioai-rizhi.pages.dev"
 GITHUB_URL = "https://github.com/MInsYang/bioai-rizhi"

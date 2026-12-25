@@ -37,7 +37,7 @@ const editorial = (relatedTopic, language = 'zh-CN', explicit = false) => `<sect
 // This is the same default scope/journal policy used by /api/records. Read from
 // publication views at request time so revoked sources never survive in a sitemap,
 // weekly summary or stored digest. All journal values remain bound parameters.
-const academicSQL = alias => `(jsonb_typeof(${alias}.raw_payload->'academic')='object' OR ${alias}.source_type IN ('academic_api','preprint_api') OR ${alias}.registry_key IN ('pubmed-eutils','biorxiv','medrxiv','europe-pmc','crossref'))`;
+export const academicSQL = alias => `(jsonb_typeof(${alias}.raw_payload->'academic')='object' OR ${alias}.source_type IN ('academic_api','preprint_api') OR ${alias}.registry_key IN ('pubmed-eutils','biorxiv','medrxiv','europe-pmc','crossref'))`;
 export function publicationRecordGate(params, alias = 'r') {
   const payload = `${alias}.raw_payload`;
   const journalGate = selectedJournalSQL(payload, value => { params.push(value); return '$' + params.length; });
@@ -116,6 +116,17 @@ export async function getDigest(sql, day) {
     ORDER BY CASE WHEN r.raw_payload->'academic' IS NULL THEN 0 ELSE 1 END,r.fetched_at DESC,r.id`, params);
   digest.original_selection_count = digest.total_records;
   digest.total_records = digest.items.length;
+  // For empty issues only, explain the absence of source text. These counts
+  // are from the public view at read time. Do not publish internal health data.
+  if(digest.original_selection_count===0 && digest.window_start && digest.window_end){
+    const [summary]=await sql.query(`SELECT count(*)::int AS total,
+      count(*) FILTER(WHERE raw_payload->>'content_level'='index_metadata')::int AS index_only,
+      count(*) FILTER(WHERE raw_payload->>'content_level' IS DISTINCT FROM 'index_metadata'
+        AND btrim(COALESCE(content_text,''))<>'')::int AS with_text
+      FROM public_resources WHERE fetched_at>=$1::timestamptz AND fetched_at<$2::timestamptz`,
+      [digest.window_start,digest.window_end]);
+    if(summary)digest.window_summary=summary;
+  }
   delete digest.record_ids;
   return digest;
 }
@@ -319,7 +330,10 @@ export async function publication(request, env, sql, apiRead) {
     title = t('{day} 日报', {day:id}) + ' · ' + brandName(language);
     description = t('北京时间 08:00 汇总前 24 小时新入库原文的冻结选集，最多 100 条。公开范围与来源验证在阅读时复核。');
     noindex = digest.items.length === 0;
-    body = `<article class="publication-article" data-publication-view="digest"><h1>${escape(title)}</h1><p>${escape(description)}</p><p class="source-note">${escape(t('当前公开 {count} 条；窗口 {start} 至 {end}。来源发布日期与本站收录时间分别保留，选集不是全部行业新闻。', {count:digest.items.length,start:digest.window_start || t('未提供'),end:digest.window_end || t('未提供')}))}</p>${recordList(digest.items, language, explicit, '此期当前没有公开可见的原文。来源撤销或范围调整后，冻结选集也会在阅读时收回不再公开的项目。')}<p><a href="${escape(link('/briefings'))}">${escape(t('查看实时的本周收录 →'))}</a></p></article>`;
+    const summary=digest.window_summary;
+    const directoryOnly=summary?.total>0 && summary.total===summary.index_only;
+    const reason=directoryOnly ? `<p class="source-note">${escape(t('本期新增的 {count} 条公开记录均为目录，仅含标题和链接。日报只收录有正文或摘要的相关内容。',{count:summary.total}))}</p>` : '';
+    body = `<article class="publication-article" data-publication-view="digest"><h1>${escape(title)}</h1><p>${escape(description)}</p><p class="source-note">${escape(t('当前公开 {count} 条；窗口 {start} 至 {end}。来源发布日期与本站收录时间分别保留，选集不是全部行业新闻。', {count:digest.items.length,start:digest.window_start || t('未提供'),end:digest.window_end || t('未提供')}))}</p>${reason || recordList(digest.items, language, explicit, '此期当前没有公开可见的原文。来源撤销或范围调整后，冻结选集也会在阅读时收回不再公开的项目。')}<p><a href="${escape(link('/briefings'))}">${escape(t('查看实时的本周收录 →'))}</a></p></article>`;
     schema = collectionSchema(title, description, pageUrl, recordLinks(digest.items, base, language, explicit), language);
   } else if (kind === 'connect') {
     title = t('连接你的 AI') + ' · ' + brandName(language) + ' MCP';

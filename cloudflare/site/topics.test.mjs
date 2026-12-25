@@ -10,7 +10,7 @@ test('journal discovery queries require selected venues and exclude preprints',(
   assert.ok(PUBMED_QUERY.includes('"1087-0156"[ISSN]'));
   assert.ok(PUBMED_QUERY.includes('NOT "Preprint"[Publication Type]'));
   assert.equal(QUERY_VERSION,'focus-2026-10-v2');
-  assert.equal(CLASSIFICATION_POLICY_VERSION,'biomedical-focus-2026-10-v3');
+  assert.equal(CLASSIFICATION_POLICY_VERSION,'biomedical-focus-2026-12-v4');
 });
 
 test('general AI science policy and incidental protein examples never establish a biomedical research topic',()=>{
@@ -78,4 +78,16 @@ test('AI virtual biology initiatives retain their cell-model topic without an in
   assert.equal(result.ai_related,true);
   assert.deepEqual(result.topic_ids,['virtual-cell']);
   assert.deepEqual(classify('A virtual biology classroom','Students play educational games').topic_ids,[]);
+});
+
+test('past and perfect research verbs preserve topic checks and exclude incidental examples',()=>{
+  const prefix='Evaluation is difficult. Benchmarks vary across hospitals. ';
+  for(const verb of ['use','used','have used','trained','have trained','developed','evaluated','have shown','validated']){
+    const r=classify('A general benchmark',prefix+'We '+verb+' deep learning to model organoid images. Results were consistent.');
+    assert.equal(r.topic_evidence.organoid,'explicit-research-claim',verb);
+    assert.equal(r.ai_related,true);
+  }
+  assert.equal(classify('Data governance in research',prefix+'We used organoid images to illustrate issues in AI governance.').in_scope,false);
+  assert.equal(classify('Progress in science',prefix+'A deep learning model of an organoid was mentioned. More work remains.').in_scope,false);
+  assert.equal(classify('Hospital operations',prefix+'We trained a team to use AI scheduling software.').in_scope,false);
 });

@@ -1,3 +1,4 @@
+import { REVIEW_CRON, runReview, readReviews } from './reviews.js';
 import { database } from './db.js';
 import { apiRead, handleApi } from './api.js';
 import { dispatch, consume } from './ingestion.js';
@@ -32,7 +33,7 @@ export function createWorker(dbFactory=database) {
       try {
         const url=new URL(request.url), path=url.pathname;
         if(path.startsWith('/internal/') && !(await admin(request,env)))return json({detail:'Admin token required'},401);
-        if((path.startsWith('/api/admin/candidates') || path.startsWith('/api/admin/analytics')) && !(await admin(request,env)))return json({detail:'Admin token required'},401);
+        if((path.startsWith('/api/admin/reviews') || path.startsWith('/api/admin/candidates') || path.startsWith('/api/admin/analytics')) && !(await admin(request,env)))return json({detail:'Admin token required'},401);
         if(path.startsWith('/api/') && env.API_RATE_LIMITER){
           const check=await env.API_RATE_LIMITER.limit({key:request.headers.get('cf-connecting-ip') || 'unknown'});
           if(!check.success)return new Response(LANGUAGES.includes(url.searchParams.get('lang')) ? ownedText('请求过于频繁，请稍后重试。',requestLanguage(request)) : 'Too many requests',{status:429,headers:{'Retry-After':'60'}});
@@ -49,6 +50,14 @@ export function createWorker(dbFactory=database) {
         if(path.startsWith('/api/youtube/'))return secure(await youtubeCallback(request,env,dbFactory(env)));
         if(path==='/api/telemetry')return secure(await handleTelemetry(request,env,()=>dbFactory(env)));
         const sql=dbFactory(env), read=(p,params={})=>apiRead(p,params,sql);
+        if(path==='/api/admin/reviews'){
+          if(request.method!=='GET')return json({detail:'GET required'},405,{Allow:'GET'});
+          return secure(json(await readReviews(sql)));
+        }
+        if(path==='/internal/review' && request.method==='POST'){
+          if(new Date().getUTCHours()>=16)return json({detail:'Wait for the 08:00 digest window'},409);
+          return secure(json(await runReview(sql,env,'manual')));
+        }
         if(path.startsWith('/api/admin/candidates')) {
           return secure(await candidateApi(request,sql));
         }
@@ -78,13 +87,21 @@ export function createWorker(dbFactory=database) {
     },
     async scheduled(controller,env,ctx) {
       const sql=dbFactory(env);
+      if(controller.cron===REVIEW_CRON) {
+        ctx.waitUntil(runReview(sql,env,'cron',controller.scheduledTime));
+        return;
+      }
       if(controller.cron==='0 0 * * *') {
         ctx.waitUntil(sql.query('SELECT generate_daily_digest($1::timestamptz)',[new Date(controller.scheduledTime).toISOString()]));
         // Analytics maintenance is independent of the digest and acquisition jobs.
         ctx.waitUntil(sql.query('SELECT cleanup_usage_analytics($1::timestamptz)',[new Date(controller.scheduledTime).toISOString()])
           .catch(()=>console.error(JSON.stringify({event:'analytics_cleanup_failed'}))));
       }
-      else {
+      else if(controller.cron==='7 * * * *') {
+        // An independent attempt at 10:07 and 11:07 Beijing covers a missed
+        // trigger or a database outage. It never sends a queue message itself.
+        if([2,3].includes(new Date(controller.scheduledTime).getUTCHours()))
+          ctx.waitUntil(runReview(sql,env,'catchup',controller.scheduledTime));
         ctx.waitUntil(dispatch(sql,env.INGEST_QUEUE,controller.scheduledTime));
         if(env.WEBSUB_SIGNING_KEY)ctx.waitUntil(renewChannels(sql,env));
         ctx.waitUntil(sql.query('SELECT propose_industry_candidates()'));

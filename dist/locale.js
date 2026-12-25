@@ -946,6 +946,7 @@
     "北京時間每天 08:00 彙集前 24 小時新入庫的主題原文。保留出處，不自動編造新聞或研究結論。",
     "At 08:00 Beijing time each day, collect relevant source records added in the previous 24 hours. Sources are retained; no news or research conclusions are invented."
   ],
+  "本期新增的 {count} 条公开记录均为目录，仅含标题和链接。日报只收录有正文或摘要的相关内容。": ["本期新增的 {count} 條公開記錄均為目錄，僅含標題和連結。日報只收錄有正文或摘要的相關內容。","All {count} new public entries were title-only listings. The digest requires relevant source text or an abstract."],
   "这一期没有新增主题原文": [
     "這一期沒有新增主題原文",
     "No new source records in this edition"

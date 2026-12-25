@@ -15,7 +15,8 @@
   - Elix 每日检查 [kMoL 发布清单](https://github.com/elix-tech/kmol/releases.atom)，8 个最近版本链接与已核实的版本相同，未重复录入。链接变化或 Atom 不可用时回查官方 REST，未核实的新版本不使用编辑时间填充发布日期。
   - [万乘基因 TENK Genomics](https://www.10kgenomics.com/article.html) 原栏目仍每小时采集，超时上限由 15 秒调整为 35 秒。此次返回 200，解析 8 个条目，未新增记录。该域名属于 TENK，10x Genomics 是另一家公司。
   - [配置清单](docs/bootstrap/bioai_source_recovery_20261225_v1.json)和[安装脚本](scripts/recover_sources_dec25.py)用于已装基础公司、软件版本及官网栏目的库。部署 Worker 后，在独立事务调用 `install(c)`，完成派发并核验公开记录后再在新事务中调用 `pause_replaced(c)`。恢复原栏目须先确认访问恢复，按审计日志还原调度配置，保留已有数据与失败日志。
-- [ ] 对照 [Cloudflare Queues 免费额度](https://developers.cloudflare.com/queues/platform/pricing/)检查完整 UTC 日的实际操作数、积压、重试、北京时间 07:07 派发与 08:00 日报。12 月 24 日实际操作数 10,407。12 月 25 日北京时间约 11:15 切换五个多页来源的频率，当日数据含调整前时段。持续留意万乘基因的间歇超时及 ELIX 发布变更时的 REST 限流。
+- [x] 2026-12-25 上线[云端自动复查](UPDATE_RUNBOOK.md#日报和队列复查)。Cloudflare 已注册每天北京时间 09:35 的触发器，手动验证已落库。08:00 日报窗口新增 5 条仅标题目录，没有正文或摘要。07:07 因额度延迟的 85 项任务于 08:14:21 前全部完成，无新增。日报保留原始选入数，并解释空白原因。
+- [ ] 12 月 26 日核验首次定时复查，区分定时、补查与手动报告。对照 [Cloudflare Queues 免费额度](https://developers.cloudflare.com/queues/platform/pricing/)检查完整 UTC 日的实际操作数、积压、重试、北京时间 07:07 派发与 08:00 日报。12 月 24 日实际操作数 10,407。12 月 25 日北京时间约 11:15 切换五个多页来源的频率，当日数据含调整前时段。持续留意万乘基因的间歇超时及 ELIX 发布变更时的 REST 限流。
 - [ ] 诺华原新闻室及投资者栏目、BioNTech 原博客恢复公开访问后再核对跨源去重。监管、公告与试验登记的覆盖范围不同，仍缺博客和部分投资者材料。
 
 ## 2026-12-16 公司与融资

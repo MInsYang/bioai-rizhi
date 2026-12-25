@@ -10,12 +10,21 @@
 
 ## 时间、来源与状态
 
-当前正式 Worker 同时提供以下两条 Cron，无分钟诊断任务。2026-10-08 09:07:17 UTC 的原生小时派发已在 `scheduler_runs` 与实际消费者入库结果中验证；任务成功和派发成功分别记录。最新 Worker 版本 ID、来源明细及计数见 [报纸版验收](docs/newspaper-acceptance.json)，每日专用 tick 尚未跨日观察。
+生产 Worker 在 Cloudflare 注册了三条 Cron，均按 UTC 运行。以下时间换算为北京时间。无需本机开机或打开网页。
 
-- `7 * * * *`：每小时第 7 分钟派发到期采集任务；来源仍受 TTL、主机间隔和失败退避约束，并非每个来源每小时必抓。
-- `0 0 * * *`：UTC 00:00，即北京时间 08:00，目标为生成当日日报；手动日报接口、小时补偿实现与两项独立 `waitUntil` 已验证，每日专用回调尚未跨日观察，不声称其已执行通过。
+- `7 * * * *` 每小时第 7 分钟派发到期采集任务。每个来源分别受轮询间隔、主机限流和失败退避约束。派发成功与任务成功分别记录。
+- `0 0 * * *` 每日 08:00 生成日报。小时任务也会尝试补生成当天缺失的日报。
+- `35 1 * * *` 每日 09:35 在 Worker 内直接复查，无需投递采集队列。10:07、11:07 由小时任务检查当天有无报告，缺失时再补查。复查只保存报告，不重启采集或更改当日报纸。
 - 日报按此前 24 小时的**首次采集时间**选取最多 100 条聚焦资源，日期和记录 ID 固定，同日重跑不追加。小时补偿只处理当前北京日期，停机数日后不会自动补历史日报。
 - 前端每 5 分钟尝试刷新，后台标签页或超过 2 分钟未交互时暂停。页面刷新不派发采集任务。
+
+### 日报和队列复查
+
+迁移 `020_daily_cloud_reviews.sql` 增加 `daily_cloud_reviews`。在[管理工作台](https://bioai-rizhi.pages.dev/#admin)登录后打开“自动复查”，可查看最近 14 份报告，重新读取只发起 `GET /api/admin/reviews`。需要运维验证时可在北京时间 08:00 至次日 00:00 前调用 `POST /internal/review`。两个接口均要求管理员身份。手动报告可重复验证，不能覆盖定时或补查报告。报告存入数据库，不推送聊天消息。
+
+- Worker 用 [Analytics SQL 绑定](https://developers.cloudflare.com/analytics/sql-api/workers-binding/) `ANALYTICS_SQL` 汇总账号及单个队列的 `numBillableOperations`。部署时保留 `INGEST_QUEUE_ID`，值为该账号内 `bioai-ingestion` 的队列标识，通过 Worker 配置传入，无需保存账号访问令牌。积压另取自 `INGEST_QUEUE.metrics()`。官方读数缺失显示“未获取”，库内任务估算只作辅助。当前 UTC 日的数字仅截至复查时，统计可能有延迟。
+- 排查空日报时，先看 07:07 派发及后续任务完成数，再看原始入库、去重、仅标题、正文及摘要、筛选结果和已冻结的选入数量。公开可见性按复查时的来源和筛选规则重算，可能随撤稿、停用和规则变化而改变。重点期刊与行业原文分别显示窗口新增、最近入库和最近发布日期，任一栏 72 小时无新入库会提醒核查。最近入库和最近发布日期分别取最大值，可能属于不同的记录。
+- 2026-12-25 已核对云端触发器、鉴权、手动报告写入与网页读取。首次无人值守执行以 12 月 26 日的 `mode=cron` 为准。若仅有 `catchup` 或报告缺失，查看 Worker 触发日志与数据库连接，避免把手动验证当作定时运行结果。
 
 来源配置见 [学术政策配置](scripts/configure_focus.py)、[产业来源配置](scripts/configure_industry.py) 与 [实际来源清单](docs/bootstrap/bioai_industry_sources_v2.json)。PubMed、Europe PMC、Crossref 与已核验公司 RSS/限定 Newsroom HTML 为当前适配器；Crossref 完整回填状态单独检查。bioRxiv 直连停用，预印本不再通过默认精选入口推荐。来源核验、采集成功、主题命中和事件审核是不同门槛，不能相互代替。
 
@@ -156,7 +165,7 @@ PY
 
 `pg_restore --list` 只检查归档目录可读，真正的恢复能力需在独立分支演练。恢复后核对迁移校验和、原文/公开资源计数、来源审核、事件证据、租约与 checkpoint；不要运行会重启来源的 `configure_focus.py`。
 
-事故处理先暂停 BioAI 两条 Cron 和 Queue 投递，等待在途任务结束并暂停管理写入；只操作本站 Worker/Queue。在 `cloudflare/site` 执行：
+事故处理先暂停 BioAI 三条 Cron 和 Queue 投递，等待在途任务结束并暂停管理写入；只操作本站 Worker/Queue。在 `cloudflare/site` 执行：
 
 ```sh
 npx --no-install wrangler queues pause-delivery bioai-ingestion
@@ -166,6 +175,6 @@ npx --no-install wrangler deployments list --name bioai-rizhi
 npx --no-install wrangler rollback VERIFIED_VERSION_ID --name bioai-rizhi
 ```
 
-数据库损坏时在新 Neon 分支恢复并验收，再按 [密钥写入步骤](docs/cloudflare-deployment.md#密钥与发布) 切换 Worker `DATABASE_URL`。不要对原库执行 `--clean` 或删除迁移；新版本使用追加迁移，保留原分支供回溯。验收后恢复两条 Cron，再执行 `wrangler queues resume-delivery bioai-ingestion`。暂停时间可能超过 Free Queue 的 24 小时保留期，数据库任务及后续派发负责恢复尚未完成的工作。
+数据库损坏时在新 Neon 分支恢复并验收，再按 [密钥写入步骤](docs/cloudflare-deployment.md#密钥与发布) 切换 Worker `DATABASE_URL`。不要对原库执行 `--clean` 或删除迁移；新版本使用追加迁移，保留原分支供回溯。验收后恢复三条 Cron，再执行 `wrangler queues resume-delivery bioai-ingestion`。暂停时间可能超过 Free Queue 的 24 小时保留期，数据库任务及后续派发负责恢复尚未完成的工作。
 
 额度接近上限时优先停用非必要采集来源、暂停采集或调整已评估的频率；API 读取本身也会使用 Neon。按 [成本监控](docs/cloudflare-deployment.md#额度与成本验收) 决定恢复，未经授权不升级付费计划。

@@ -531,10 +531,19 @@
     const d=await api('/api/records?'+params);if(n!==epoch)return;
     $('#results').className='';$('#results').innerHTML=`<p class="source-state">${tr("主题原文：{count} · 保留来源时间与收录时间 · 主题按关键词自动归类", {count: d.total})}</p><div class="panel">${d.items.map(recordCard).join('') || empty(tr("当前筛选下暂无收录"),tr("可以扩大日期范围，或检查来源的实际接入状态。"),'#sources',tr("查看信息来源"))}</div>${pager(d.total,20)}`;
   }
+  function emptyDigest(d){
+    const summary=d.window_summary;
+    const note=summary?.total>0 && summary.total===summary.index_only ?
+      tr('本期新增的 {count} 条公开记录均为目录，仅含标题和链接。日报只收录有正文或摘要的相关内容。',{count:summary.total}) :
+      d.original_selection_count>0 ?
+        editionText("本期选入的记录目前已不公开。","本期選入的記錄目前已不公開。","The selected records are no longer public.") :
+        editionText("这个时段没有符合主题及收录条件的新增正文或论文摘要。","這個時段沒有符合主題及收錄條件的新增正文或論文摘要。","No new source text or abstract met the selection criteria in this window.");
+    return empty(tr("这一期没有新增主题原文"),note,"/briefings",tr("本周收录"));
+  }
   async function daily(n, day) {
     const d=await api('/api/digest'+(day?'?date='+encodeURIComponent(day):''));if(n!==epoch)return;
     content.innerHTML=heading(tr("每日摘要"),'THE DAILY BRIEF',tr("北京时间每天 08:00 汇集前 24 小时新入库的主题原文。保留出处，不自动编造新闻或研究结论。"))+
-      (d?`<div class="section-head"><h2>${date(d.digest_date)}</h2><button data-copy="${location.origin+'/digest/'+String(d.digest_date).slice(0,10)}">${tr("复制日报链接")}</button></div><p class="source-state">${tr("窗口 {start} — {end} · 当前公开：{count} 条（最多选入 100 条）", {start: date(d.window_start,true), end: date(d.window_end,true), count: d.items.length})}</p><div class="panel">${d.items.map(recordCard).join('') || empty(tr("这一期没有新增主题原文"),tr("来源无更新时保留空日报，不重复旧文章填充。"),'#news',tr("浏览历史原文"))}</div>`:empty(tr("首份日报尚未生成"),tr("调度运行到北京时间 08:00 后，这里会出现当天的摘要。"),'#news',tr("先浏览原文")));
+      (d?`<div class="section-head"><h2>${date(d.digest_date)}</h2><button data-copy="${location.origin+'/digest/'+String(d.digest_date).slice(0,10)}">${tr("复制日报链接")}</button></div><p class="source-state">${tr("窗口 {start} — {end} · 当前公开：{count} 条（最多选入 100 条）", {start: date(d.window_start,true), end: date(d.window_end,true), count: d.items.length})}</p><div class="panel">${d.items.map(recordCard).join('') || emptyDigest(d)}</div>`:empty(tr("首份日报尚未生成"),tr("调度运行到北京时间 08:00 后，这里会出现当天的摘要。"),'#news',tr("先浏览原文")));
   }
   async function connect(n) {
     const config=await api('/api/config');if(n!==epoch)return;

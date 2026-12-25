@@ -1,4 +1,36 @@
 window.AdminPanel = {
+  reviewsMarkup(data = {}, selectedDay = "") {
+    const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+    const count = value => Number.isSafeInteger(value) && value >= 0 ? value.toLocaleString("zh-CN") : "未获取";
+    const stamp = value => {
+      const date = new Date(value || "");
+      return Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat("zh-CN", {timeZone:"Asia/Shanghai",dateStyle:"medium",timeStyle:"short"}).format(date) : "尚无记录";
+    };
+    const day = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : "";
+    const reports = (Array.isArray(data.items) ? data.items : []).filter(r => r && day(r.day)).slice(0, 14);
+    const report = reports.find(r => r.day === selectedDay) || reports[0];
+    const header = `<header class="review-heading"><div><p class="review-kicker">BIOAI 日知 · CLOUD MONITOR</p><h2>自动复查</h2><p>Cloudflare 每天 09:35 执行，报告保存在云端。时间按北京时间显示，队列用量按 UTC 日统计。</p></div><div class="review-tools">${reports.length ? `<label>报告日期<select id="review-day">${reports.map(r => `<option value="${esc(r.day)}" ${r === report ? "selected" : ""}>${esc(r.day)}</option>`).join("")}</select></label>` : ""}<button id="review-refresh">重新读取报告</button></div></header>`;
+    if (!report) return `<section class="review-dashboard" aria-label="自动复查">${header}<p class="review-empty">${day(data.expected_day) ? `${esc(data.expected_day)} 的` : ""}云端复查报告尚未生成。定时复查完成后将在这里显示。</p></section>`;
+    const q = report.queue || {}, d = report.dispatch || {}, digest = report.digest || {}, sources = report.sources || {};
+    const status = {ok:"正常",warning:"需要留意",error:"存在异常"}[report.status] || "状态待核对";
+    const dispatch = {succeeded:"派发成功",failed:"派发失败",missing:"尚无派发记录",running:"正在派发"}[d.status] || "状态待核对";
+    const modes = {cron:"定时复查",manual:"手动验证",catchup:"补查"};
+    const field = (name, value, note = "") => `<div><dt>${name}</dt><dd>${count(value)}</dd>${note ? `<small>${note}</small>` : ""}</div>`;
+    const issueRows = (Array.isArray(report.issues) ? report.issues : []).slice(0, 25);
+    const items = (Array.isArray(sources.items) ? sources.items : []).slice(0, 50);
+    return `<section class="review-dashboard" aria-label="自动复查">${header}<p class="review-state"><strong>${status}</strong><span>${esc(modes[report.mode] || "复查")} · ${esc(stamp(report.checked_at))}</span></p>${day(data.expected_day) && report.day !== data.expected_day ? `<p class="review-notice">当前查看 ${esc(report.day)} 的报告。最新应检查日期为 ${esc(data.expected_day)}。</p>` : ""}
+      ${issueRows.length ? `<section class="review-notice"><h3>本次需要关注</h3><ul>${issueRows.map(text => `<li>${esc(text)}</li>`).join("")}</ul></section>` : ""}
+      <section class="review-section"><h3>队列额度与积压</h3><p>官方操作数包含写入、读取和删除，免费额度每日 ${count(q.limit)} 次。未获取的官方读数保留为空。</p><div class="review-table-wrap"><table><thead><tr><th scope="col">统计范围</th><th scope="col">前一 UTC 日</th><th scope="col">当前 UTC 日至复查时</th></tr></thead><tbody><tr><th scope="row">账号官方操作数</th><td>${count(q.account_yesterday)}</td><td>${count(q.account_today)}</td></tr><tr><th scope="row">本站队列官方操作数</th><td>${count(q.queue_yesterday)}</td><td>${count(q.queue_today)}</td></tr>${q.estimated_yesterday != null || q.estimated_today != null ? `<tr><th scope="row">本站数据库估算</th><td>${count(q.estimated_yesterday)}</td><td>${count(q.estimated_today)}</td></tr>` : ""}</tbody></table></div>${q.estimated_yesterday != null || q.estimated_today != null ? '<p class="review-note">数据库估算仅供排查，可能遗漏重复投递及其他项目的消耗。</p>' : ""}<dl class="review-values">${field("当前队列积压",q.backlog,"条消息")}${field("最早消息等待",q.oldest_seconds,"秒")}</dl></section>
+      <section class="review-section"><h3>早上 07:07 派发</h3><p>${dispatch}${d.quota_hit === true ? " · 触及队列额度" : ""} · 最后完成 ${esc(stamp(d.last_finish))}</p><dl class="review-values">${field("已派发",d.sent)}${field("该时窗任务",d.jobs)}${field("已完成",d.completed)}${field("仍未完成",d.pending)}${field("终止失败",d.dead)}${field("近 24 小时派发失败",d.failed_24h)}${field("当前到期待领",d.ready)}${field("当前超时租约",d.expired)}${field("前一 UTC 日重试",d.retries)}${field("前一 UTC 日终止失败",d.terminal)}</dl></section>
+      <section class="review-section"><h3>早上 08:00 日报</h3><p>生成时间 ${esc(stamp(digest.generated_at))} · 汇集前 24 小时的新入库内容。</p><dl class="review-values">${field("原始入库",digest.raw)}${field("去重后记录",digest.unique)}${field("仅标题与链接",digest.index_only)}${field("包含正文或摘要",digest.with_text)}${field("符合日报筛选",digest.eligible)}${field("生成时选入",digest.selected)}${field("当前可公开",digest.public)}</dl><p class="review-note">成功轮询可以没有新内容。仅标题记录不进入原文日报，历史文章不会重复填充。</p></section>
+      ${report.content ? `<section class="review-section"><h3>最近公开入库</h3><p>新增按日报的 24 小时窗口统计。时间截至本次复查，排除仅有标题的目录和未来的发布日期。</p>
+        <dl class="review-values">${[["industry","行业原文"],["academic","重点期刊论文"]].map(([id,name]) => {
+          const desk = report.content[id] || {};
+          return `<div style="grid-column:span 2"><dt>${name} · 窗口新增</dt><dd>${count(desk.added)}</dd>
+            <small>最近入库　${esc(stamp(desk.last_fetched))}<br>最新发布　${esc(stamp(desk.latest_publication))}</small></div>`;
+        }).join("")}</dl></section>` : ""}
+      <section class="review-section"><h3>来源状态</h3><p>启用来源 ${count(sources.total)} 个 · 告警 ${count(sources.alerts)} 个</p>${items.length ? `<div class="review-table-wrap"><table><thead><tr><th scope="col">来源</th><th scope="col">最近成功</th><th scope="col">连续失败</th><th scope="col">最近匹配</th><th scope="col">状态</th></tr></thead><tbody>${items.map(s => `<tr><th scope="row">${esc(s.name)}</th><td>${esc(stamp(s.last_success_at))}</td><td>${count(s.failures)}</td><td>${count(s.matched)}</td><td>${s.enabled === false ? "已暂停" : s.stale ? "更新超期" : s.failures > 0 ? "需要留意" : "正常"}</td></tr>`).join("")}</tbody></table></div><p class="review-note">最近匹配是本次响应中符合规则的条目数，去重后可能没有新增入库。</p>` : '<p class="review-empty">本次没有列出的来源明细。</p>'}</section></section>`;
+  },
   analyticsMarkup(data, days = 7) {
     const esc = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
     const numeric = value => typeof value === "number" && Number.isFinite(value) && value >= 0;
@@ -34,7 +66,7 @@ window.AdminPanel = {
   },
   mount(root) {
     root.innerHTML =
-      '<p>查看访问与 MCP 统计，核验来源并审阅原文；验证记录与修改均保存审计。</p><div class="filters admin-auth"><input type="password" id="token" placeholder="管理员访问密钥（仅本次页面有效）" aria-label="管理员访问密钥" autocomplete="off"><button id="login" class="primary">连接后台</button><button id="logout">退出</button></div><div id="controls" hidden><div class="filters admin-tools"><button id="analytics" aria-pressed="false">访问与 MCP 统计</button><button id="refresh" aria-pressed="false">来源核验</button><button id="add">添加候选来源</button><button id="company-edit">编辑公司与别名</button><button id="jobs">任务与失败重试</button><button id="raw-review">原文与事件复核</button><button id="candidate-review">行业候选事件</button></div><div class="filters" id="source-filters" hidden><select id="status" aria-label="验证状态"><option value="pending">待验证</option><option value="verified">已验证</option><option value="rejected">已拒绝</option><option value="">全部</option></select><label><input type="checkbox" id="social"> 只看社交账号</label></div></div><div id="message" role="status"></div><div id="admin-content"></div><dialog id="dialog" aria-label="管理操作与核验"><button id="close" class="admin-dialog-close" aria-label="关闭管理弹窗">关闭 ×</button><div id="dialog-content"></div></dialog>';
+      '<p>查看访问与 MCP 统计，核验来源并审阅原文；验证记录与修改均保存审计。</p><div class="filters admin-auth"><input type="password" id="token" placeholder="管理员访问密钥（仅本次页面有效）" aria-label="管理员访问密钥" autocomplete="off"><button id="login" class="primary">连接后台</button><button id="logout">退出</button></div><div id="controls" hidden><div class="filters admin-tools"><button id="analytics" aria-pressed="false">访问与 MCP 统计</button><button id="review-monitor" aria-pressed="false">自动复查</button><button id="refresh" aria-pressed="false">来源核验</button><button id="add">添加候选来源</button><button id="company-edit">编辑公司与别名</button><button id="jobs">任务与失败重试</button><button id="raw-review">原文与事件复核</button><button id="candidate-review">行业候选事件</button></div><div class="filters" id="source-filters" hidden><select id="status" aria-label="验证状态"><option value="pending">待验证</option><option value="verified">已验证</option><option value="rejected">已拒绝</option><option value="">全部</option></select><label><input type="checkbox" id="social"> 只看社交账号</label></div></div><div id="message" role="status"></div><div id="admin-content"></div><dialog id="dialog" aria-label="管理操作与核验"><button id="close" class="admin-dialog-close" aria-label="关闭管理弹窗">关闭 ×</button><div id="dialog-content"></div></dialog>';
     const $ = (s) => root.querySelector(s),
       esc = (s) =>
         String(s ?? "").replace(
@@ -53,7 +85,8 @@ window.AdminPanel = {
       generation = 0,
       authGeneration = 0,
       view = "",
-      analyticsDays = 7;
+      analyticsDays = 7,
+      reviewDay = "";
     const anchor = (u, t) =>
       /^https:\/\//.test(u || "")
         ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a>`
@@ -91,6 +124,7 @@ window.AdminPanel = {
       $("#source-filters").hidden = name !== "sources";
       $("#analytics").setAttribute("aria-pressed", String(name === "analytics"));
       $("#refresh").setAttribute("aria-pressed", String(name === "sources"));
+      $("#review-monitor").setAttribute("aria-pressed", String(name === "reviews"));
       return g;
     }
     const activeView = (g) => g === generation && !!token && root.isConnected;
@@ -112,6 +146,33 @@ window.AdminPanel = {
         error(e);
         $("#admin-content").innerHTML = '<p class="analytics-empty">统计暂时无法读取。<button id="analytics-retry">重试统计</button></p>';
         $("#analytics-retry").onclick = () => loadAnalytics();
+      }
+    }
+    async function loadReviews(day = reviewDay) {
+      const g = beginView("reviews");
+      $("#message").textContent = "正在读取云端复查…";
+      $("#admin-content").innerHTML = '<div class="loading">正在读取云端复查报告…</div>';
+      try {
+        const data = await api("/api/admin/reviews");
+        if (!activeView(g)) return;
+        $("#controls").hidden = false;
+        $("#message").textContent = "";
+        function render(selected) {
+          if (!activeView(g)) return;
+          $("#admin-content").innerHTML = window.AdminPanel.reviewsMarkup(data, selected);
+          const picker = $("#review-day");
+          if (picker) {
+            reviewDay = picker.value;
+            picker.onchange = () => render(picker.value);
+          }
+          $("#review-refresh").onclick = () => loadReviews();
+        }
+        render(day);
+      } catch (e) {
+        if (!activeView(g)) return;
+        error(e);
+        $("#admin-content").innerHTML = '<p class="review-empty">云端复查报告暂时无法读取。<button id="review-retry">重新读取报告</button></p>';
+        $("#review-retry").onclick = () => loadReviews();
       }
     }
     async function load() {
@@ -171,6 +232,7 @@ window.AdminPanel = {
       $("#controls").hidden = true;
       $("#dialog").close();
       sources = [];
+      reviewDay = "";
       $("#admin-content").innerHTML = "";
       if (!token) { $("#message").textContent = "请填写管理员访问密钥。"; return; }
       loadAnalytics();
@@ -180,6 +242,7 @@ window.AdminPanel = {
       authGeneration++;
       token = "";
       sources = [];
+      reviewDay = "";
       $("#controls").hidden = true;
       $("#token").value = "";
       $("#admin-content").innerHTML = "";
@@ -188,6 +251,7 @@ window.AdminPanel = {
     };
     $("#close").onclick = () => $("#dialog").close();
     $("#analytics").onclick = () => loadAnalytics();
+    $("#review-monitor").onclick = () => loadReviews();
     $("#refresh").onclick = load;
     $("#status").onchange = load;
     $("#social").onchange = load;
