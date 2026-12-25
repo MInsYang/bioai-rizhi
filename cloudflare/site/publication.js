@@ -46,6 +46,64 @@ export function publicationRecordGate(params, alias = 'r') {
     AND (NOT COALESCE(${academicSQL(alias)},false) OR (${journalGate} AND ${payload}->'classification'->>'ai_related'='true'))`;
 }
 
+// Company listings are a separate title-only desk. Never feed them to the
+// research journal filter, structured article list, briefing or digest.
+async function indexHeadlines(sql) {
+  const items = await sql.query(`WITH headlines AS (
+    SELECT r.id,r.title,r.company_name,r.company_name_en,r.source_name,r.published_at,
+      'index_metadata' AS content_level,
+      row_number() OVER (PARTITION BY r.company_slug ORDER BY r.published_at DESC,
+        (r.title ~* '合作|融资|数据|临床|开发|实验室|collaborat|financing|partner|trial') DESC,r.id) AS pos
+    FROM public_resources r
+    WHERE r.raw_payload->>'content_level'='index_metadata'
+      AND r.raw_payload->>'format'='official_index'
+      AND r.raw_payload->>'fulltext_status'='not_fetched'
+      AND btrim(COALESCE(r.content_text,''))='' AND r.company_slug IS NOT NULL
+      AND r.source_type IN ('newsroom','blog','investor_relations')
+      AND r.published_at BETWEEN now()-interval '30 days' AND now()
+      AND r.title ~* '(^|[^a-z])AI([^a-z]|$)|artificial intelligence|organoid|virtual cell|digital twin|人工智能|类器官|虚拟细胞|虚拟器官|虚拟胚胎|智能制药'
+      AND r.title !~* 'quantum dots|quantum materials|量子材料|量子点'
+      AND r.title !~* '奖项|荣誉|评选|榜单|获奖|award|webinar|大会|参展|横评|推荐'
+  ) SELECT id,title,company_name,company_name_en,source_name,published_at,content_level
+    FROM headlines WHERE pos=1 ORDER BY published_at DESC,id LIMIT 4`);
+  return {items};
+}
+
+// Reuse the same publication gate as the briefing. Only the fields displayed on
+// the front page travel in the HTML. Do not cache an edition across requests.
+export async function readEdition(sql, apiRead) {
+  const args = [], gate = publicationRecordGate(args);
+  const [records, events, companies, links] = await Promise.all([
+    sql.query(`WITH candidates AS (
+        SELECT r.id,r.title,r.canonical_url,r.published_at,r.fetched_at,r.source_name,r.source_type,
+          r.company_slug,r.company_name,r.company_name_en,
+          CASE WHEN ${academicSQL('r')} THEN json_build_object('journal',r.raw_payload->'academic'->>'journal',
+            'doi',r.raw_payload->'academic'->>'doi','status',r.raw_payload->'academic'->>'status') END academic,
+          LEAST(COALESCE(r.published_at,r.fetched_at),r.fetched_at) AS listing_time
+        FROM public_resources r
+        WHERE LEAST(COALESCE(r.published_at,r.fetched_at),r.fetched_at) >= now()-interval '30 days'
+          AND ${gate}
+      ), ranked AS (
+        SELECT *,row_number() OVER (PARTITION BY academic IS NULL ORDER BY listing_time DESC,id) rn FROM candidates
+      ) SELECT * FROM ranked WHERE rn<=20 ORDER BY listing_time DESC,id`, args),
+    apiRead('/api/events', {days:'0',limit:'6'}),
+    sql.query(`SELECT slug,name_zh,name_en,track,region,count(*) OVER() AS total,
+        (SELECT max(last_success_at) FROM sources WHERE verified) AS last_success_at
+      FROM companies WHERE include_in_company_wall AND status='active'
+      ORDER BY name_zh,slug LIMIT 8`),
+    indexHeadlines(sql),
+  ]);
+  const byDesk = paper => records.filter(r => Boolean(r.academic) === paper)
+    .map(({rn,listing_time,...item}) => item);
+  const edition = {
+    links,
+    overview:{companies:Number(companies[0]?.total || 0),last_success_at:companies[0]?.last_success_at},
+    industry:{items:byDesk(false)}, papers:{items:byDesk(true)},
+    ev:{items:events.items.map(({id,title,display_date,event_type})=>({id,title,display_date,event_type}))},
+  };
+  return {edition,records:{items:records.slice(0,8)},events,companies:{items:companies}};
+}
+
 export async function getDigest(sql, day) {
   const rows = await sql.query('SELECT * FROM daily_digests WHERE ($1::date IS NULL OR digest_date=$1::date) ORDER BY digest_date DESC LIMIT 1', [day || null]);
   if (!rows.length) return null;
@@ -176,6 +234,9 @@ export async function publication(request, env, sql, apiRead) {
   const t = (value, variables) => ownedText(value, language, variables);
   const link = value => languageUrl(value, language, explicit, base);
   const pageUrl = link(base + path);
+  if (path === '/api/edition-index') {
+    return Response.json(await indexHeadlines(sql), {headers:{'Cache-Control':'no-store'}});
+  }
   if (path === '/api/digest') {
     const day = u.searchParams.get('date');
     if (day && !validDay(day)) return Response.json({ detail: t('请输入有效的 YYYY-MM-DD 日期') }, { status: 422 });
@@ -266,12 +327,13 @@ export async function publication(request, env, sql, apiRead) {
     body = `<article class="publication-article" data-publication-view="connect"><h1>${escape(title)}</h1><p>${escape(description)}</p><p>MCP: ${escape(base)}/mcp</p><p>${escape(t('MCP 五项只读工具均支持可选 language：zh-CN、zh-Hant 或 en。未指定时保持旧调用的文案；指定语言只本地化说明和受控标签，来源原文保持原始语言。'))}</p><pre><code>${escape(JSON.stringify({name:'search_resources',arguments:{topic:'virtual-cell',language,limit:20}}, null, 2))}</code></pre><p><a href="${escape(link('/feed.xml'))}">${escape(t('订阅 RSS →'))}</a> · <a href="${escape(link('/guides'))}">${escape(t('阅读证据指南 →'))}</a></p></article>`;
     schema = pageSchema('WebPage', title, description, pageUrl, language);
   } else {
-    const [records, events, companies] = await Promise.all([
-      apiRead('/api/records', { days: '0', limit: '8' }),
-      apiRead('/api/events', { days: '0', limit: '6' }),
-      apiRead('/api/companies', { limit: '8' }),
-    ]);
+    const {records,events,companies,edition} = sql?.query ? await readEdition(sql,apiRead) : {
+      records: await apiRead('/api/records', { days: '0', limit: '8' }),
+      events: await apiRead('/api/events', { days: '0', limit: '6' }),
+      companies: await apiRead('/api/companies', { limit: '8' }),
+    };
     body = `<article class="publication-article" data-publication-view="home"><header><p class="eyebrow">BIOAI INTELLIGENCE · ${escape(organizationName(language))}</p><h1>${escape(brandName(language))} · ${escape(t('AI 生物制药行业报'))}</h1><p class="lede">${escape(description)}</p></header><nav class="publication-links" aria-label="${escape(t('重点主题'))}">${TOPICS.map(item => `<a href="${escape(link('/topics/' + item.id))}">${escape(localizedTopic(item, language).label)}</a>`).join(' ')}</nav><section><h2>${escape(t('最新公开原文'))}</h2>${recordList(records.items, language, explicit)}</section><section><h2>${escape(t('有证据的产业进展'))}</h2>${eventList(events.items, language, explicit)}</section><section><h2>${escape(t('公司与合作档案'))}</h2>${companyList(companies.items, language, explicit)}<p><a href="${escape(link('/#directory'))}">${escape(t('浏览公司黄页 →'))}</a></p></section>${editorial('', language, explicit)}<p class="source-note">${escape(t('从原始公告和公共学术索引出发，分别提供原文、已核验事件及合作关系。范围与来源覆盖限制请结合信息来源页阅读。'))}</p></article>`;
+    if (edition) body += `<template id="edition-data">${escape(JSON.stringify(edition))}</template>`;
     schema = collectionSchema(title, description, pageUrl, recordLinks(records.items, base, language, explicit), language);
   }
   return htmlDocument(request, env, { title, description, body, schema, noindex });

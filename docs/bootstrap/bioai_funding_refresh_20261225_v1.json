@@ -1,0 +1,607 @@
+{
+  "metadata": {
+    "version": "funding-refresh-2026-12-25-v1",
+    "reviewed_at": "2026-12-25T03:04:13.249431+00:00",
+    "inventory_count": 2,
+    "source_count": 2,
+    "supporting_source_count": 1,
+    "entity_count": 19,
+    "event_count": 2,
+    "relation_count": 17,
+    "capture_index_path": "work/edition-refresh-2026-12-25/finance/capture-index.json",
+    "input_path": "work/edition-refresh-2026-12-25/finance/requests.json",
+    "input_sha256": "16d806132c88364487fe518ac349e0b7060c8767f828ac587682ec30bdbe8057",
+    "review_boundary": "sealed offline evidence and importer draft only; no DB/credential/source/production/Git changes performed",
+    "deduplication_basis": "New source URLs and round keys absent from local existing funding manifests. Live public Terray company has events=[] and search_resources(company=terray-therapeutics,days=0) returns total=0; live company search Biowings returns total=0. Importer must independently refuse any live URL, conflicting source, rejected/dismissed item or same recipient/stage/amount/date collision before admission.",
+    "importer_note": "New sources need explicit sealed manual-short-excerpt admission; this manifest cannot be passed to import_verified_leads because no pre-existing directory raw IDs are claimed."
+  },
+  "inventory": [
+    {
+      "raw_item_id": null,
+      "company_slug": "biowings-therapeutics",
+      "title": "Biowings Therapeutics Raises Over RMB 100 Million in Seed Financing to Develop Better Medicines Through AI Protein Engineering",
+      "url": "https://www.prnewswire.com/news-releases/biowings-therapeutics-raises-over-rmb-100-million-in-seed-financing-to-develop-better-medicines-through-ai-protein-engineering-302971322.html",
+      "published_at": "2026-12-18T21:00:00+08:00",
+      "reviewed_publication_date": "2026-12-18T21:00:00+08:00",
+      "official_page_publication_date": "2026-12-18T21:00:00+08:00",
+      "disposition": "reviewed_group",
+      "round_key": "biowings-therapeutics-2026-12-seed",
+      "reason": "公司于2026年12月18日宣布完成超1亿元人民币种子轮融资，启明创投领投，Oriza Holdings、3E Bioventures、Medistar Capital、Fortera Capital参与；孵化方Matwings明确追加投资并继续控股，因此记follow_on。其他投资方未具名，不连边。生鹜医药与天鹜科技分为两个主体；非Matwings此前融资的重复披露。公告日不作交割日。",
+      "input_kind": "independently_fetched_official_disclosure"
+    },
+    {
+      "raw_item_id": null,
+      "company_slug": "terray-therapeutics",
+      "title": "Terray Announces $157 Million Oversubscribed Series C Financing to Advance Agentic AI-Empowered Small Molecule Drug Discovery",
+      "url": "https://www.terraytx.ai/news/terray-series-c-157million/",
+      "published_at": "2026-12-16T05:35:39-08:00",
+      "reviewed_publication_date": "2026-12-16T05:35:39-08:00",
+      "official_page_publication_date": "2026-12-16T05:35:39-08:00",
+      "disposition": "reviewed_group",
+      "round_key": "terray-therapeutics-2026-12-c",
+      "reason": "Terray于2026年12月16日官网披露1.57亿美元C轮融资，Apandion领投，NVIDIA、Jane Street、Perceptive Advisors、Balyasny Asset Management、XTX Ventures、Maverick Capital、Bedford Ridge Capital、Madrona Ventures、Alexandria Venture Investments及Digitalis Ventures参与。轮次总额不分摊为每家投资额。官网仅提及既有合作进度，未据此新增BMS或Gilead合作边。发布时间不作交割日。",
+      "input_kind": "independently_fetched_official_disclosure"
+    }
+  ],
+  "entities": [
+    {
+      "slug": "biowings-therapeutics",
+      "name_en": "Biowings Therapeutics",
+      "name_zh": "生鹜医药",
+      "entity_kind": "funding_recipient",
+      "evidence_names": [
+        "Biowings Therapeutics",
+        "Shanghai Biowings Therapeutics Co., Ltd.",
+        "上海生鹜医药科技有限公司",
+        "生鹜医药"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false,
+      "identity_note": "Separate recipient from incubator/investor Matwings. Issuer self-identifies as Shanghai Biowings Therapeutics Co., Ltd.; Matwings official Chinese article identifies its March 2026 therapeutic spinout as 上海生鹜医药科技有限公司. This brand mapping is not a corporate-registration verification."
+    },
+    {
+      "slug": "terray-therapeutics",
+      "name_en": "Terray Therapeutics",
+      "name_zh": "",
+      "entity_kind": "funding_recipient",
+      "evidence_names": [
+        "Terray Therapeutics"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true,
+      "expected_existing_id": "ee5e2342-2bea-5ad3-b7bb-fc8492e480fc",
+      "expected_official_website": "https://www.terraytx.ai/"
+    },
+    {
+      "slug": "qiming-venture-partners",
+      "name_en": "Qiming Venture Partners",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Qiming Venture Partners"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "oriza-holdings",
+      "name_en": "Oriza Holdings",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Oriza Holdings"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "3e-bioventures",
+      "name_en": "3E Bioventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "3E Bioventures"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "medistar-capital",
+      "name_en": "Medistar Capital",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Medistar Capital"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "fortera-capital",
+      "name_en": "Fortera Capital",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Fortera Capital"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "matwings",
+      "name_en": "Matwings",
+      "name_zh": "天鹜科技",
+      "entity_kind": "operating_company",
+      "evidence_names": [
+        "Matwings"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true,
+      "expected_existing_id": "432c3b3c-c358-52b5-a951-7ae2e3f9704b",
+      "identity_note": "Existing Matwings company. The original wire explicitly says Matwings made an additional investment in this round, so its relation is supported by investment wording rather than incubation alone."
+    },
+    {
+      "slug": "apandion",
+      "name_en": "Apandion",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Apandion"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "nvidia",
+      "name_en": "NVIDIA",
+      "name_zh": "",
+      "entity_kind": "operating_company",
+      "evidence_names": [
+        "NVIDIA"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    },
+    {
+      "slug": "jane-street",
+      "name_en": "Jane Street",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Jane Street"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "perceptive-advisors",
+      "name_en": "Perceptive Advisors",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Perceptive Advisors"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "balyasny-asset-management",
+      "name_en": "Balyasny Asset Management",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Balyasny Asset Management"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "xtx-ventures",
+      "name_en": "XTX Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "XTX Ventures"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "maverick-capital",
+      "name_en": "Maverick Capital",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Maverick Capital"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "bedford-ridge-capital",
+      "name_en": "Bedford Ridge Capital",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Bedford Ridge Capital"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "madrona-ventures",
+      "name_en": "Madrona Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Madrona Ventures"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": false
+    },
+    {
+      "slug": "alexandria-venture-investments",
+      "name_en": "Alexandria Venture Investments",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Alexandria Venture Investments"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    },
+    {
+      "slug": "digitalis-ventures",
+      "name_en": "Digitalis Ventures",
+      "name_zh": "",
+      "entity_kind": "institutional_investor",
+      "evidence_names": [
+        "Digitalis Ventures"
+      ],
+      "include_in_company_wall": false,
+      "existing_entity_expected": true
+    }
+  ],
+  "sources": [
+    {
+      "key": "biowings-20261218-official-wire",
+      "company_slug": "biowings-therapeutics",
+      "registry_key": "refresh-biowings-20261218-official-wire",
+      "publisher": "Shanghai Biowings Therapeutics Co., Ltd. via PR Newswire",
+      "source_type": "funding_clip",
+      "url": "https://www.prnewswire.com/news-releases/biowings-therapeutics-raises-over-rmb-100-million-in-seed-financing-to-develop-better-medicines-through-ai-protein-engineering-302971322.html",
+      "title": "Biowings Therapeutics Raises Over RMB 100 Million in Seed Financing to Develop Better Medicines Through AI Protein Engineering",
+      "published_at": "2026-12-18T21:00:00+08:00",
+      "published_on": "2026-12-18",
+      "date_precision": "minute",
+      "publication_date_precision": "minute",
+      "original_raw_item_id": null,
+      "body_sha256": "6a22810e94040af00e5d5b61b5bba5037fc7e1094a5feee8bf63c6d8f9552c48",
+      "normalized_sha256": "303a9ea24e8c730c102b879e47a40c994db555193c207637a0dc0993d555721e",
+      "observed_at": "2026-12-25T03:01:47.517477+00:00",
+      "http_date": "Fri, 25 Dec 2026 03:01:47 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/edition-refresh-2026-12-25/finance/snapshots/biowings-20261218-official-wire.html",
+      "text_snapshot_path": "work/edition-refresh-2026-12-25/finance/snapshots/biowings-20261218-official-wire.txt",
+      "robots_url": "https://www.prnewswire.com/robots.txt",
+      "robots_snapshot_path": "work/edition-refresh-2026-12-25/finance/snapshots/www.prnewswire.com-robots.txt",
+      "robots_body_sha256": "2b89b150545f8958698d1067a4730a06148fa5cbc7f69f7cf6b4a371311b536b",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.prnewswire.com/news-releases/biowings-therapeutics-raises-over-rmb-100-million-in-seed-financing-to-develop-better-medicines-through-ai-protein-engineering-302971322.html",
+      "excerpt_spans": [
+        "a seed financing round of more than RMB 100 million, led by Qiming Venture Partners"
+      ],
+      "excerpt": "a seed financing round of more than RMB 100 million, led by Qiming Venture Partners",
+      "investor_facts": [
+        "Qiming Venture Partners",
+        "Oriza Holdings",
+        "3E Bioventures",
+        "Medistar Capital",
+        "Fortera Capital",
+        "Matwings"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 8793,
+          "normalized_end": 9293,
+          "context_sha256": "6f514516d346d07f681c632bd68a78481cd260e293e30892115d55d10bf94403",
+          "investor_names": [
+            "Qiming Venture Partners",
+            "Oriza Holdings",
+            "3E Bioventures",
+            "Medistar Capital",
+            "Fortera Capital",
+            "Matwings"
+          ],
+          "relationship_basis": "explicit_current_disclosure_investment_statement"
+        }
+      ],
+      "admission_basis": "new independently fetched official disclosure; no pre-existing station title required",
+      "publisher_basis": "The wire explicitly displays News provided by Shanghai Biowings Therapeutics Co., Ltd.",
+      "publication_date_raw_metadata": "2026-12-18T13:00:00Z",
+      "publication_date_note": "Visible Dec 18, 2026, 08:00 ET and JSON-LD datePublished 2026-12-18T13:00:00Z identify the same instant, 2026-12-18 21:00 Asia/Shanghai. Minute precision retained; no closing timestamp inferred.",
+      "supporting_source_keys": [
+        "matwings-biowings-identity"
+      ]
+    },
+    {
+      "key": "terray-20261216-official",
+      "company_slug": "terray-therapeutics",
+      "registry_key": "refresh-terray-20261216-official",
+      "publisher": "Terray Therapeutics",
+      "source_type": "funding_clip",
+      "url": "https://www.terraytx.ai/news/terray-series-c-157million/",
+      "title": "Terray Announces $157 Million Oversubscribed Series C Financing to Advance Agentic AI-Empowered Small Molecule Drug Discovery",
+      "published_at": "2026-12-16T05:35:39-08:00",
+      "published_on": "2026-12-16",
+      "date_precision": "second",
+      "publication_date_precision": "second",
+      "original_raw_item_id": null,
+      "body_sha256": "98c350ae5415356a2becb2a6104a2070a10197b85d554ae041ea22e44e51ac27",
+      "normalized_sha256": "5b361dc73244d69e55ce3609aa150a6a61347ec5fdc2b14c59c6bdf424c65302",
+      "observed_at": "2026-12-25T03:01:49.129709+00:00",
+      "http_date": "Fri, 25 Dec 2026 03:01:49 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/edition-refresh-2026-12-25/finance/snapshots/terray-20261216-official.html",
+      "text_snapshot_path": "work/edition-refresh-2026-12-25/finance/snapshots/terray-20261216-official.txt",
+      "robots_url": "https://www.terraytx.ai/robots.txt",
+      "robots_snapshot_path": "work/edition-refresh-2026-12-25/finance/snapshots/www.terraytx.ai-robots.txt",
+      "robots_body_sha256": "63e82d71cc0fec96bc533bfe78705baad4e3f51792f3796a8ae76e684f499a7b",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "final_url": "https://www.terraytx.ai/news/terray-series-c-157million/",
+      "excerpt_spans": [
+        "The $157 million financing round was led by Apandion"
+      ],
+      "excerpt": "The $157 million financing round was led by Apandion",
+      "investor_facts": [
+        "Apandion",
+        "NVIDIA",
+        "Jane Street",
+        "Perceptive Advisors",
+        "Balyasny Asset Management",
+        "XTX Ventures",
+        "Maverick Capital",
+        "Bedford Ridge Capital",
+        "Madrona Ventures",
+        "Alexandria Venture Investments",
+        "Digitalis Ventures"
+      ],
+      "fact_contexts": [
+        {
+          "normalized_start": 878,
+          "normalized_end": 1151,
+          "context_sha256": "3bed010a90401387e6792bc28c9f123cbe1efa4547581e90946b47e3df9c4bbd",
+          "investor_names": [
+            "Apandion",
+            "NVIDIA",
+            "Jane Street",
+            "Perceptive Advisors",
+            "Balyasny Asset Management",
+            "XTX Ventures",
+            "Maverick Capital",
+            "Bedford Ridge Capital",
+            "Madrona Ventures",
+            "Alexandria Venture Investments",
+            "Digitalis Ventures"
+          ],
+          "relationship_basis": "explicit_current_disclosure_investment_statement"
+        }
+      ],
+      "admission_basis": "new independently fetched official disclosure; no pre-existing station title required",
+      "publisher_basis": "Canonical disclosure hosted on terraytx.ai; site organisation metadata identifies Terray Therapeutics.",
+      "publication_date_raw_metadata": "2026-12-16T05:35:39-08:00",
+      "publication_date_note": "Visible date is December 16, 2026. HTML time datetime, article:published_time and JSON-LD datePublished agree on 2026-12-16T05:35:39-08:00, 21:35:39 Asia/Shanghai. Exact value is publication metadata, not a closing time."
+    }
+  ],
+  "supporting_sources": [
+    {
+      "key": "matwings-biowings-identity",
+      "publisher": "天鹜科技",
+      "source_type": "newsroom",
+      "url": "https://www.matwings.com/site/news-detail/从模型到新药，天鹜科技推动蛋白质AI走向真实研发",
+      "title": "从模型到新药，天鹜科技推动蛋白质AI走向真实研发",
+      "published_at": "2026-08-20T00:00:00+08:00",
+      "published_on": "2026-08-20",
+      "date_precision": "day",
+      "body_sha256": "b534e9506c23d6343b24b7c4bbaece69bfdfe89973c0a4b845f92489e6e17226",
+      "normalized_sha256": "adad1c604a8418816091e20ed55892bea9bb0613632003c299146bf15f9dd796",
+      "observed_at": "2026-12-25T03:02:32.728644+00:00",
+      "http_date": "Fri, 25 Dec 2026 03:02:32 GMT",
+      "http_status": 200,
+      "snapshot_path": "work/edition-refresh-2026-12-25/finance/snapshots/matwings-biowings-identity.html",
+      "text_snapshot_path": "work/edition-refresh-2026-12-25/finance/snapshots/matwings-biowings-identity.txt",
+      "robots_url": "https://www.matwings.com/robots.txt",
+      "robots_snapshot_path": "work/edition-refresh-2026-12-25/finance/snapshots/www.matwings.com-robots.txt",
+      "robots_body_sha256": "04fb03df680d3768f63aa1785aa18f5e04fbb768810e27bd0a3494bcc7d6d6f0",
+      "robots_http_status": 200,
+      "robots_agent": "ChatGPT-User",
+      "robots_allowed": true,
+      "excerpt_spans": [
+        "2026年3月，天鹜科技发起设立上海生鹜医药科技有限公司（以下简称“生鹜医药”）"
+      ],
+      "excerpt": "2026年3月，天鹜科技发起设立上海生鹜医药科技有限公司（以下简称“生鹜医药”）",
+      "fact_contexts": [],
+      "evidence_note": "Identity/organisational context only; no funding amount or new investment edge inferred from this August article.",
+      "final_url": "https://www.matwings.com/site/news-detail/%E4%BB%8E%E6%A8%A1%E5%9E%8B%E5%88%B0%E6%96%B0%E8%8D%AF%EF%BC%8C%E5%A4%A9%E9%B9%9C%E7%A7%91%E6%8A%80%E6%8E%A8%E5%8A%A8%E8%9B%8B%E7%99%BD%E8%B4%A8AI%E8%B5%B0%E5%90%91%E7%9C%9F%E5%AE%9E%E7%A0%94%E5%8F%91"
+    }
+  ],
+  "rounds": [
+    {
+      "key": "biowings-therapeutics-2026-12-seed",
+      "recipient_slug": "biowings-therapeutics",
+      "title": "生鹜医药完成超亿元种子轮融资",
+      "stage": "种子轮",
+      "amount": "超1亿元人民币",
+      "amount_basis": "round",
+      "published_at": "2026-12-18T21:00:00+08:00",
+      "publication_date_precision": "minute",
+      "date_basis": "publication_date_not_completion_date",
+      "occurred_at": null,
+      "source_keys": [
+        "biowings-20261218-official-wire"
+      ],
+      "investors": [
+        {
+          "entity_slug": "qiming-venture-partners",
+          "evidence_name": "Qiming Venture Partners",
+          "source_keys": [
+            "biowings-20261218-official-wire"
+          ],
+          "role": "lead"
+        },
+        {
+          "entity_slug": "oriza-holdings",
+          "evidence_name": "Oriza Holdings",
+          "source_keys": [
+            "biowings-20261218-official-wire"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "3e-bioventures",
+          "evidence_name": "3E Bioventures",
+          "source_keys": [
+            "biowings-20261218-official-wire"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "medistar-capital",
+          "evidence_name": "Medistar Capital",
+          "source_keys": [
+            "biowings-20261218-official-wire"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "fortera-capital",
+          "evidence_name": "Fortera Capital",
+          "source_keys": [
+            "biowings-20261218-official-wire"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "matwings",
+          "evidence_name": "Matwings",
+          "source_keys": [
+            "biowings-20261218-official-wire"
+          ],
+          "role": "follow_on"
+        }
+      ],
+      "review_note": "公司于2026年12月18日宣布完成超1亿元人民币种子轮融资，启明创投领投，Oriza Holdings、3E Bioventures、Medistar Capital、Fortera Capital参与；孵化方Matwings明确追加投资并继续控股，因此记follow_on。其他投资方未具名，不连边。生鹜医药与天鹜科技分为两个主体；非Matwings此前融资的重复披露。公告日不作交割日。"
+    },
+    {
+      "key": "terray-therapeutics-2026-12-c",
+      "recipient_slug": "terray-therapeutics",
+      "title": "Terray完成1.57亿美元C轮融资",
+      "stage": "C轮",
+      "amount": "1.57亿美元",
+      "amount_basis": "round",
+      "published_at": "2026-12-16T05:35:39-08:00",
+      "publication_date_precision": "second",
+      "date_basis": "publication_date_not_completion_date",
+      "occurred_at": null,
+      "source_keys": [
+        "terray-20261216-official"
+      ],
+      "investors": [
+        {
+          "entity_slug": "apandion",
+          "evidence_name": "Apandion",
+          "source_keys": [
+            "terray-20261216-official"
+          ],
+          "role": "lead"
+        },
+        {
+          "entity_slug": "nvidia",
+          "evidence_name": "NVIDIA",
+          "source_keys": [
+            "terray-20261216-official"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "jane-street",
+          "evidence_name": "Jane Street",
+          "source_keys": [
+            "terray-20261216-official"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "perceptive-advisors",
+          "evidence_name": "Perceptive Advisors",
+          "source_keys": [
+            "terray-20261216-official"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "balyasny-asset-management",
+          "evidence_name": "Balyasny Asset Management",
+          "source_keys": [
+            "terray-20261216-official"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "xtx-ventures",
+          "evidence_name": "XTX Ventures",
+          "source_keys": [
+            "terray-20261216-official"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "maverick-capital",
+          "evidence_name": "Maverick Capital",
+          "source_keys": [
+            "terray-20261216-official"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "bedford-ridge-capital",
+          "evidence_name": "Bedford Ridge Capital",
+          "source_keys": [
+            "terray-20261216-official"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "madrona-ventures",
+          "evidence_name": "Madrona Ventures",
+          "source_keys": [
+            "terray-20261216-official"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "alexandria-venture-investments",
+          "evidence_name": "Alexandria Venture Investments",
+          "source_keys": [
+            "terray-20261216-official"
+          ],
+          "role": "participant"
+        },
+        {
+          "entity_slug": "digitalis-ventures",
+          "evidence_name": "Digitalis Ventures",
+          "source_keys": [
+            "terray-20261216-official"
+          ],
+          "role": "participant"
+        }
+      ],
+      "review_note": "Terray于2026年12月16日官网披露1.57亿美元C轮融资，Apandion领投，NVIDIA、Jane Street、Perceptive Advisors、Balyasny Asset Management、XTX Ventures、Maverick Capital、Bedford Ridge Capital、Madrona Ventures、Alexandria Venture Investments及Digitalis Ventures参与。轮次总额不分摊为每家投资额。官网仅提及既有合作进度，未据此新增BMS或Gilead合作边。发布时间不作交割日。"
+    }
+  ],
+  "unresolved": []
+}

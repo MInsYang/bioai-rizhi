@@ -94,7 +94,8 @@ test('funding results remain usable if another endpoint fails and a stale route 
 });
 test('the front page and Hot atlas both expose the funding route, with dependencies loaded in order',()=>{
   const html=fs.readFileSync('dist/index.html','utf8');
-  assert.equal(source.match(/href="#hot\/finance"/g).length,2);
+  assert.match(source,/href="#hot\/finance"/);
+  assert.match(source,/\["#hot\/finance", tr\("投融资"\)\]/);
   assert(html.includes('/finance.js?v=')&&html.indexOf('/finance.js?v=')<html.indexOf('/app.js?v='));
   assert.match(source,/current === 'hot' && slug === 'finance'/);
 });

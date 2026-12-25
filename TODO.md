@@ -1,6 +1,15 @@
-# TODO · 实际状态（2026-12-16）
+# TODO · 实际状态（2026-12-25）
 
 本文件区分已完成、仍需观测与依赖外部条件的事项。不用“代码存在”代替真实数据接入，也不把未来产品设想自动勾成完成。
+
+## 2026-12-25 双刊与来源
+
+- [x] 双栏头版从公开视图读取产业动态、重点期刊、核验事件与公司数量。选读依赖近 30 天仍可公开的记录。纯文字偏好仅保存在当前浏览器，选读手动切换。官网速览独立展示标题，排除正文、摘要和报告引用。
+- [x] 按[生鹜医药供稿](https://www.prnewswire.com/news-releases/biowings-therapeutics-raises-over-rmb-100-million-in-seed-financing-to-develop-better-medicines-through-ai-protein-engineering-302971322.html)及 [Terray 官网公告](https://www.terraytx.ai/news/terray-series-c-157million/)补入两笔融资和 17 条具名投资关系。公开接口共 33 组、200 条。两篇公告只按单篇短摘录接纳，未开启自动轮询。保留[核对清单](docs/bootstrap/bioai_funding_refresh_20261225_v1.json)与原始内容校验值，完整离线证据不随公开代码分发。
+- [x] 天鹜科技三个已审核官网栏目标题改为 h2，原域名、路径、目录采集范围不变。运行 scripts/refresh_matwings_titles.py 的 refresh(conn) 后，Cloudflare 三个任务均成功，共新增 8 条无正文的目录记录。原始种子保持校验值，重建时先激活栏目，再在同一来源合同上重放标题规则更新。
+- [x] 迁移 019 将 Crossref、Recursion、Isomorphic Labs、Owkin 与百曜科技的多页扫描改为每 3 小时。每小时派发、PubMed 与 Europe PMC 原有频率保持不变。
+- [ ] 观察完整 UTC 日的 Cloudflare Queues 实际用量、失败与重试，核对北京时间 07 时的派发。按 48 小时样本估算日均约 8,282 次操作，未计入其他项目和额外重试。
+- [ ] 11:25（北京时间）检查仍有 5 个来源告警。BioNTech 一栏、Novartis 两栏超过 48 小时未成功，另有 ELIX 与 10x Genomics 最近请求失败。核对公开替代入口及恢复情况，保留访问限制。
 
 ## 2026-12-16 公司与融资
 

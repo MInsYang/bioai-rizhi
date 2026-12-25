@@ -141,21 +141,53 @@
     const recordTopics = r.topics || r.classification?.topic_ids || [];
     return `<article class="record"><div class="record-meta"><span class="pill ${a?.status === "preprint" ? "gold" : "green"}">${a ? (a.status === "preprint" ? tr("预印本") + (a.version ? " · v" + a.version : tr(" · 版本未标注")) : tr("学术索引收录")) : tr("原文线索")}</span><span>${esc(a?.journal || r.source_name)}${a?.journal ? " · " + esc(r.source_name) : ""}</span><time>${r.published_at ? (new Date(r.published_at) > new Date() ? tr("来源刊期（晚于当前日期） ") : "") + date(r.published_at) : tr("收录于 ") + date(r.fetched_at)}</time></div><h3 data-source-original><button data-record="${r.id}">${esc(r.title)}</button></h3><p>${esc(r.excerpt?.slice(0, 180) || tr("摘要暂未提供，点击查看原文。"))}</p><div class="record-foot">${r.company_slug ? `<a href="#company/${r.company_slug}">${esc(l.companyName(r))}</a>` : `<small>${a?.doi ? "DOI " + esc(a.doi) : tr("尚未转为已核验事件")}</small>`}<span>${anchor(r.canonical_url, tr("原文"))} · <a href="/records/${r.id}">${tr("分享页 ↗")}</a></span></div>${recordTopics.length ? `<div class="tags topic-tags">${recordTopics.map(t=>`<a class="tag" href="#topic/${esc(t)}">${esc(topicName(t))}</a>`).join("")}</div>` : ""}</article>`;
   }
+  // Copy is attached only to an eligible, published record. When it leaves
+  // the rolling window the desk falls back to the latest public titles.
+  const editionText = (cn, tw, en) => l.language === "en" ? en : l.language === "zh-Hant" ? tw : cn;
+  function editorNote(r) {
+    const t = editionText;
+    switch (r.id) {
+      case "17c9831a-03d3-4ad7-b9ac-9e4d031fa843":
+        return {
+          title: t("虚拟细胞如何模拟\n细胞间的相互作用？","虛擬細胞如何模擬\n細胞間的相互作用？","How do virtual cells model interactions?"),
+          summary: t("CellTRIP 利用多智能体强化学习，从单细胞数据推断细胞如何变化、如何彼此影响。","CellTRIP 利用多智能體強化學習，從單細胞資料推斷細胞如何變化、如何彼此影響。","CellTRIP uses multi-agent reinforcement learning to infer cell dynamics and interactions from single-cell data."),
+        };
+      case "390aca78-b599-476c-904c-f5ef2f3d48b2":
+        return {
+          title: t("Boltz-1 如何预测\n生物分子复合物结构？","Boltz-1 如何預測\n生物分子複合物結構？","How does Boltz-1 predict molecular structures?"),
+          summary: t("论文介绍了 Boltz-1 的结构预测方法，并公开训练代码、模型权重和评测资源，便于研究者复现和比较。","論文介紹了 Boltz-1 的結構預測方法，並公開訓練程式碼、模型權重和評測資源，便於研究者重現和比較。","The Boltz-1 paper describes its approach to structure prediction and shares code, weights and evaluation tools."),
+        };
+      case "67d22b4b-d11e-4dd6-b623-bc599e2b51bf":
+        return {
+          title: t("从单细胞数据出发，\n能还原组织布局吗？","從單細胞資料出發，\n能還原組織布局嗎？","Can AI reconstruct tissue from single-cell data?"),
+          summary: t("这篇文章介绍了 LUNA 如何从空间转录组学习组织布局，再根据基因表达推断细胞原来的位置。","這篇文章介紹了 LUNA 如何從空間轉錄組學習組織布局，再根據基因表現推斷細胞原來的位置。","A look at how LUNA learns tissue organization from spatial transcriptomics and estimates cell positions from gene expression."),
+        };
+      case "4bb4bf5e-e817-451c-96c7-fff3c833a4bb":
+        return {tag:t("临床进展","臨床進展","Clinical"),title:t("晶泰科技与溪砾科技的 RTX-117 完成中国 I 期临床","晶泰科技與溪礫科技合作研發的 RTX-117 完成中國 I 期臨床試驗","XtalPi and collaborators complete a Phase I trial of RTX-117 in China")};
+      case "fd17cf72-45d1-449e-a6bb-2fec1d68b1fd":
+        return {tag:t("研发工具","研發工具","R&D tools"),title:t("晶泰科技升级 PatSight，新增专利分子构效关系分析功能","晶泰科技升級 PatSight，新增專利分子構效關係分析功能","XtalPi adds structure–activity analysis to its PatSight patent platform")};
+      case "72988ef8-fae0-55c4-a8b4-fad28c5edd77":
+        return {tag:tr("投融资"),title:t("生鹜医药完成超亿元种子轮融资，启明创投领投","生鶩醫藥完成超億元種子輪融資，啟明創投領投","Biowings raises over RMB 100 million in seed funding led by Qiming")};
+      case "11edb3e7-1e56-5a37-9e40-4aef93bb81f8":
+        return {tag:tr("投融资"),title:t("Terray 完成 1.57 亿美元 C 轮融资，推进 AI 小分子药物研发","Terray 完成 1.57 億美元 C 輪融資，推進 AI 小分子藥物研發","Terray raises $157 million in Series C funding for AI drug discovery")};
+    }
+  }
   function newspaperRecord(r, lead = false) {
     const indexed = isDirectory(r);
-    const label = r.source_type === "funding_clip" ? r.source_name : r.academic?.journal || l.companyName(r) || r.source_name;
+    const note = !indexed && editorNote(r);
+    const label = note?.tag || r.academic?.journal?.replace(/^nature methods$/i,"Nature Methods") || l.companyName(r) || r.source_name;
     const when = indexed ? recordDate(r) : r.published_at && new Date(r.published_at) <= new Date() ? date(r.published_at) : tr("收录 ") + date(r.fetched_at);
     return `<article class="dispatch${lead ? ' lead-story' : ''}"${indexed ? ' data-content-level="index_metadata"' : ''}>
       <p class="dispatch-meta"><span data-source-original>${esc(label)}</span><time>${esc(when)}</time></p>
-      <h3 data-source-original><button data-record="${esc(r.id)}">${esc(r.title)}</button></h3>
+      <h3 data-source-original><button data-record="${esc(r.id)}">${esc(note?.title?.replace("\n","") || r.title)}</button></h3>
       ${indexed ? `<small>${tr("官方目录信息，正文未采集")}</small>` : ""}
       ${r.academic ? `<div class="article-ref">${r.academic.doi ? `<span>DOI ${esc(r.academic.doi)}</span>` : ""}${anchor(r.canonical_url, tr("原文"))}</div>` : ""}
     </article>`;
   }
-  function selectIndustryHeadlines(items) {
+  function selectIndustryHeadlines(items, chronological = false) {
     const eventSignal = r => Array.isArray(r.industry_classification?.event_types) && r.industry_classification.event_types.length > 0;
     const recentDate = r => Math.min(Date.parse(r.published_at || r.fetched_at) || 0, Date.parse(r.fetched_at) || Date.now());
-    return [...items].sort((a, b) => Number(eventSignal(b)) - Number(eventSignal(a)) || recentDate(b) - recentDate(a)).slice(0, 5);
+    return [...items].sort((a, b) => (!chronological && Number(eventSignal(b)) - Number(eventSignal(a))) || recentDate(b) - recentDate(a)).slice(0, 5);
   }
   async function frontpage(n) {
     // The navigation, search and guide can be used before any API call settles.
@@ -167,48 +199,74 @@
         return get();
       }
     };
-    const sources = [
+    const t = (cn, tw, en) => requestedLanguage === "en" ? en : requestedLanguage === "zh-Hant" ? tw : cn;
+    let seed;
+    try {
+      const snapshot = globalThis.document?.getElementById?.("edition-data")?.content?.textContent;
+      if (snapshot) seed = JSON.parse(snapshot);
+    } catch { /* Fall back to independent requests if the document is incomplete. */ }
+    const sources = seed ? [seed.overview, seed.industry, seed.ev, seed.papers, seed.links].map(data => Promise.resolve(data)) : [
       load(() => api("/api/overview")),
       load(() => api("/api/records?academic=false&days=30&limit=20")),
-      load(() => api("/api/events?days=0&limit=3")),
-      load(() => api("/api/records?academic=true&journal_tier=selected&days=30&limit=2")),
+      load(() => api("/api/events?days=0&limit=6")),
+      load(() => api("/api/records?academic=true&journal_tier=selected&days=30&limit=20")),
+      load(() => api("/api/edition-index")),
     ];
-    const pending = '<div class="press-pending" aria-busy="true"><span class="visually-hidden">' + tr("正在连接数据服务…") + '</span></div>';
+    const pending = '<p class="press-pending" aria-busy="true">' + tr("正在连接数据服务…") + '</p>';
     const draft = content.querySelector?.("#edition-query")?.value || "";
     const edition = new Date().toLocaleDateString(l.locale, { year: "numeric", month: "long", day: "numeric", weekday: "long", timeZone: "Asia/Shanghai" });
-    const section = (name, href, link, extra = "") => `<div class="desk-heading"><h2>${name}</h2>${extra}<a href="${href}">${link} <span aria-hidden="true">→</span></a></div>`;
+    const section = (name, href, link) => `<div class="desk-heading"><h2>${name}</h2><a href="${href}">${link} <span aria-hidden="true">→</span></a></div>`;
     const noData = (obj, message) => obj ? `<p class="no-copy">${message}</p>` : `<p class="no-copy">${tr("暂时无法读取此栏。")} <button data-refresh-edition>${tr("重试")}</button></p>`;
     const nav = [
-      ["#news", tr("新闻与文章")], ["#timeline", tr("产业进展")], ["#hot", tr("Hot 关系图")],
-      ["#academic", tr("学术进展")], ["#directory", tr("公司黄页")], ["/guides", tr("专题指南")], ["/briefings", tr("本周收录")],
+      ["#frontpage", tr("日知头版")], ["#news", tr("新闻与文章")], ["#timeline", tr("产业进展")], ["#academic", tr("学术进展")],
+      ["#hot/finance", tr("投融资")], ["#hot", tr("Hot 关系图")], ["#directory", tr("公司黄页")], ["/guides", tr("专题指南")],
     ];
+    const icon = path => `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="${path}"/></svg>`;
+    const symbols = [
+      "M12 2 21 7v10l-9 5-9-5V7z M3 7l9 5 9-5M12 12v10M8 4.3l9 5",
+      "M12 2 22 7 12 12 2 7zM2 12l10 5 10-5M2 17l10 5 10-5",
+      "M4 19c8 0 16-7 16-16M4 12c5 0 9-4 9-9M5 21a2 2 0 1 0-2-2 2 2 0 0 0 2 2zM14 18h7m-3.5-3.5v7",
+      "M2 13h5l3-9 4 16 3-9 2 2h3",
+      "M4.2 12.4l8.2-8.2a5.2 5.2 0 0 1 7.4 7.4l-8.2 8.2a5.2 5.2 0 0 1-7.4-7.4zM8.5 8.5l7 7",
+    ];
+    const arrow = icon("M4 12h16m-6-6 6 6-6 6");
+    const preference = "bioai.cover.textOnly";
+    let textOnly = false;
+    try { textOnly = globalThis.localStorage?.getItem(preference) === "1"; } catch { /* storage is optional */ }
+    const artwork = '<img src="/assets/blue-ribbon.webp" width="1774" height="887" alt="" fetchpriority="high">';
+    const guide = `<div class="cover-kicker">${tr("专题指南")}</div>
+      <h2>${tr("如何比较虚拟细胞模型？")}</h2>
+      <p>${tr("从预测任务、数据和评估方法，读懂论文里的模型表现。")}</p>
+      <a class="cover-link" href="/guides/virtual-cell-models">${tr("读专题")} ${arrow}</a>`;
     content.innerHTML = `<div class="newspaper">
       <header class="press-head">
-        <div class="press-bar"><time>${esc(edition)}</time><div class="press-tools">
-          <a href="#daily">${tr("每日摘要")}</a><a href="#connect">${tr("MCP 与订阅")}</a>
-          ${l.control("frontpage-language")}<label class="theme-control" for="frontpage-theme"><span class="visually-hidden" data-theme-label>配色</span><select id="frontpage-theme" data-theme-select aria-label="配色"><option value="auto">跟随时间</option><option value="day">日间</option><option value="night">夜间</option></select></label>
-        </div></div>
         <div class="press-name">
           <div class="imprint"><span class="ink-mark" aria-hidden="true"></span><div><h1>${tr("BioAI 日知")}</h1><p>AI × LIFE SCIENCE <span>${tr("连接生物与智能，追踪每一步进展。")}</span></p></div></div>
-          <form id="edition-search" role="search"><input id="edition-query" type="search" name="q" value="${esc(draft)}" maxlength="160" required aria-label="${tr("搜索新闻文章")}" placeholder="${tr("搜索公司动态、论文或模型")}"><button aria-label="${tr("搜索")}"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button></form>
+          <form id="edition-search" role="search"><button aria-label="${tr("搜索")}">${icon("M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0m-2 6 6 6")}</button><input id="edition-query" type="search" name="q" value="${esc(draft)}" maxlength="160" required aria-label="${tr("搜索新闻文章")}" placeholder="${tr("搜索公司动态、论文或模型")}"></form>
+          <div class="press-tools">
+            ${l.control("frontpage-language")}<label class="theme-control" for="frontpage-theme"><span class="visually-hidden" data-theme-label>配色</span><select id="frontpage-theme" data-theme-select aria-label="配色"><option value="auto">跟随时间</option><option value="day">日间</option><option value="night">夜间</option></select></label>
+            <a href="#connect">${icon("M4 5a15 15 0 0 1 15 15M4 11a9 9 0 0 1 9 9M5 17a1.5 1.5 0 1 1 0 3 1.5 1.5 0 1 1 0-3")} ${tr("MCP 与订阅")}</a>
+          </div>
         </div>
-        <nav class="press-nav" aria-label="${tr("栏目导读")}">${nav.map(([href, name])=>`<a href="${href}">${name}</a>`).join("")}<a class="desk-access" href="#overview">${tr("全站看板")} <span aria-hidden="true">↗</span></a></nav>
+        <nav class="press-nav" aria-label="${tr("栏目导读")}">${nav.map(([href,name],i)=>`<a href="${href}"${i===0?' aria-current="page"':''}>${name}</a>`).join("")}<a class="desk-access" href="#overview">${icon("M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z")} ${tr("全站看板")}</a></nav>
       </header>
+      <div class="edition-date"><time>${esc(edition)}</time><a class="mobile-desk" href="#overview">${tr("全站看板")}</a><a href="#daily">${tr("每日摘要")} ↗</a></div>
       <div class="press-cover">
-        <section class="dispatches">${section(tr("行业动态"), "#news", tr("全部动态"), `<a class="fund-shortcut" href="#hot/finance">${tr("投融资")} ↗</a>`)}
+        <section class="cover-feature" aria-label="${t("本期选读","本期選讀","Editor's picks")}">
+          <div class="cover-art" aria-hidden="true">${textOnly ? "" : artwork}</div>
+          <button class="cover-mode" aria-pressed="${textOnly}">${icon("M4 5h16M4 12h12M4 19h16")} ${t("纯文字","純文字","Text only")}</button>
+          <div data-edition="feature" aria-live="polite">${guide}</div>
+          <div class="cover-switch" hidden>
+            <button data-step="-1" aria-label="${t("上一篇","上一篇","Previous story")}">${icon("m15 6-6 6 6 6")}</button>
+            <span data-edition="counter"></span>
+            <button data-step="1" aria-label="${t("下一篇","下一篇","Next story")}">${icon("m9 6 6 6-6 6")}</button>
+          </div>
+        </section>
+        <section class="dispatches">${section(tr("行业动态"), "#news", tr("全部动态"))}
           <div data-edition="industry">${pending}</div>
         </section>
-        <a class="cover-feature" href="/guides/virtual-cell-models">
-          <img src="/assets/cell-study.webp" width="1586" height="992" alt="" fetchpriority="high">
-          <span class="figure-note">${tr("AI 生成示意图")}</span>
-          <div><span class="cover-kicker">${tr("专题指南")} <i></i> 01</span>
-            <h2>${tr("如何比较虚拟细胞模型？")}</h2>
-            <p>${tr("从预测任务、数据和评估方法，读懂论文里的模型表现。")}</p>
-            <span class="cover-link">${tr("读专题")} <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
       </div>
-      <nav class="beat-strip" aria-label="${tr("研究主题")}"><strong>${tr("研究主题")}</strong>${focusTopics.map(([id, name])=>`<a href="#topic/${id}">${tr(name)} <span aria-hidden="true">↗</span></a>`).join("")}</nav>
+      <nav class="beat-strip" aria-label="${tr("研究主题")}"><strong>${tr("研究主题")}</strong>${focusTopics.map(([id, name],i)=>`<a href="#topic/${id}">${icon(symbols[i])} ${tr(name)}</a>`).join("")}</nav>
       <div class="press-columns">
         <section>${section(tr("重点期刊"), "#academic", tr("学术进展"))}
           <div data-edition="papers">${pending}</div>
@@ -217,18 +275,53 @@
           <div data-edition="ev">${pending}</div>
         </section>
       </div>
+      <div data-edition="links"></div>
       <div class="reader-links">
         <a href="#directory"><span>${tr("公司黄页")} <span data-edition="companies">…</span> ↗</span><p>${tr("按中英文名和品牌别名，查公司官网与披露记录。")}</p></a>
         <a href="#daily"><span>${tr("每日摘要")} ↗</span><p>${tr("每天北京时间 08:00，汇总前 24 小时收录的原文。")}</p></a>
         <a href="#connect"><span>${tr("MCP 与订阅")} ↗</span><p>${tr("用 RSS 订阅更新，或让 AI 助手检索本站资料。")}</p></a>
       </div>
-      <footer class="press-foot"><div><a href="https://wanxiang-shengyuan.pages.dev/">${tr("万相生元")} ↗</a> · ${tr("标题、摘要与证据保留原始来源语言。")}</div>
+      <footer class="press-foot"><div><a href="/briefings">${tr("本周收录")} ↗</a> · <a href="https://wanxiang-shengyuan.pages.dev/">${tr("万相生元")} ↗</a> · ${tr("标题、摘要与证据保留原始来源语言。")}</div>
         <a href="#sources">${tr("最近成功采集")} <span data-edition="date">…</span> · ${tr("信息来源")} ↗</a></footer>
     </div>`;
+    const mode = content.querySelector?.(".cover-mode");
+    if (mode) mode.onclick = () => {
+      textOnly = !textOnly;
+      mode.setAttribute("aria-pressed", String(textOnly));
+      content.querySelector(".cover-art").innerHTML = textOnly ? "" : artwork;
+      try { globalThis.localStorage?.setItem(preference, textOnly ? "1" : "0"); } catch { /* keep the in-page choice */ }
+    };
     const update = (section, html) => {
       if (n !== epoch || requestedLanguage !== l.language) return;
       const part = content.querySelector?.('[data-edition="' + section + '"]');
       if (part) part.innerHTML = html;
+    };
+    const feature = papers => {
+      if (n !== epoch || requestedLanguage !== l.language) return;
+      const picks = papers.filter(r => !isDirectory(r) && editorNote(r)?.summary).slice(0,3);
+      if (!picks.length) return;
+      let slide = 0;
+      const show = () => {
+        const r = picks[slide], note = editorNote(r);
+        const journal = r.academic?.journal?.replace(/^nature methods$/i,"Nature Methods") || r.source_name;
+        update("feature", `<div class="cover-kicker">${t("本期选读","本期選讀","Editor's picks")}</div>
+          <h2>${esc(note.title).replace("\n","<br>")}</h2>
+          <p>${esc(note.summary)}</p>
+          <div class="feature-byline"><span data-source-original>${esc(journal)}</span><time>${date(r.published_at || r.fetched_at)}</time></div>
+          <button class="cover-link" data-record="${esc(r.id)}">${t("查看论文","查看論文","View paper")} ${arrow}</button>`);
+        update("counter", `<b>0${slide+1}</b> / 0${picks.length}`);
+      };
+      const controls = content.querySelector?.(".cover-switch");
+      if (controls && picks.length > 1) {
+        controls.hidden = false;
+        controls.onclick = event => {
+          const step = event.target.closest("[data-step]");
+          if (!step) return;
+          slide = (slide + Number(step.dataset.step) + picks.length) % picks.length;
+          show();
+        };
+      }
+      show();
     };
     const display = [
       o => {
@@ -236,12 +329,28 @@
         update("date", o?.last_success_at ? date(o.last_success_at, true) : tr("尚无记录"));
       },
       industry => {
-        const industryHeadlines = selectIndustryHeadlines(industry?.items || []).slice(0,4);
+        const industryHeadlines = selectIndustryHeadlines(industry?.items || [], true).slice(0,4);
         update("industry", industryHeadlines.length ? newspaperRecord(industryHeadlines[0], true) + industryHeadlines.slice(1).map(r => newspaperRecord(r)).join("") : noData(industry, tr("近 30 天暂未收录符合主题的公司原文。可浏览历史内容，或检查来源更新状态。")));
       },
-      ev => update("ev", ev?.items?.length ? ev.items.map(e=>`<article class="dispatch event-entry"><p class="dispatch-meta"><span>${esc(l.label(types[e.event_type] || e.event_type))}</span><time>${date(e.display_date)}</time></p>
-            <h3 data-source-original><button data-event="${esc(e.id)}">${esc(e.title)}</button></h3></article>`).join("") : noData(ev, tr("尚无近期已核验事件"))),
-      papers => update("papers", papers?.items?.length ? papers.items.map(r=>newspaperRecord(r)).join("") : noData(papers, tr("当前窗口暂无收录，学术版可查看历史记录。"))),
+      ev => {
+        const deals = ev?.items?.slice(0,4);
+        update("ev", deals?.length ? deals.map(e=>`<article class="dispatch event-entry"><p class="dispatch-meta"><span>${esc(l.label(types[e.event_type] || e.event_type))}</span><time>${date(e.display_date)}</time></p>
+          <h3 data-source-original><button data-event="${esc(e.id)}">${esc(e.title)}</button></h3></article>`).join("") : noData(ev, tr("尚无近期已核验事件")));
+      },
+      papers => {
+        feature(papers?.items || []);
+        update("papers", papers?.items?.length ? papers.items.slice(0,4).map(r=>newspaperRecord(r)).join("") : noData(papers, tr("当前窗口暂无收录，学术版可查看历史记录。")));
+      },
+      links => {
+        const rows = links?.items?.filter(item => isDirectory(item)) || [];
+        if (rows.length) update("links", `<section class="index-desk">
+          ${section(t("官网速览","官網速覽","From company websites"), "#directory", tr("公司黄页"))}
+          <p class="index-note">${tr("仅收录官方列表中的标题、发布日期与原始链接；未采集摘要或正文。")}</p>
+          <div>${rows.map(r=>`<article class="dispatch" data-content-level="index_metadata">
+            <p class="dispatch-meta"><span data-source-original>${esc(l.companyName(r) || r.source_name)}</span><time>${esc(recordDate(r))}</time></p>
+            <h3 data-source-original><button data-record="${esc(r.id)}">${esc(r.title)}</button></h3>
+          </article>`).join("")}</div></section>`);
+      },
     ];
     await Promise.all(sources.map((request, i) => request.then(display[i], () => display[i](null))));
   }

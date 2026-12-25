@@ -59,3 +59,30 @@ test('search and topic navigation use the source API across all dates; paginatio
   assert.equal(newsState.q,'');assert.equal(newsState.kind,'');
   assert.match(code,/!p\.closest\("#registry-root"\)/);
 });
+
+test('the cover only displays notes for visible records and keeps title-only entries separate',async()=>{
+  let count=0;
+  const f=front(()=>{count++;return {items:[]};});
+  const seed={overview:{companies:4},industry:{items:[]},ev:{items:[]},
+    links:{items:[{id:'index',title:'From the index',content_level:'index_metadata',company_name:'Publisher'},
+                  {id:'article',title:'Not an index'}]},
+    papers:{items:[{id:'17c9831a-03d3-4ad7-b9ac-9e4d031fa843',title:'Using multi-agent reinforcement learning to infer virtual cell models representing cell dynamics and interactions with CellTRIP',academic:{journal:'Nature Computational Science'},published_at:'2026-12-21'}]}};
+  f.ctx.document={getElementById:key=>key==='edition-data'?{content:{textContent:JSON.stringify(seed)}}:null};
+  await f.render();
+  assert.equal(count,0);
+  assert.match(f.content.innerHTML,/href="#hot\/finance"/);
+  assert.match(f.content.innerHTML,/blue-ribbon\.webp/);
+  assert.doesNotMatch(f.content.innerHTML,/cell-study|autoplay/);
+  assert.match(f.columns.get('feature').innerHTML,/CellTRIP/);
+  assert.match(f.columns.get('links').innerHTML,/From the index/);
+  assert.doesNotMatch(f.columns.get('links').innerHTML,/Not an index/);
+  assert.doesNotMatch(f.columns.get('papers').innerHTML,/From the index/);
+  f.columns.clear();
+  seed.papers.items=[];
+  await f.render();
+  assert.ok(!f.columns.has('feature'));
+  assert.doesNotMatch(f.content.innerHTML,/CellTRIP/);
+  assert.match(f.content.innerHTML,/guides\/virtual-cell-models/);
+  const rows=[{id:'old',published_at:'2026-11-15',industry_classification:{event_types:['funding']}},{id:'new',published_at:'2026-12-03'}];
+  assert.equal(f.ctx.selectIndustryHeadlines(rows,true)[0].id,'new');
+});

@@ -205,3 +205,41 @@ test('PostgreSQL weekly/sitemap/digest queries share source, scope and journal g
     }
   }
 });
+
+test('front page uses separate live publication and title-only scopes with inert escaped data', async () => {
+  const queries=[];
+  const malicious = '</template><img onerror="boom">';
+  const db={async query(text,params) {
+    queries.push({text,params});
+    if(text.includes('WITH headlines AS'))return [{id:'listing',title:'Company title only',content_level:'index_metadata'}];
+    if(text.includes('WITH candidates AS'))return [
+      {id:'article',title:malicious,academic:null,listing_time:'2026-12-12',rn:1},
+      {id:'paper',title:'Journal paper',academic:{journal:'Nature'},rn:1},
+    ];
+    return [{slug:'test',name_en:'Test',total:'3'}];
+  }};
+  const response=await publication(req('/'),env,db,async path=>{
+    assert.equal(path,'/api/events');
+    return {items:[{id:'one',title:'Funding',event_type:'funding',details:{secret:'not-in-bootstrap'}}]};
+  });
+  const html=await response.text();
+  const bootstrap=html.match(/<template id="edition-data">([^]*?)<\/template>/)[1];
+  assert.equal(response.headers.get('cache-control'),'no-store');
+  assert.doesNotMatch(html,/<img onerror|not-in-bootstrap/);
+  assert.doesNotMatch(html.split('<template id=')[0],/Company title only/);
+  assert.match(bootstrap,/&lt;\/template&gt;/);
+  assert.match(bootstrap,/Company title only/);
+  assert.match(bootstrap,/Journal paper/);
+  assert.doesNotMatch(bootstrap,/listing_time|raw_payload/);
+  const main=queries.find(q=>q.text.includes('WITH candidates AS'));
+  assert.match(main.text,/content_level' IS DISTINCT FROM 'index_metadata'/);
+  assert.match(main.text,/ai_related/);
+  assert.match(main.text,/interval '30 days'/);
+  assert.ok(main.params.length>0);
+  const links=queries.find(q=>q.text.includes('WITH headlines AS'));
+  assert.match(links.text,/not_fetched/);
+  assert.match(links.text,/FROM public_resources/);
+  const refresh=await publication(req('/api/edition-index'),env,db,()=>assert.fail());
+  assert.equal((await refresh.json()).items[0].content_level,'index_metadata');
+  assert.equal(queries.at(-1).text,links.text);
+});
