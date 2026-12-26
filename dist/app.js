@@ -135,11 +135,11 @@
   function directoryNotice(r) {
     return `<aside class="note-banner" data-content-level="index_metadata"><strong>${tr("官方目录信息，正文未采集")}</strong><p>${tr("仅收录官方列表中的标题、发布日期与原始链接；未采集摘要或正文。")}</p><p>${tr("目录来源")}：${anchor(r.provenance?.index_url, tr("官方新闻目录"))} · ${esc(tr("目录获取时间：{date}", {date:r.provenance?.index_fetched_at || tr("未知")}))}</p></aside>`;
   }
-  function recordCard(r) {
+  function recordCard(r, digest = false) {
     if (isDirectory(r)) return `<article class="record" data-content-level="index_metadata"><div class="record-meta"><span class="pill gold">${tr("官方目录信息，正文未采集")}</span><span>${esc(r.source_name)}</span><time>${esc(recordDate(r))}</time></div><h3 data-source-original><button data-record="${esc(r.id)}">${esc(r.title)}</button></h3><div class="record-foot">${r.company_slug ? `<a href="#company/${esc(r.company_slug)}">${esc(l.companyName(r))}</a>` : ''}<span>${anchor(r.canonical_url,tr("官方链接"))} · <a href="/records/${esc(r.id)}">${tr("分享页 ↗")}</a></span></div></article>`;
     const a = r.academic;
     const recordTopics = r.topics || r.classification?.topic_ids || [];
-    return `<article class="record"><div class="record-meta"><span class="pill ${a?.status === "preprint" ? "gold" : "green"}">${a ? (a.status === "preprint" ? tr("预印本") + (a.version ? " · v" + a.version : tr(" · 版本未标注")) : tr("学术索引收录")) : tr("原文线索")}</span><span>${esc(a?.journal || r.source_name)}${a?.journal ? " · " + esc(r.source_name) : ""}</span><time>${r.published_at ? (new Date(r.published_at) > new Date() ? tr("来源刊期（晚于当前日期） ") : "") + date(r.published_at) : tr("收录于 ") + date(r.fetched_at)}</time></div><h3 data-source-original><button data-record="${r.id}">${esc(r.title)}</button></h3><p>${esc(r.excerpt?.slice(0, 180) || tr("摘要暂未提供，点击查看原文。"))}</p><div class="record-foot">${r.company_slug ? `<a href="#company/${r.company_slug}">${esc(l.companyName(r))}</a>` : `<small>${a?.doi ? "DOI " + esc(a.doi) : tr("尚未转为已核验事件")}</small>`}<span>${anchor(r.canonical_url, tr("原文"))} · <a href="/records/${r.id}">${tr("分享页 ↗")}</a></span></div>${recordTopics.length ? `<div class="tags topic-tags">${recordTopics.map(t=>`<a class="tag" href="#topic/${esc(t)}">${esc(topicName(t))}</a>`).join("")}</div>` : ""}</article>`;
+    return `<article class="record"><div class="record-meta"><span class="pill ${a?.status === "preprint" ? "gold" : "green"}">${a ? (a.status === "preprint" ? tr("预印本") + (a.version ? " · v" + a.version : tr(" · 版本未标注")) : tr("学术索引收录")) : tr("原文线索")}</span><span>${esc(a?.journal || r.source_name)}${a?.journal ? " · " + esc(r.source_name) : ""}</span><time>${digest===true ? (r.published_at ? editionText("来源发布 ","來源發布 ","Published ") + date(r.published_at) + " · " : "") + editionText("本站收录 ","本站收錄 ","Indexed ") + date(r.fetched_at,true) : r.published_at ? (new Date(r.published_at) > new Date() ? tr("来源刊期（晚于当前日期） ") : "") + date(r.published_at) : tr("收录于 ") + date(r.fetched_at)}</time></div><h3 data-source-original><button data-record="${r.id}">${esc(r.title)}</button></h3><p>${esc(r.excerpt?.slice(0, 180) || tr("摘要暂未提供，点击查看原文。"))}</p><div class="record-foot">${r.company_slug ? `<a href="#company/${r.company_slug}">${esc(l.companyName(r))}</a>` : `<small>${a?.doi ? "DOI " + esc(a.doi) : tr("尚未转为已核验事件")}</small>`}<span>${anchor(r.canonical_url, tr("原文"))} · <a href="/records/${r.id}">${tr("分享页 ↗")}</a></span></div>${recordTopics.length ? `<div class="tags topic-tags">${recordTopics.map(t=>`<a class="tag" href="#topic/${esc(t)}">${esc(topicName(t))}</a>`).join("")}</div>` : ""}</article>`;
   }
   // Copy is attached only to an eligible, published record. When it leaves
   // the rolling window the desk falls back to the latest public titles.
@@ -203,7 +203,7 @@
     let seed;
     try {
       const snapshot = globalThis.document?.getElementById?.("edition-data")?.content?.textContent;
-      if (snapshot) seed = JSON.parse(snapshot);
+      if (snapshot) { seed = JSON.parse(snapshot); globalThis.document?.getElementById?.("edition-data")?.remove?.(); }
     } catch { /* Fall back to independent requests if the document is incomplete. */ }
     const sources = seed ? [seed.overview, seed.industry, seed.ev, seed.papers, seed.links].map(data => Promise.resolve(data)) : [
       load(() => api("/api/overview")),
@@ -542,8 +542,10 @@
   }
   async function daily(n, day) {
     const d=await api('/api/digest'+(day?'?date='+encodeURIComponent(day):''));if(n!==epoch)return;
+    const earlier=d?.items.filter(r=>Date.parse(r.published_at)<Date.parse(d.window_start)).length || 0;
+    const note=earlier ? `<p class="source-state">${editionText(`其中 ${earlier} 条为较早发布、本期补录的原文。`,`其中 ${earlier} 條為較早發布、本期補錄的原文。`,`${earlier} earlier publications were indexed in this window.`)} <a class="text-link" href="/briefings">${tr("本周收录")} →</a></p>` : "";
     content.innerHTML=heading(tr("每日摘要"),'THE DAILY BRIEF',tr("北京时间每天 08:00 汇集前 24 小时新入库的主题原文。保留出处，不自动编造新闻或研究结论。"))+
-      (d?`<div class="section-head"><h2>${date(d.digest_date)}</h2><button data-copy="${location.origin+'/digest/'+String(d.digest_date).slice(0,10)}">${tr("复制日报链接")}</button></div><p class="source-state">${tr("窗口 {start} — {end} · 当前公开：{count} 条（最多选入 100 条）", {start: date(d.window_start,true), end: date(d.window_end,true), count: d.items.length})}</p><div class="panel">${d.items.map(recordCard).join('') || emptyDigest(d)}</div>`:empty(tr("首份日报尚未生成"),tr("调度运行到北京时间 08:00 后，这里会出现当天的摘要。"),'#news',tr("先浏览原文")));
+      (d?`<div class="section-head"><h2>${date(d.digest_date)}</h2><button data-copy="${location.origin+'/digest/'+String(d.digest_date).slice(0,10)}">${tr("复制日报链接")}</button></div><p class="source-state">${tr("窗口 {start} — {end} · 当前公开：{count} 条（最多选入 100 条）", {start: date(d.window_start,true), end: date(d.window_end,true), count: d.items.length})}</p>${note}<div class="panel">${d.items.map(r=>recordCard(r,true)).join('') || emptyDigest(d)}</div>`:empty(tr("首份日报尚未生成"),tr("调度运行到北京时间 08:00 后，这里会出现当天的摘要。"),'#news',tr("先浏览原文")));
   }
   async function connect(n) {
     const config=await api('/api/config');if(n!==epoch)return;

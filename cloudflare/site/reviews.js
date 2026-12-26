@@ -38,7 +38,7 @@ async function backlog(env,now) {
   return {backlog:count,oldest_seconds:!count?0:validCount(oldest)&&oldest>0?Math.max(0,Math.floor((now-oldest)/1000)):null};
 }
 
-async function measure(env,now){
+export async function measure(env,now){
   const cutoff=Date.parse(date(now));
   const [prior,today,current]=await Promise.all([
     usage(env,cutoff-DAY,cutoff).catch(()=>fallback),usage(env,cutoff,now).catch(()=>fallback),

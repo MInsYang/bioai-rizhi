@@ -3,6 +3,7 @@ import { selectedJournalSQL, selectJournal } from './journals.js';
 import { scopeEligibilitySQL, researchContentSQL } from './api.js';
 import { GUIDES, GUIDE_REVIEW_DATE, guideById, guideCards, guideIndexPage, guidePage, guideSchema, localizedGuide } from './guides.js';
 import { LANGUAGES, brandName, organizationName, languageUrl, requestLanguage, ownedText, localizedTopic, controlledLabel, companyName, localizedPublicError } from './locales.js';
+import { rescueIndexHeadlines, rescueReadEdition, rescueGetDigest, rescueWeeklyBriefing, rescueSitemapEntries } from './rescue-publication.js';
 
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const origin = (request, env) => new URL(env.SITE_ORIGIN || request.url).origin;
@@ -49,6 +50,7 @@ export function publicationRecordGate(params, alias = 'r') {
 // Company listings are a separate title-only desk. Never feed them to the
 // research journal filter, structured article list, briefing or digest.
 async function indexHeadlines(sql) {
+  if (sql?.rescue) return rescueIndexHeadlines(sql.rescue);
   const items = await sql.query(`WITH headlines AS (
     SELECT r.id,r.title,r.company_name,r.company_name_en,r.source_name,r.published_at,
       'index_metadata' AS content_level,
@@ -72,6 +74,7 @@ async function indexHeadlines(sql) {
 // Reuse the same publication gate as the briefing. Only the fields displayed on
 // the front page travel in the HTML. Do not cache an edition across requests.
 export async function readEdition(sql, apiRead) {
+  if (sql?.rescue) return rescueReadEdition(sql.rescue);
   const args = [], gate = publicationRecordGate(args);
   const [records, events, companies, links] = await Promise.all([
     sql.query(`WITH candidates AS (
@@ -105,6 +108,7 @@ export async function readEdition(sql, apiRead) {
 }
 
 export async function getDigest(sql, day) {
+  if (sql?.rescue) return rescueGetDigest(sql.rescue, day);
   const rows = await sql.query('SELECT * FROM daily_digests WHERE ($1::date IS NULL OR digest_date=$1::date) ORDER BY digest_date DESC LIMIT 1', [day || null]);
   if (!rows.length) return null;
   const digest = { ...rows[0] }, params = [digest.record_ids];
@@ -139,6 +143,7 @@ export function beijingWeek(at = new Date()) {
 }
 
 export async function getWeeklyBriefing(sql, at = new Date()) {
+  if (sql?.rescue) return rescueWeeklyBriefing(sql.rescue, beijingWeek(at));
   const window = beijingWeek(at), params = [window.start, window.end];
   const gate = publicationRecordGate(params);
   const range = `r.fetched_at >= $1::timestamptz AND r.fetched_at < $2::timestamptz AND ${gate}`;
@@ -174,7 +179,7 @@ const urlSet = (base, entries) => `<?xml version="1.0" encoding="UTF-8"?><urlset
 
 async function sitemapIndex(base, sql) {
   const params = [], gate = publicationRecordGate(params);
-  const rows = await sql.query(`SELECT
+  const rows = sql?.rescue ? [Object.fromEntries(sitemapKinds.map(kind => [kind, rescueSitemapEntries(sql.rescue, kind).length]))] : await sql.query(`SELECT
     (SELECT count(*) FROM companies c WHERE c.include_in_company_wall AND c.status='active') AS companies,
     (SELECT count(*) FROM public_resources r WHERE ${gate}) AS records,
     (SELECT count(*) FROM public_events) AS events,
@@ -196,7 +201,8 @@ async function sitemapPage(base, sql, kind, page) {
   if (!sitemapKinds.includes(kind) || !Number.isSafeInteger(page) || page < 1 || page > 50000) return missing('Sitemap page not found');
   const offset = (page - 1) * SITEMAP_PAGE_SIZE;
   let rows;
-  if (kind === 'companies') rows = await sql.query('SELECT c.slug FROM companies c WHERE c.include_in_company_wall AND c.status=\'active\' ORDER BY c.slug LIMIT $1 OFFSET $2', [SITEMAP_PAGE_SIZE, offset]);
+  if (sql?.rescue) rows = rescueSitemapEntries(sql.rescue, kind).slice(offset, offset + SITEMAP_PAGE_SIZE);
+  else if (kind === 'companies') rows = await sql.query('SELECT c.slug FROM companies c WHERE c.include_in_company_wall AND c.status=\'active\' ORDER BY c.slug LIMIT $1 OFFSET $2', [SITEMAP_PAGE_SIZE, offset]);
   else if (kind === 'events') rows = await sql.query('SELECT e.id FROM public_events e ORDER BY e.id LIMIT $1 OFFSET $2', [SITEMAP_PAGE_SIZE, offset]);
   else {
     const params = [], gate = publicationRecordGate(params), limitParameter = '$' + (params.length + 1), offsetParameter = '$' + (params.length + 2);
@@ -330,10 +336,12 @@ export async function publication(request, env, sql, apiRead) {
     title = t('{day} 日报', {day:id}) + ' · ' + brandName(language);
     description = t('北京时间 08:00 汇总前 24 小时新入库原文的冻结选集，最多 100 条。公开范围与来源验证在阅读时复核。');
     noindex = digest.items.length === 0;
+    const earlier=digest.items.filter(r=>Date.parse(r.published_at)<Date.parse(digest.window_start)).length;
+    const lateNote=earlier ? `<p class="source-note">${language==='en'?`${earlier} earlier publications were indexed in this window.`:language==='zh-Hant'?`其中 ${earlier} 條為較早發布、本期補錄的原文。`:`其中 ${earlier} 条为较早发布、本期补录的原文。`}</p>` : '';
     const summary=digest.window_summary;
     const directoryOnly=summary?.total>0 && summary.total===summary.index_only;
     const reason=directoryOnly ? `<p class="source-note">${escape(t('本期新增的 {count} 条公开记录均为目录，仅含标题和链接。日报只收录有正文或摘要的相关内容。',{count:summary.total}))}</p>` : '';
-    body = `<article class="publication-article" data-publication-view="digest"><h1>${escape(title)}</h1><p>${escape(description)}</p><p class="source-note">${escape(t('当前公开 {count} 条；窗口 {start} 至 {end}。来源发布日期与本站收录时间分别保留，选集不是全部行业新闻。', {count:digest.items.length,start:digest.window_start || t('未提供'),end:digest.window_end || t('未提供')}))}</p>${reason || recordList(digest.items, language, explicit, '此期当前没有公开可见的原文。来源撤销或范围调整后，冻结选集也会在阅读时收回不再公开的项目。')}<p><a href="${escape(link('/briefings'))}">${escape(t('查看实时的本周收录 →'))}</a></p></article>`;
+    body = `<article class="publication-article" data-publication-view="digest"><h1>${escape(title)}</h1><p>${escape(description)}</p><p class="source-note">${escape(t('当前公开 {count} 条；窗口 {start} 至 {end}。来源发布日期与本站收录时间分别保留，选集不是全部行业新闻。', {count:digest.items.length,start:digest.window_start || t('未提供'),end:digest.window_end || t('未提供')}))}</p>${lateNote}${reason || recordList(digest.items, language, explicit, '此期当前没有公开可见的原文。来源撤销或范围调整后，冻结选集也会在阅读时收回不再公开的项目。')}<p><a href="${escape(link('/briefings'))}">${escape(t('查看实时的本周收录 →'))}</a></p></article>`;
     schema = collectionSchema(title, description, pageUrl, recordLinks(digest.items, base, language, explicit), language);
   } else if (kind === 'connect') {
     title = t('连接你的 AI') + ' · ' + brandName(language) + ' MCP';
@@ -341,7 +349,7 @@ export async function publication(request, env, sql, apiRead) {
     body = `<article class="publication-article" data-publication-view="connect"><h1>${escape(title)}</h1><p>${escape(description)}</p><p>MCP: ${escape(base)}/mcp</p><p>${escape(t('MCP 五项只读工具均支持可选 language：zh-CN、zh-Hant 或 en。未指定时保持旧调用的文案；指定语言只本地化说明和受控标签，来源原文保持原始语言。'))}</p><pre><code>${escape(JSON.stringify({name:'search_resources',arguments:{topic:'virtual-cell',language,limit:20}}, null, 2))}</code></pre><p><a href="${escape(link('/feed.xml'))}">${escape(t('订阅 RSS →'))}</a> · <a href="${escape(link('/guides'))}">${escape(t('阅读证据指南 →'))}</a></p></article>`;
     schema = pageSchema('WebPage', title, description, pageUrl, language);
   } else {
-    const {records,events,companies,edition} = sql?.query ? await readEdition(sql,apiRead) : {
+    const {records,events,companies,edition} = sql?.query || sql?.rescue ? await readEdition(sql,apiRead) : {
       records: await apiRead('/api/records', { days: '0', limit: '8' }),
       events: await apiRead('/api/events', { days: '0', limit: '6' }),
       companies: await apiRead('/api/companies', { limit: '8' }),

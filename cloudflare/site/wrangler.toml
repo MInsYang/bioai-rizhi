@@ -52,5 +52,14 @@ head_sampling_rate = 1
 
 # Set INGEST_QUEUE_ID in the deployed environment for per-queue usage.
 [vars]
+PUBLIC_BACKEND = "cloudflare-sqlite"
 SITE_ORIGIN = "https://bioai-rizhi.pages.dev"
 GITHUB_URL = "https://github.com/MInsYang/bioai-rizhi"
+
+[[durable_objects.bindings]]
+name = "RECOVERY"
+class_name = "BioaiLibrary"
+
+[[migrations]]
+tag = "v1-library"
+new_sqlite_classes = ["BioaiLibrary"]

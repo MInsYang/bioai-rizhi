@@ -5,6 +5,7 @@ on:
     - cron: '23 1 * * *'
 permissions:
   contents: read
+  id-token: write
 concurrency:
   group: bioai-daily-operations
   cancel-in-progress: false
@@ -38,7 +39,24 @@ jobs:
           DATABASE_URL: ${{ secrets.BIOAI_BACKUP_DATABASE_URL }}
           BIOAI_SITE_ORIGIN: ${{ vars.BIOAI_SITE_ORIGIN }}
         run: python scripts/operations.py health --report operations-health.json
-      - name: Encrypted backup and isolated restore drill
+      - name: Identify the active database
+        id: runtime
+        run: |
+          python - <<'PY'
+          import json, os
+          with open("operations-health.json") as report:
+              engine = json.load(report).get("engine", "postgresql")
+          assert engine in {"cloudflare-sqlite", "postgresql"}
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("engine=" + engine, file=out)
+          PY
+      - name: Encrypted live publication archive with isolated SQLite checks
+        if: steps.runtime.outputs.engine == 'cloudflare-sqlite'
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BIOAI_BACKUP_PASSPHRASE }}
+        run: python scripts/recovery_archive.py --output backup
+      - name: Encrypted PostgreSQL backup and isolated restore drill
+        if: steps.runtime.outputs.engine == 'postgresql'
         env:
           DATABASE_URL: ${{ secrets.BIOAI_BACKUP_DATABASE_URL }}
           BACKUP_PASSPHRASE: ${{ secrets.BIOAI_BACKUP_PASSPHRASE }}

@@ -398,6 +398,15 @@ export async function dispatch(sql,queue,scheduledAt=Date.now(),triggerKind='cro
   return {status:'succeeded',due:rows.length,enqueued};
 }
 
+export {initialState,record};
+export function adapters(knownReleases=async()=>[]){
+  return {europepmc:europePMC,pubmed,biorxiv:bioRxiv,crossref,rss,
+        public_index:(s,st,e)=>(s.config.query_version===HEX_VERSION?novartisIndex:
+          s.config.query_version===SEC_VERSION?filings:s.config.query_version===TRIAL_VERSION?trialRegistry:
+          [RELEASE_VERSION,PACKAGE_VERSION].includes(s.config.query_version)?softwareReleases:companyJSON)(s,st,e,{request,record,knownReleases}),
+        official_html:(s,st,e)=>(s.config.query_version===SECTION_QUERY_VERSION?sectionIndex:officialHTML)(s,st,e,{request,record})};
+}
+
 export async function consume(batch,env,sql) {
   const results=[];
   for(const message of batch.messages) {
@@ -423,11 +432,7 @@ export async function consume(batch,env,sql) {
         WHERE source_id=$1::uuid AND published_at IS NOT NULL AND external_id ~ '^elix-tech/kmol:[0-9]+$'
           AND raw_payload->>'title_basis'='repository_tag'
         ORDER BY published_at DESC,canonical_url LIMIT 8`,[sourceId]);
-      const adapter={europepmc:europePMC,pubmed,biorxiv:bioRxiv,crossref,rss,
-        public_index:(s,st,e)=>(s.config.query_version===HEX_VERSION?novartisIndex:
-          s.config.query_version===SEC_VERSION?filings:s.config.query_version===TRIAL_VERSION?trialRegistry:
-          [RELEASE_VERSION,PACKAGE_VERSION].includes(s.config.query_version)?softwareReleases:companyJSON)(s,st,e,{request,record,knownReleases}),
-        official_html:(s,st,e)=>(s.config.query_version===SECTION_QUERY_VERSION?sectionIndex:officialHTML)(s,st,e,{request,record})}[source.adapter];
+      const adapter=adapters(knownReleases)[source.adapter];
       if(!adapter)throw new IngestionError('Unsupported cloud adapter',{permanent:true});
       const page=await adapter(source,state,env);
       const metrics={http_status:page.response.status,duration_ms:Date.now()-started,bytes_fetched:page.response.bytes,

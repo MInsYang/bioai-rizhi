@@ -64,6 +64,59 @@ def write_report(path, result):
     print(json.dumps(result))
 
 
+def recovery_health(client, origin, health_data, now, http_status):
+    """Cross-check the active service without opening a suspended database."""
+    problems = []
+    def age(field):
+        try:
+            value = dt.datetime.fromisoformat(health_data[field].replace('Z', '+00:00'))
+            return (now - value).total_seconds() / 3600
+        except (ValueError, TypeError, AttributeError, KeyError):
+            return None
+    for key, limit in [('latest_success_at', 3), ('latest_dispatch_at', 3), ('recovery_point_at', 26)]:
+        delta = age(key)
+        if delta is None or not -0.05 <= delta <= limit:
+            problems.append(key + '_missing_or_stale')
+    alarm = health_data.get('alarm')
+    if not isinstance(alarm, int) or not -300 < alarm / 1000 - now.timestamp() < 3900:
+        problems.append('alarm_missing_or_stale')
+    if http_status != 200 or health_data.get('fresh') is not True:
+        problems.append('public_health_unavailable')
+    warnings, missing, stale, observed = [], [], [], 0
+    try:
+        rows = client.get(origin + '/api/sources').raise_for_status().json()
+        for source in rows:
+            if not (source['verified'] and source['enabled'] and source.get('cloud_runtime_enabled')):
+                continue
+            observed += 1
+            if source.get('consecutive_failures'):
+                warnings.append({'source': source['registry_key'], 'failures': source['consecutive_failures']})
+            if source['adapter'] == 'youtube_websub':
+                continue
+            stamp = source.get('last_success_at')
+            if not stamp:
+                missing.append(source['registry_key'])
+            elif (now - dt.datetime.fromisoformat(stamp.replace('Z', '+00:00'))).total_seconds() > 172800:
+                stale.append(source['registry_key'])
+        if not observed or observed != health_data['poll_sources'] + health_data['subscription_sources']:
+            problems.append('source_count_mismatch')
+        if missing or stale:
+            problems.append('source_freshness')
+        digest = client.get(origin + '/api/digest').raise_for_status().json()
+        expected = (now - dt.timedelta(hours=1)).date()
+        if dt.date.fromisoformat(digest['digest_date'][:10]) < expected or not isinstance(digest['items'], list):
+            problems.append('daily_digest_missing')
+        if not client.get(origin + '/api/overview').raise_for_status().json().get('companies'):
+            problems.append('overview_empty')
+    except Exception:
+        problems.append('public_data_unavailable')
+    return {'checked_at': now.isoformat(), 'engine': 'cloudflare-sqlite',
+            'status': 'failed' if problems else 'passed', 'http_status': http_status,
+            'scheduler_age_hours': age('latest_dispatch_at'), 'recovery_point_age_hours': age('recovery_point_at'),
+            'sources_enabled': observed, 'source_warnings': warnings, 'stale_sources': stale,
+            'no_success_sources': missing, 'problems': problems, 'postgresql_dump': 'suspended'}
+
+
 def health(report):
     origin = os.environ.get('BIOAI_SITE_ORIGIN') or 'https://bioai-rizhi.pages.dev'
     now = dt.datetime.now(dt.timezone.utc)
@@ -71,7 +124,13 @@ def health(report):
     http_status, age, sources_enabled = None, None, None
     try:
         with httpx.Client(timeout=30) as client:
-            http_status = client.get(origin + '/health').status_code
+            response = client.get(origin + '/health')
+            http_status = response.status_code
+            state = response.json()
+            if state.get('engine') == 'cloudflare-sqlite':
+                result = recovery_health(client, origin, state, now, http_status)
+                write_report(report, result)
+                return result
         if http_status != 200:
             problems.append('public_health_unavailable')
     except Exception:

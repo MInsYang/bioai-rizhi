@@ -1,3 +1,6 @@
+import {archiveReader} from './rescue-archive.js';
+import {routeRecovery,scheduleRecovery} from './rescue.js';
+export {BioaiLibrary} from './rescue.js';
 import { REVIEW_CRON, runReview, readReviews } from './reviews.js';
 import { database } from './db.js';
 import { apiRead, handleApi } from './api.js';
@@ -32,7 +35,7 @@ export function createWorker(dbFactory=database) {
     async fetch(request,env,ctx) {
       try {
         const url=new URL(request.url), path=url.pathname;
-        if(path.startsWith('/internal/') && !(await admin(request,env)))return json({detail:'Admin token required'},401);
+        if(path.startsWith('/internal/') && !(await admin(request,env)) && !(await archiveReader(request)))return json({detail:'Admin token required'},401);
         if((path.startsWith('/api/admin/reviews') || path.startsWith('/api/admin/candidates') || path.startsWith('/api/admin/analytics')) && !(await admin(request,env)))return json({detail:'Admin token required'},401);
         if(path.startsWith('/api/') && env.API_RATE_LIMITER){
           const check=await env.API_RATE_LIMITER.limit({key:request.headers.get('cf-connecting-ip') || 'unknown'});
@@ -47,6 +50,10 @@ export function createWorker(dbFactory=database) {
         // Static assets do not need a database connection.
         if(!path.startsWith('/api/') && !path.startsWith('/internal/') && path!='/mcp' && path!='/health' && !['/','/feed.xml','/robots.txt','/llms.txt','/sitemap.xml','/connect','/guides','/briefings'].includes(path) && !/^\/(topics|companies|records|events|digest|guides|sitemaps)\//.test(path))return secure(await env.ASSETS.fetch(request));
         if(path==='/api/config')return json({version:'3.3.0',github_url:env.GITHUB_URL || null,cadence_hours:1,daily_digest_time:'08:00',timezone:'Asia/Shanghai',mcp_url:(env.SITE_ORIGIN || url.origin)+'/mcp'});
+        if(env.RECOVERY && (env.PUBLIC_BACKEND==='cloudflare-sqlite'||path.startsWith('/internal/recovery/'))){
+          if(path.startsWith('/api/admin/')&&!(await admin(request,env)))return json({detail:'Admin token required'},401);
+          return secure(await routeRecovery(request,env));
+        }
         if(path.startsWith('/api/youtube/'))return secure(await youtubeCallback(request,env,dbFactory(env)));
         if(path==='/api/telemetry')return secure(await handleTelemetry(request,env,()=>dbFactory(env)));
         const sql=dbFactory(env), read=(p,params={})=>apiRead(p,params,sql);
@@ -86,6 +93,10 @@ export function createWorker(dbFactory=database) {
       }
     },
     async scheduled(controller,env,ctx) {
+      if(env.RECOVERY && env.PUBLIC_BACKEND==='cloudflare-sqlite'){
+        ctx.waitUntil(scheduleRecovery(env,controller));
+        return;
+      }
       const sql=dbFactory(env);
       if(controller.cron===REVIEW_CRON) {
         ctx.waitUntil(runReview(sql,env,'cron',controller.scheduledTime));

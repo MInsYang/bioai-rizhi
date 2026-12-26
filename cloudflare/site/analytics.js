@@ -183,7 +183,7 @@ function numbers(row, textFields = []) {
 
 export async function readAnalytics(sql, days = 7, atTime = new Date()) {
   const period = analyticsPeriod(days, atTime), bounds = [period.start,period.end];
-  const [state,summary,mcp,tools,daily,pages,referrers,actions,excluded] = await Promise.all([
+  const [state,summary,mcp,tools,daily,pages,referrers,actions,excluded] = typeof sql.analyticsRows === 'function' ? await sql.analyticsRows(period) : await Promise.all([
     sql.query('SELECT collected_since FROM usage_analytics_state WHERE singleton=true'),
     sql.query(`SELECT count(*) FILTER(WHERE event_type='page_view') AS page_views,
       count(DISTINCT session_hash) FILTER(WHERE event_type='page_view') AS sessions,
@@ -231,6 +231,7 @@ export async function readAnalytics(sql, days = 7, atTime = new Date()) {
   if (!state[0]?.collected_since) throw new Error('Analytics migration is not installed');
   const calls = numbers(mcp[0]);
   return {
+    ...(sql.engine === 'cloudflare-sqlite' ? {engine:'cloudflare-sqlite',measurement_scope:'since_recovery'} : {}),
     timezone:'Asia/Shanghai',days,generated_at:period.end,
     collected_since:new Date(state[0].collected_since).toISOString(),period,retention_days:ANALYTICS_LIMITS.retentionDays,
     summary:numbers(summary[0]),
@@ -243,7 +244,9 @@ export async function readAnalytics(sql, days = 7, atTime = new Date()) {
       mcp_inclusion:'Actual executions of registered tools, including native clients, excluding flagged tests. Handshakes, tools/list, transport failures and rejected arguments do not count as tool executions.',
       classification:CLASSIFICATION,
       privacy:'No raw IP, user agent, query, full referrer URL, tool arguments, prompts or content is stored. Session UUIDs are HMAC hashed. DNT/GPC requests are omitted.',
-      coverage:'First-party measurements start at collected_since. Browser blocking, disabled JavaScript and failed telemetry writes can reduce coverage. No historical visitor estimates.'},
+      coverage:sql.engine === 'cloudflare-sqlite'
+        ? 'Recovery measurements start at collected_since; previous PostgreSQL measurements are not included. Days before recovery have null counts. Browser blocking, disabled JavaScript and failed writes can reduce coverage. No historical visitor estimates.'
+        : 'First-party measurements start at collected_since. Browser blocking, disabled JavaScript and failed telemetry writes can reduce coverage. No historical visitor estimates.'},
   };
 }
 /** Auth is enforced in the parent Worker before the lazy database is opened. */
